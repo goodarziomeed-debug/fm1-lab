@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM-1 LAB</title>
+<meta name="claude:search" content="Download page for FM-1 LAB, an experimental microtonal firmware for the M-VAVE FM-1 synthesizer. An FM-1 sits in a sunny low-poly meadow with swaying wheat grass and butterflies. Visitors play the browser demo, hear the tuning library and download the source code.">
+<link rel="icon" href="img/loading.png">
+<style>
+  @font-face { font-family: "Work Sans"; src: url(work-sans.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { color-scheme: light; --ink: #1c2821; --cream: #fbf6e6; --card: #fffdf6; --line: #cdbf98; --brown: #80582f; --orange: #ff8c28; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.5 "Work Sans", system-ui, sans-serif; overflow-x: clip; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.08; margin: 0; text-wrap: balance; }
+  h2 { font-size: 32px; } p { margin: 0; }
+  a { color: inherit; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 12px 22px; border-radius: 30px; background: var(--brown); color: #fff; font-weight: 600; font-size: 19px; text-decoration: none; text-align: center; border: 1px solid #0002; }
+  .btn.white { background: var(--card); color: var(--ink); border-radius: 18px; } .btn.orange { background: var(--orange); color: var(--ink); border-radius: 18px; font-weight: 700; }
+  .btn:hover { filter: brightness(1.06); } :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<style>
+  .meadow { position: relative; height: max(100svh, 640px); max-height: 980px; overflow: hidden; background: linear-gradient(#93c0ec, #cfe3ea 45%, #a8c06a 60%, #86a04c); }
+  .meadow canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .finish { position: absolute; z-index: 3; top: 16px; left: 16px; display: flex; padding: 5px; border-radius: 34px; background: #fffffff0; box-shadow: 0 4px 14px #0002; }
+  .finish button { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 17px 0 10px; border: 0; border-radius: 28px; background: none; color: #3b4148; font: 600 17px "Work Sans", system-ui, sans-serif; cursor: pointer; }
+  .finish button::before { content: ""; width: 27px; height: 27px; border-radius: 50%; border: 1px solid #0003; background: repeating-linear-gradient(95deg, #ecd3a0 0 5px, #dcbc80 5px 7px); }
+  .finish button + button::before { background: repeating-linear-gradient(#e4e8ea 0 3px, #b3babf 3px 5px); }
+  .finish [aria-pressed=true] { background: #14181b; color: #fff; }
+  .title { position: absolute; z-index: 3; top: 92px; inset-inline: 20px; text-align: center; }
+  .title h1 { font-size: clamp(44px, 8vw, 76px); } .title p { max-width: 34ch; margin: 8px auto 0; font-size: 19px; font-weight: 500; }
+  .stand { position: absolute; z-index: 1; left: 50%; bottom: 200px; width: min(88vw, 640px, 78svh); transform: translateX(-50%); }
+  .fm { --body: #e6cb98; --edge: #b8935a; --tray: #c9a466; position: relative; aspect-ratio: 1000 / 640; border-radius: 4%/6%; container-type: inline-size;
+        background: repeating-linear-gradient(91deg, #fff0 0 2.6cqw, #a87a3b1c 2.6cqw 2.9cqw, #fff0 2.9cqw 6cqw), var(--body); box-shadow: 0 14px 0 var(--edge), 0 26px 30px #24341099; }
+  .fm.metal { --body: #cdd3d6; --edge: #8b9499; --tray: #a9b1b5; }
+  .fm > * { position: absolute; }
+  .fm img { left: 30.2%; top: 6.5%; width: 23%; border-radius: 1.6cqw; outline: 1cqw solid #14181b; image-rendering: pixelated; transition: opacity 1.6s; opacity: 0; } .fm img.on { opacity: 1; }
+  .k { width: 5.6%; aspect-ratio: 1; border-radius: 50%; background: #2a2d30; box-shadow: 0 .5cqw 0 #0005; } .k::after { content: ""; position: absolute; left: 46%; top: 8%; width: 8%; height: 34%; background: #fff; border-radius: 2px; }
+  .b { width: 5%; height: 6%; border-radius: 1cqw; background: #fffaf0; box-shadow: 0 .4cqw 0 #0003; } .b.lit { background: var(--orange); }
+  .tray { left: 3.5%; right: 3.5%; top: 51%; bottom: 5%; border-radius: 2cqw; background: var(--tray); }
+  .w { bottom: 8%; height: 21%; width: 4.5%; border-radius: 3cqw; background: #fffdf6; box-shadow: 0 .5cqw 0 #0003; } .d { top: 54.5%; height: 13%; width: 4.2%; border-radius: 3cqw; background: #5a4420; }
+  .metal .d { background: #4b5256; } .w.hit, .d.hit { background: var(--orange); transition: background .1s; }
+  .go { position: absolute; z-index: 3; bottom: 22px; left: 50%; transform: translateX(-50%); width: min(94vw, 640px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 480px) { .title { top: 84px; } .title p { font-size: 17px; } .stand { bottom: 236px; } .btn { font-size: 17px; padding: 10px 14px; } }
+</style>
+<header class="meadow">
+  <canvas id="back" aria-hidden="true"></canvas>
+  <div class="finish" role="group" aria-label="Finish of the drawing"><button id="maple" aria-pressed="true">Maple</button><button id="metal" aria-pressed="false">Metal</button></div>
+  <div class="title"><h1>FM-1 LAB</h1><p>Microtonal firmware for the M-VAVE FM&#8209;1, from the Protein Monochord meadow.</p></div>
+  <div class="stand"><div class="fm" id="fm" role="img" aria-label="Drawing of an FM-1 in the grass. Its screen shows Robert Fludd's monochord passing from day to sunset to night.">
+    <img src="img/day.png" alt="" class="on"><img src="img/sunset.png" alt=""><img src="img/night.png" alt=""><img src="img/loading.png" alt=""><div class="tray"></div></div></div>
+  <canvas id="front" aria-hidden="true" style="z-index:2"></canvas>
+  <nav class="go"><a class="btn" href="demo.html">Play the demo</a><a class="btn" href="#download">Download</a></nav>
+</header>
+
+<style>
+  main > section { padding: 64px 20px; } .in { max-width: 1040px; margin: 0 auto; }
+  #download { background: var(--cream); } #download .in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } #download h2 { grid-column: 1 / -1; }
+  .card { display: flex; flex-direction: column; gap: 14px; padding: 26px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; } .card h3 { font: 700 23px/1.2 Georgia, serif; margin: 0; } .card > :last-child { margin-top: auto; }
+  .card.wait { border-style: dashed; background: none; } .wait span { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 18px; border-radius: 18px; background: #eadfbf; font-weight: 600; text-align: center; }
+  @media (max-width: 680px) { #download .in { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<main>
+<section id="download"><div class="in">
+  <h2>Download</h2>
+  <div class="card wait"><h3>Firmware for your FM-1</h3>
+    <p>The file you'd put on the instrument. It hasn't been built for or tested on a real FM-1 yet, so there is nothing safe to install today.</p>
+    <span>Not ready yet</span></div>
+  <div class="card"><h3>Source code</h3>
+    <p>The whole project, free to study, change and share. <b>LAB.md</b> inside is the manual, with the steps to build the firmware.</p>
+    <a class="btn orange" id="src" href="fm1-lab-source.zip" download>Download the source (6 MB)</a></div>
+</div></section>
+
+<style>
+  #sounds { background: #cfe3ea; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; } .two p { margin: 14px 0 22px; max-width: 46ch; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .shots img { width: 100%; height: auto; display: block; border-radius: 12px; border: 5px solid #14181b; image-rendering: pixelated; }
+  .shots figure { margin: 0; } .shots figcaption { margin-top: 6px; font-weight: 600; font-size: 15px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+  footer { background: #5a4420; color: #fbf6e6; padding: 36px 20px; font-size: 15px; } footer p { max-width: 80ch; } footer p + p { margin-top: 10px; }
+</style>
+<section id="sounds"><div class="in two">
+  <div><h2>192 tunings, each its own monochord</h2>
+    <p>Erv Wilson's hexanies, just intonation, Harry Partch, Persian, gamelan and more. Change the tuning and the monochord is redrawn with its ratios. The arpeggiator and sequencer still work.</p>
+    <a class="btn white" href="tunings.html">Hear 2,890 more in the tuning library</a></div>
+  <div class="shots">
+    <figure><img src="img/day.png" width="240" height="240" alt="The monochord screen by day"><figcaption>Day</figcaption></figure>
+    <figure><img src="img/sunset.png" width="240" height="240" alt="The monochord screen at sunset"><figcaption>Sunset</figcaption></figure>
+    <figure><img src="img/night.png" width="240" height="240" alt="The monochord screen at night"><figcaption>Night</figcaption></figure></div>
+</div></section>
+</main>
+<footer><div class="in">
+  <p><a href="https://proteinmonochord.net">proteinmonochord.net</a></p>
+  <p>FM-1 LAB is a modified version of <a href="https://github.com/keremimo/melodee">Melodee</a> 1.6.1 by keremimo, changed in December 2026. Free software under the <a href="licenses/GPL-3.0.txt">GNU GPL, version 3</a>, with no warranty. <a href="licenses/LICENSING.txt">Licences of other parts</a>.</p>
+  <p>The tuning library is the Scala scale archive collected by Manuel Op de Coul, as packaged in tune.js (<a href="licenses/MIT-tune.js.txt">MIT licence</a>). Not made or endorsed by M-VAVE.</p>
+</div></footer>
+
+<script>
+{
+  const $ = i => document.getElementById(i), fm = $('fm'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the instrument
+  const put = (c, x, y) => { const e = document.createElement('div'); e.className = c; if (x != null) e.style.left = x + '%'; if (y != null) e.style.top = y + '%'; fm.append(e); return e; };
+  [[8, 9], [18.5, 9], [8, 28], [18.5, 28], [60, 9], [70, 9], [80, 9], [90, 9]].forEach(p => put('k', ...p));
+  for (let i = 0; i < 12; i++) put('b' + (i === 1 ? ' lit' : ''), 60 + i % 6 * 6.1, i < 6 ? 27 : 37);
+  const keys = []; for (let i = 0; i < 16; i++) { const e = put('w', 5.4 + i * 5.6); e.style.top = 'auto'; keys.push(e); }
+  for (const i of [0, 1, 2, 4, 5, 7, 8, 9, 11, 12, 14]) keys.push(put('d', 8.3 + i * 5.6));
+  const shots = [...fm.querySelectorAll('img')];
+  if (!still) {
+    let s = 0, k = 0; const tune = [0, 18, 4, 22, 7, 24, 9, 21, 5, 17];
+    setInterval(() => { shots[s].classList.remove('on'); s = (s + 1) % shots.length; shots[s].classList.add('on'); }, 5000);
+    setInterval(() => { keys.forEach(e => e.classList.remove('hit')); keys[tune[k++ % tune.length]].classList.add('hit'); }, 420);
+  }
+  const finish = m => { fm.classList.toggle('metal', m); $('metal').setAttribute('aria-pressed', m); $('maple').setAttribute('aria-pressed', !m); };
+  $('maple').onclick = () => finish(false); $('metal').onclick = () => finish(true);
+
+  // the meadow
+  const back = $('back'), front = $('front'), A = back.getContext('2d'), B = front.getContext('2d');
+  let W, H, far, near, wheat, dots, seed; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[rnd() * a.length | 0];
+  const blade = (x, y, h, w, c) => ({ x, y, h, w, c, p: rnd() * 6.3, l: (rnd() - .5) * h * .35 });
+  function plant() {
+    const r = back.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5); W = r.width; H = r.height; seed = 7;
+    for (const [c, g] of [[back, A], [front, B]]) { c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+    const n = Math.min(1.5, Math.max(.45, W / 1000)), hz = H * .5;
+    wheat = []; for (let i = 0; i < 420 * n; i++) wheat.push(blade(rnd() * W, hz + H * .03 + rnd() * H * .03, H * (.1 + rnd() * .14), 5 + rnd() * 7, pick(['#ffe48f', '#f3d978', '#b5cf5c', '#9cbd4c', '#cfdb74', '#e9c96a'])));
+    far = []; for (let i = 0; i < 1500 * n; i++) { const t = rnd(); far.push(blade(rnd() * W, hz + H * .05 + t * H * .47, 9 + t * 34, 2 + t * 5, pick(['#8fae4f', '#7c9c43', '#a3b860', '#bda868', '#6f9040', '#98b354']))); }
+    far.sort((a, b) => a.y - b.y);
+    dots = []; for (let i = 0; i < 46 * n; i++) { const t = rnd(); dots.push([rnd() * W, hz + H * .07 + t * H * .3, 2 + t * 3.4, pick(['#fff', '#ffd23e', '#8f6fd0', '#ff8c28'])]); }
+    const s = document.querySelector('.stand').getBoundingClientRect(), base = s.bottom - r.top + 12;
+    near = []; for (let i = 0; i < 230 * n; i++) near.push(blade(rnd() * W, base + 8 + rnd() * 26, 26 + rnd() * 44, 4 + rnd() * 5, pick(['#7f9f45', '#94b152', '#b4a463', '#6c8b3c', '#a7bd62'])));
+    for (let i = 0; i < 150 * n; i++) near.push(blade(rnd() * W, H + 6, 50 + rnd() * 90, 7 + rnd() * 8, pick(['#6f9040', '#86a54a', '#b7a562', '#5f7f36'])));
+    near.sort((a, b) => a.y - b.y);
+  }
+  const grass = (g, list, t, k) => { for (const b of list) { const s = b.l + Math.sin(t * 1.3 + b.x * .009 + b.p * .35) * b.h * k + Math.sin(t * 2.9 + b.p) * b.h * .03; g.fillStyle = b.c; g.beginPath(); g.moveTo(b.x - b.w / 2, b.y); g.quadraticCurveTo(b.x - b.w / 3, b.y - b.h * .55, b.x + s, b.y - b.h); g.quadraticCurveTo(b.x + b.w / 2, b.y - b.h * .5, b.x + b.w / 2, b.y); g.fill(); } };
+  const hill = (y, a, c, f) => { A.fillStyle = c; A.beginPath(); A.moveTo(0, H); for (let x = 0; x <= W + 20; x += 20) A.lineTo(x, y + Math.sin(x / W * 5 + f) * a); A.lineTo(W, H); A.fill(); };
+  function bush(x, y, r) { for (const [dx, dy, s, c] of [[-.7, .2, .75, '#5d8a4c'], [.7, .3, .8, '#4f7a44'], [0, -.35, .85, '#7fae68'], [.1, .4, .9, '#6a9a57']]) { const R = r * s, X = x + dx * r, Y = y + dy * r; for (let i = 0; i < 7; i++) { const a = i * .8976, b = a + .8976; A.fillStyle = c; A.beginPath(); A.moveTo(X, Y); A.lineTo(X + Math.cos(a) * R, Y + Math.sin(a) * R); A.lineTo(X + Math.cos(b) * R, Y + Math.sin(b) * R); A.fill(); A.fillStyle = `rgba(${i > 3 ? '255,255,220' : '20,40,20'},${.05 + (i % 4) * .035})`; A.fill(); } } }
+  function cloud(x, y, s) { A.fillStyle = '#ffffffd9'; for (const [a, b, r] of [[-38, 4, 20], [-12, -8, 28], [18, -3, 24], [42, 6, 16]]) { A.beginPath(); A.arc(x + a * s, y + b * s, r * s, 0, 7); A.fill(); } }
+  function fly(x, y, s, c, t) { const f = .25 + Math.abs(Math.sin(t * 9)) * .75; B.save(); B.translate(x, y); B.rotate(Math.sin(t) * .3); for (const m of [-1, 1]) { B.fillStyle = c; B.beginPath(); B.ellipse(m * 9 * s * f, -5 * s, 10 * s * f, 9 * s, m * .5, 0, 7); B.fill(); B.fillStyle = '#00000022'; B.beginPath(); B.ellipse(m * 7 * s * f, 6 * s, 7 * s * f, 6 * s, 0, 0, 7); B.fill(); B.fillStyle = c; B.beginPath(); B.ellipse(m * 7 * s * f, 5 * s, 7 * s * f, 6 * s, 0, 0, 7); B.fill(); } B.fillStyle = '#3a2410'; B.fillRect(-1.2 * s, -9 * s, 2.4 * s, 18 * s); B.restore(); }
+  function draw(ms) {
+    const t = ms / 1000, sky = A.createLinearGradient(0, 0, 0, H * .5); sky.addColorStop(0, '#93c0ec'); sky.addColorStop(1, '#cfe3f2'); A.fillStyle = sky; A.fillRect(0, 0, W, H);
+    for (const [o, y, s, v] of [[.12, .2, .9, 5], [.76, .09, 1.15, 5], [.9, .27, .7, 4]]) cloud((o * W + t * v) % (W + 160) - 80, y * H, s);
+    hill(H * .36, H * .03, '#cbd9e2', 1); hill(H * .43, H * .025, '#b7cdc2', 3.4);
+    bush(W * .16, H * .43, Math.min(58, H * .065)); bush(W * .87, H * .44, Math.min(50, H * .058));
+    A.fillStyle = '#8aa64c'; A.fillRect(0, H * .52, W, H);
+    grass(A, wheat, t, .1); grass(A, far, t, .09);
+    for (const [x, y, r, c] of dots) { A.fillStyle = c; A.beginPath(); A.ellipse(x, y, r * 1.3, r * .8, 0, 0, 7); A.fill(); }
+    B.clearRect(0, 0, W, H); grass(B, near, t, .1);
+    fly(W * .22 + Math.sin(t * .5) * W * .13, H * .4 + Math.sin(t * 1.3) * 26, 1.05, '#f08a2c', t); fly(W * .8 + Math.sin(t * .4 + 2) * W * .1, H * .36 + Math.cos(t * 1.1) * 24, .85, '#e9cf3a', t + 1); fly(W * .6 + Math.sin(t * .33 + 4) * W * .28, H * .62 + Math.cos(t * .9) * 30, .75, '#fffdf6', t + 2);
+  }
+  plant(); draw(0);
+  const ro = new ResizeObserver(() => { plant(); draw(performance.now()); }); ro.observe(back);
+  if (!still) { let last = 0, seen = true; const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; }); io.observe(back); const loop = ms => { if (seen && ms - last > 32) { last = ms; draw(ms); } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+}
+</script>
+</body>
+</html>
