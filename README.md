@@ -3,7 +3,7 @@
 An experimental microtonal firmware for the M-VAVE FM-1, a modified version of
 [Melodee](https://github.com/keremimo/melodee) 1.6.1 by keremimo, changed in December 2026.
 
-**Play it in your browser:** https://goodarziomeed-debug.github.io/fm1-lab/
+**Play it in your browser:** https://fm1.proteinmonochord.net
 
 **Status: experimental.** It has not been compiled for or tested on a real FM-1, so there is no file to install yet.
 

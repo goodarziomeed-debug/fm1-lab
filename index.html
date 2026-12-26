@@ -24,33 +24,28 @@
 <style>
   .meadow { position: relative; height: max(100svh, 640px); max-height: 980px; overflow: hidden; background: linear-gradient(#93c0ec, #cfe3ea 45%, #a8c06a 60%, #86a04c); }
   .meadow canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .finish { position: absolute; z-index: 3; top: 16px; left: 16px; display: flex; padding: 5px; border-radius: 34px; background: #fffffff0; box-shadow: 0 4px 14px #0002; }
-  .finish button { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 17px 0 10px; border: 0; border-radius: 28px; background: none; color: #3b4148; font: 600 17px "Work Sans", system-ui, sans-serif; cursor: pointer; }
-  .finish button::before { content: ""; width: 27px; height: 27px; border-radius: 50%; border: 1px solid #0003; background: repeating-linear-gradient(95deg, #ecd3a0 0 5px, #dcbc80 5px 7px); }
-  .finish button + button::before { background: repeating-linear-gradient(#e4e8ea 0 3px, #b3babf 3px 5px); }
-  .finish [aria-pressed=true] { background: #14181b; color: #fff; }
-  .title { position: absolute; z-index: 3; top: 92px; inset-inline: 20px; text-align: center; }
+  .title { position: absolute; z-index: 3; top: clamp(28px, 6svh, 64px); inset-inline: 20px; text-align: center; }
   .title h1 { font-size: clamp(44px, 8vw, 76px); } .title p { max-width: 34ch; margin: 8px auto 0; font-size: 19px; font-weight: 500; }
   .stand { position: absolute; z-index: 1; left: 50%; bottom: 200px; width: min(88vw, 640px, 78svh); transform: translateX(-50%); }
-  .fm { --body: #e6cb98; --edge: #b8935a; --tray: #c9a466; position: relative; aspect-ratio: 1000 / 640; border-radius: 4%/6%; container-type: inline-size;
-        background: repeating-linear-gradient(91deg, #fff0 0 2.6cqw, #a87a3b1c 2.6cqw 2.9cqw, #fff0 2.9cqw 6cqw), var(--body); box-shadow: 0 14px 0 var(--edge), 0 26px 30px #24341099; }
-  .fm.metal { --body: #cdd3d6; --edge: #8b9499; --tray: #a9b1b5; }
+  .fm { position: relative; aspect-ratio: 1000 / 600; border-radius: 5%/8.4%; container-type: inline-size; background: linear-gradient(#dc9ad3, #cf87c5); box-shadow: inset 0 .4cqw 0 #ecb9e5, 0 14px 0 #a35f9c, 0 26px 30px #24341099; }
   .fm > * { position: absolute; }
-  .fm img { left: 30.2%; top: 6.5%; width: 23%; border-radius: 1.6cqw; outline: 1cqw solid #14181b; image-rendering: pixelated; transition: opacity 1.6s; opacity: 0; } .fm img.on { opacity: 1; }
-  .k { width: 5.6%; aspect-ratio: 1; border-radius: 50%; background: #2a2d30; box-shadow: 0 .5cqw 0 #0005; } .k::after { content: ""; position: absolute; left: 46%; top: 8%; width: 8%; height: 34%; background: #fff; border-radius: 2px; }
-  .b { width: 5%; height: 6%; border-radius: 1cqw; background: #fffaf0; box-shadow: 0 .4cqw 0 #0003; } .b.lit { background: var(--orange); }
-  .tray { left: 3.5%; right: 3.5%; top: 51%; bottom: 5%; border-radius: 2cqw; background: var(--tray); }
-  .w { bottom: 8%; height: 21%; width: 4.5%; border-radius: 3cqw; background: #fffdf6; box-shadow: 0 .5cqw 0 #0003; } .d { top: 54.5%; height: 13%; width: 4.2%; border-radius: 3cqw; background: #5a4420; }
-  .metal .d { background: #4b5256; } .w.hit, .d.hit { background: var(--orange); transition: background .1s; }
+  .bez { left: 25.6%; top: 7%; width: 24%; aspect-ratio: 1; border-radius: 3cqw; background: #0d0b10; }
+  .fm img { left: 27.6%; top: 10.4%; width: 20%; image-rendering: pixelated; transition: opacity 1.6s; opacity: 0; } .fm img.on { opacity: 1; }
+  .k { width: 4.8%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#2b272e 55%, #121014 57%); box-shadow: 0 .9cqw 1.2cqw #7a3a7480; } .k::after { content: ""; position: absolute; left: 45%; top: 8%; width: 10%; height: 34%; background: #fff; border-radius: 2px; }
+  .lab { width: 14%; text-align: center; color: #fff; font-size: 1.75cqw; font-weight: 600; line-height: 1; }
+  .panel { border-radius: 2cqw; background: #8455b0; box-shadow: inset 0 0 0 .3cqw #4c2a70; }
+  .b { width: 5.2%; height: 8.6%; border-radius: 1.3cqw; background: #9f6cc6; box-shadow: 0 .5cqw 0 #6a3f94; color: #2c1440; font-size: 1.45cqw; font-weight: 700; display: grid; place-items: center; }
+  .w, .d { width: 4.7%; border-radius: 3cqw; background: #a06cc7; box-shadow: 0 .5cqw 0 #65398f; } .w { top: 75.6%; height: 15.4%; } .d { top: 59.4%; height: 14.4%; }
+  .w::after, .d::after { content: ""; position: absolute; left: 44%; top: 24%; width: 12%; height: 46%; border-radius: 2px; background: #3a1c56; }
+  .hit { background: var(--orange); transition: background .1s; } .b.lit { background: var(--orange); box-shadow: 0 .5cqw 0 #b85f14; }
   .go { position: absolute; z-index: 3; bottom: 22px; left: 50%; transform: translateX(-50%); width: min(94vw, 640px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  @media (max-width: 480px) { .title { top: 84px; } .title p { font-size: 17px; } .stand { bottom: 236px; } .btn { font-size: 17px; padding: 10px 14px; } }
+  @media (max-width: 480px) { .title p { font-size: 17px; } .stand { bottom: 236px; } .btn { font-size: 17px; padding: 10px 14px; } }
 </style>
 <header class="meadow">
   <canvas id="back" aria-hidden="true"></canvas>
-  <div class="finish" role="group" aria-label="Finish of the drawing"><button id="maple" aria-pressed="true">Maple</button><button id="metal" aria-pressed="false">Metal</button></div>
   <div class="title"><h1>FM-1 LAB</h1><p>Microtonal firmware for the M-VAVE FM&#8209;1, from the Protein Monochord meadow.</p></div>
-  <div class="stand"><div class="fm" id="fm" role="img" aria-label="Drawing of an FM-1 in the grass. Its screen shows Robert Fludd's monochord passing from day to sunset to night.">
-    <img src="img/day.png" alt="" class="on"><img src="img/sunset.png" alt=""><img src="img/night.png" alt=""><img src="img/loading.png" alt=""><div class="tray"></div></div></div>
+  <div class="stand"><div class="fm" id="fm" role="img" aria-label="Drawing of a pink and purple FM-1 in the grass. Its screen shows Robert Fludd's monochord passing from day to sunset to night.">
+    <div class="bez"></div><img src="img/day.png" alt="" class="on"><img src="img/sunset.png" alt=""><img src="img/night.png" alt=""><img src="img/loading.png" alt=""></div></div>
   <canvas id="front" aria-hidden="true" style="z-index:2"></canvas>
   <nav class="go"><a class="btn" href="demo.html">Play the demo</a><a class="btn" href="#download">Download</a></nav>
 </header>
@@ -100,19 +95,20 @@
 {
   const $ = i => document.getElementById(i), fm = $('fm'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // the instrument
-  const put = (c, x, y) => { const e = document.createElement('div'); e.className = c; if (x != null) e.style.left = x + '%'; if (y != null) e.style.top = y + '%'; fm.append(e); return e; };
-  [[8, 9], [18.5, 9], [8, 28], [18.5, 28], [60, 9], [70, 9], [80, 9], [90, 9]].forEach(p => put('k', ...p));
-  for (let i = 0; i < 12; i++) put('b' + (i === 1 ? ' lit' : ''), 60 + i % 6 * 6.1, i < 6 ? 27 : 37);
-  const keys = []; for (let i = 0; i < 16; i++) { const e = put('w', 5.4 + i * 5.6); e.style.top = 'auto'; keys.push(e); }
-  for (const i of [0, 1, 2, 4, 5, 7, 8, 9, 11, 12, 14]) keys.push(put('d', 8.3 + i * 5.6));
+  const put = (c, x, y, t) => { const e = document.createElement('div'); e.className = c; e.style.left = x + '%'; if (y != null) e.style.top = y + '%'; if (t) e.textContent = t; fm.append(e); return e; };
+  const panel = (x, y, w, h) => { const e = put('panel', x, y); e.style.width = w + '%'; e.style.height = h + '%'; };
+  [['MASTER', 8.2, 7], ['SELECT', 18.9, 7], ['PRESETS', 8.2, 24.5], ['ALGORITHM', 18.9, 24.5], ['KNOB 1', 56.4, 7], ['KNOB 2', 67.6, 7], ['KNOB 3', 78.8, 7], ['KNOB 4', 90, 7]].forEach(([t, x, y]) => { put('lab', x - 7, y, t); put('k', x - 2.4, y + 4.8); });
+  panel(5.8, 42.5, 15.6, 9); ['OCT-', 'OCT+'].forEach((t, i) => { const e = put('b', 6.8 + i * 7, 43.6, t); e.style.width = '6.6%'; e.style.height = '6%'; });
+  panel(53.4, 27.4, 40, 24.6); ['FX', 'SCL', 'ENV', 'LFO', 'EDIT', 'GLO', 'HOME', 'SAVE', 'ARP', 'SEQ', 'PLAY', 'REC'].forEach((t, i) => put('b' + (t === 'SCL' ? ' lit' : ''), 54.9 + i % 6 * 6.35, i < 6 ? 29.6 : 40.6, t));
+  panel(3.8, 56.8, 92.4, 36.6);
+  const keys = []; for (let i = 0; i < 16; i++) keys.push(put('w', 5.1 + i * 5.67));
+  for (const i of [0, 1, 2, 4, 5, 7, 8, 9, 11, 12, 14]) keys.push(put('d', 7.9 + i * 5.67));
   const shots = [...fm.querySelectorAll('img')];
   if (!still) {
     let s = 0, k = 0; const tune = [0, 18, 4, 22, 7, 24, 9, 21, 5, 17];
     setInterval(() => { shots[s].classList.remove('on'); s = (s + 1) % shots.length; shots[s].classList.add('on'); }, 5000);
     setInterval(() => { keys.forEach(e => e.classList.remove('hit')); keys[tune[k++ % tune.length]].classList.add('hit'); }, 420);
   }
-  const finish = m => { fm.classList.toggle('metal', m); $('metal').setAttribute('aria-pressed', m); $('maple').setAttribute('aria-pressed', !m); };
-  $('maple').onclick = () => finish(false); $('metal').onclick = () => finish(true);
 
   // the meadow
   const back = $('back'), front = $('front'), A = back.getContext('2d'), B = front.getContext('2d');
@@ -138,7 +134,7 @@
   function fly(x, y, s, c, t) { const f = .25 + Math.abs(Math.sin(t * 9)) * .75; B.save(); B.translate(x, y); B.rotate(Math.sin(t) * .3); for (const m of [-1, 1]) { B.fillStyle = c; B.beginPath(); B.ellipse(m * 9 * s * f, -5 * s, 10 * s * f, 9 * s, m * .5, 0, 7); B.fill(); B.fillStyle = '#00000022'; B.beginPath(); B.ellipse(m * 7 * s * f, 6 * s, 7 * s * f, 6 * s, 0, 0, 7); B.fill(); B.fillStyle = c; B.beginPath(); B.ellipse(m * 7 * s * f, 5 * s, 7 * s * f, 6 * s, 0, 0, 7); B.fill(); } B.fillStyle = '#3a2410'; B.fillRect(-1.2 * s, -9 * s, 2.4 * s, 18 * s); B.restore(); }
   function draw(ms) {
     const t = ms / 1000, sky = A.createLinearGradient(0, 0, 0, H * .5); sky.addColorStop(0, '#93c0ec'); sky.addColorStop(1, '#cfe3f2'); A.fillStyle = sky; A.fillRect(0, 0, W, H);
-    for (const [o, y, s, v] of [[.12, .2, .9, 5], [.76, .09, 1.15, 5], [.9, .27, .7, 4]]) cloud((o * W + t * v) % (W + 160) - 80, y * H, s);
+    for (const [o, y, s, v] of [[.12, .2, .9, 5], [.8, .1, W < 500 ? .55 : 1.15, 5], [.9, .27, .7, 4]]) cloud((o * W + t * v) % (W + 160) - 80, y * H, s);
     hill(H * .36, H * .03, '#cbd9e2', 1); hill(H * .43, H * .025, '#b7cdc2', 3.4);
     bush(W * .16, H * .43, Math.min(58, H * .065)); bush(W * .87, H * .44, Math.min(50, H * .058));
     A.fillStyle = '#8aa64c'; A.fillRect(0, H * .52, W, H);
