@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The open field</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<meta name="claude:search" content="A concept page for Saba Maple, a board game that is also a stringed instrument, about mindfulness and listening, shown in a sunny 3D meadow with birds and butterflies. Watch a simulated game or play one on the tiled board with cards, a die and plucked string sounds, and read the build sheets and cut list.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#213028;color:#f7f3e8;font:21px/1.4 system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:620px;margin:0 auto;padding:0 10px 40px}
+h1{font:700 34px/1.15 Georgia,serif;margin:18px 0 6px}h2{font:700 28px/1.2 Georgia,serif;margin:12px 0 8px}
+p{margin:8px 0}.soft{color:#aac8b4;font-size:19px}
+img{display:block;width:100%;height:auto;border-radius:10px;background:#faf7ee}
+button{font:700 24px system-ui,sans-serif;border:0;border-radius:14px;padding:18px 8px;background:#efeadf;color:#1c2821;width:100%;cursor:pointer}
+button.go{background:#ff8c28}button.sm{font-size:19px;padding:12px 8px}button:disabled{opacity:.35}
+button[aria-pressed=true]{background:#ff8c28}
+.col{display:grid;gap:10px;margin:12px 0}.r2{display:grid;gap:10px;margin:10px 0;grid-template-columns:1fr 1fr}
+.r3{display:grid;gap:8px;margin:10px 0;grid-template-columns:repeat(3,1fr)}.r4{display:grid;gap:8px;margin:8px 0;grid-template-columns:repeat(4,1fr)}
+.top{position:sticky;top:0;background:#213028;z-index:3;display:flex;gap:10px;padding:8px 0}.top button{width:auto;padding:10px 16px;font-size:19px}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:12px;background:#e9dcc0;touch-action:manipulation}
+.who{display:inline-block;padding:4px 16px;border-radius:30px;color:#fff;font-weight:700}
+.pads button{padding:16px 2px;font-size:19px;color:#14140f}.pads button.hit{outline:5px solid #fff}
+.die{font-size:90px;text-align:center;line-height:1}
+#field{position:relative;width:100%;max-width:640px;margin:0 auto;height:60vh;background:linear-gradient(#62abe6,#d6ecf5 55%,#8fae50 55%)}
+#field canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:none;aspect-ratio:auto;touch-action:none}
+#field.small{height:26vh}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.top{order:99;margin-top:auto;top:auto;bottom:0;background:none;justify-content:center}
+body.out #field{position:fixed;inset:0;height:auto;max-width:none}
+body.out main{position:relative;z-index:1;pointer-events:none}
+body.out main button,body.out main canvas{pointer-events:auto}
+body.out h1,body.out h2,body.out p{text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.7);color:#fff}
+body.out .sp{flex:1}
+body.out .top{position:static}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 0}.pad button{padding:14px 0;font-size:30px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#rec{position:fixed;z-index:5;right:8px;top:8px;width:auto;font-size:17px;padding:10px 12px;color:#b01d12}#rec.on{background:#d63a2e;color:#fff}#rec[hidden]{display:none}
+body.out .top{justify-content:flex-start}
+.fl{display:block;text-align:center;text-decoration:none;background:#efeadf;color:#1c2821;border-radius:14px;padding:12px 8px;font:700 19px system-ui,sans-serif}
+.tr{display:grid;grid-template-columns:1fr 64px 80px 80px;gap:6px;align-items:center;margin:6px 0;background:rgba(0,0,0,.45);border-radius:12px;padding:6px}.tr b{color:#fff;font-size:18px;padding-left:4px}.tr button{font-size:18px;padding:10px 2px}
+#trk{position:fixed;z-index:5;left:10px;right:10px;bottom:4px;display:flex;gap:4px}#trk[hidden]{display:none}body.tk #m,body.tk #ui{padding-bottom:30px!important}#trk i{font:700 12px system-ui;font-style:normal;flex:1;height:22px;line-height:22px;text-align:center;border-radius:4px;background:rgba(0,0,0,.45);color:#fff}#trk i.full{background:#7fe0a2;color:#062}#trk i.live{background:#d63a2e}
+.card{margin:0;background:rgba(0,0,0,.5);color:#fff;border-radius:12px;padding:10px 12px;font:600 17px system-ui,sans-serif;text-align:left}#m h3{margin:8px 0 0;color:#fff;text-align:center;text-shadow:0 1px 4px #000}.fl small{font-weight:400;font-size:14px}
+#zm{position:fixed;z-index:5;right:8px;top:36%;display:flex;flex-direction:column;gap:10px}#zm[hidden]{display:none}#zm button{width:52px;height:52px;border-radius:26px;font:700 30px system-ui;padding:0;background:#efeadf;color:#1c2821;border:0}
+.low{display:flex;gap:8px;align-items:stretch}.low>.go{flex:1;margin:0}.low>button.soft{color:#1c2821!important;background:#efeadf!important;text-shadow:none;flex:0 0 auto;width:auto;margin:0;padding:10px 16px;font-size:17px;opacity:.85}
+#zm button{width:40px!important;height:40px!important;font-size:24px!important;opacity:.6}
+.pad button{opacity:.75}
+.top .hm,.atr .hm{flex:0 0 62px;padding:8px}.hm svg{vertical-align:middle}.atr{display:flex;gap:8px}.atr .go{flex:1}
+.panel{display:flex;flex-direction:column;gap:6px;pointer-events:auto}.panel p{margin:0}.panel .card:empty{display:none}
+.tl{display:flex;align-items:center;gap:8px}.tl button{flex:0 0 72px;font-size:26px}.tl span{flex:1;text-align:center;font:700 19px system-ui;background:#fbf3da;color:#1c2821;border-radius:12px;padding:12px 4px}
+.panel canvas{width:100%;height:150px;border-radius:8px;touch-action:none;pointer-events:auto}.rr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.faders{display:grid;grid-template-columns:repeat(8,1fr);background:#1c3229;border-radius:12px;padding:8px 4px;pointer-events:auto;margin-bottom:6px}
+.faders label{display:flex;flex-direction:column;align-items:center;color:#cfd8d3;font:700 15px system-ui}.faders label.full{color:#7fe0a2}
+.faders input{writing-mode:vertical-lr;direction:rtl;width:34px;height:130px;margin:0 0 4px;accent-color:#f6c531;touch-action:none}
+.panel .keys{background:#1c2821;border-radius:8px;padding:6px;opacity:1}
+.keys{margin:6px 0 0;text-align:center;font:600 14px system-ui;color:#fff;text-shadow:0 1px 4px #000;opacity:.85}
+.meter{height:12px;border-radius:6px;background:rgba(255,255,255,.45);margin:6px 0 10px;overflow:hidden}.meter i{display:block;height:100%;width:30%;background:#fff}#bl{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.r3.zoom{grid-template-columns:72px 1fr 72px}.r3.zoom button{padding:12px 4px}button.pick{font-size:17px;line-height:1.15;padding:8px 2px;min-height:54px}body.out .r4{gap:6px}
+.pic{overflow:hidden;border-radius:10px;background:#faf7ee}.pic img{margin:-15% 0 -3%;border-radius:0}
+ul.cut{list-style:none;padding:0;margin:0}ul.cut li{background:#efeadf;color:#1c2821;border-radius:12px;padding:10px 14px;margin:8px 0}
+ul.cut b{display:block}ul.cut span{display:block}ul.cut small{font-size:17px;color:#5b5446}
+#stick{display:none;position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.75);pointer-events:none;z-index:2}#stick i{position:absolute;left:33px;top:33px;width:48px;height:48px;border-radius:50%;background:#ff8c28;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+body.roam{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (pointer:coarse){body.roam #zm{display:none}body.roam .keys{font-size:18px;opacity:1;text-wrap:balance;padding-bottom:env(safe-area-inset-bottom)}body.roam .atr button{min-height:64px}body.roam .atr .hm{flex-basis:72px}}
+</style><meta property="og:title" content="The open field"><meta name="description" content="Walk through an open field of monochords. Films play as you go."><style>#ld{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:14px;background:#d8ebf2;color:#2a1c0e;font:700 26px Gelasio,Georgia,serif;text-align:center;transition:opacity .6s}#ld i{width:200px;height:10px;border-radius:9px;background:#fff;overflow:hidden}#ld b{display:block;height:100%;width:8%;background:#ff8c28;transition:width .3s}</style></head><body><div id="field" aria-label="The game in a sunny meadow with birds and butterflies. Drag to turn."></div>
+<main id="m"></main>
+<button id="rec" hidden>● Record</button>
+<div id="trk" hidden></div>
+<div id="zm" hidden><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="ld">The open field<i><b></b></i></div>
+<script>(async()=>{const bar=document.querySelector('#ld b');let n=0;const up=()=>bar.style.width=8+92*(++n)/11+'%';
+const js=['d','geo','parts'],T=await Promise.all(js.map(i=>fetch(i+'.json?v=1798301136').then(r=>r.text()).then(x=>{up();return x})));js.forEach((i,k)=>{const s=document.createElement('script');s.type='application/json';s.id=i;s.textContent=T[k];document.body.append(s)});
+for(const u of ["a0.js", "a1.js", "a2.js", "a3.js", "a4.js", "a5.js", "a6.js", "web.js"])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u+'?v=1798301136';s.onload=()=>{up();ok()};s.onerror=no;document.body.append(s)});
+const l=document.getElementById('ld');l.style.opacity=0;setTimeout(()=>l.remove(),700)})().catch(e=>{document.getElementById('ld').firstChild.textContent='Please reload the page'})</script></body></html>
