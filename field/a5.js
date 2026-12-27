@@ -416,7 +416,8 @@ function purrStep(){const A=window.SOUND&&window.SOUND(),on=A&&shown&&!document.
  for(const id in purrOn){const v=purrOn[id],t=v.c.currentTime,[l,p]=lv[id]||[0,0];v.g.gain.setTargetAtTime(l*.34,t,.25);v.lp.frequency.setTargetAtTime(350+l*3200,t,.25);v.s.playbackRate.setTargetAtTime(.97+l*.06,t,.4);if(v.pan&&l)v.pan.pan.setTargetAtTime(p,t,.15);
    if(l)v.q=0;else if(++v.q>12){v.s.stop();(v.pan||v.g).disconnect();delete purrOn[id]}}}
 setInterval(purrStep,130);
-function fieldStep(dt,t){if(mode==='roam')lavaStep(dt);roamStep(dt);airStep(dt,t);if(walk<1)walk=Math.min(1,walk+dt/2.2);ringStep(dt);
+window.FLD={T,S,get H(){return H},GY,cam,ren,mode:()=>mode,wind:()=>WI.s,step:[]};
+function fieldStep(dt,t){for(const f of window.FLD.step)f(dt,t);if(mode==='roam')lavaStep(dt);roamStep(dt);airStep(dt,t);if(walk<1)walk=Math.min(1,walk+dt/2.2);ringStep(dt);
  const P=spotOf('pedals').p,W=window.WP;W.W.wind=Math.min(75,WI.s*70);W.step(dt,t);P.frame(dt,t);W.sound()}
 const FD={spots:SPOTS.map(s=>[s.id,s.name]),
  walk(id,up){raise=!!up;const was=mode;leaveSit();const n=spotOf(id||'maple');from=to;mode=id?'walk':'all';here=n;lookAz=lookEl=0;zoomK=1;walk=(!from||still||was==='sit')?1:0;draw()},
