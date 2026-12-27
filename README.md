@@ -5,9 +5,10 @@ An experimental microtonal firmware for the M-VAVE FM-1, a modified version of
 
 **Play it in your browser:** https://fm1.proteinmonochord.net
 
-**Status: experimental.** It has not been compiled for or tested on a real FM-1, so there is no file to install yet.
+**Status: experimental.** Version 1.6.1-lab.1 builds and passes its software tests, but nobody has tested it on a real FM-1. It could fail to start and need a USB recovery.
 
 - `index.html`, `demo.html`, `tunings.html`: the website, the playable demo and the tuning library.
+- `fm1-lab-firmware.zip`: the firmware, its installer and `READ-ME-FIRST.txt`. Built without Bluetooth MIDI to make room.
 - `fm1-lab-source.zip`: the complete source code. `LAB.md` inside is the manual, with the build steps.
 - `licenses/`: licences of the parts by others.
 
