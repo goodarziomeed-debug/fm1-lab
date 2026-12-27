@@ -62,7 +62,8 @@ let last=performance.now(),acc=0;
 const c0=new T.Color();
 function step(now){requestAnimationFrame(step);if(document.hidden){if(cur&&!v.paused)v.pause();return}const dt=Math.min(.1,(now-last)/1000);last=now;const t=now/1000,walking=document.body.classList.contains('roam');
  // the closest screen plays its film
- if(walking){let b=null,bd=1e9;for(const s of SCR){const d=Math.hypot(s.x-H.x,s.z-H.z);if(d<bd){bd=d;b=s}}if(shut&&Math.hypot(shut.x-H.x,shut.z-H.z)>17)shut=null;if(!fv.classList.contains('big')){if(bd<11.5&&b!==cur&&b!==shut)play(b);else if(cur&&Math.hypot(cur.x-H.x,cur.z-H.z)>17)stop()}}else if(cur&&!fv.classList.contains('big'))stop();
+ if((window.RECORDING&&window.RECORDING())||(window.PORTABLE&&window.PORTABLE.placing)){if(cur)stop()} // hush while someone records
+ else if(walking){let b=null,bd=1e9;for(const s of SCR){const d=Math.hypot(s.x-H.x,s.z-H.z);if(d<bd){bd=d;b=s}}if(shut&&Math.hypot(shut.x-H.x,shut.z-H.z)>17)shut=null;if(!fv.classList.contains('big')){if(bd<11.5&&b!==cur&&b!==shut)play(b);else if(cur&&Math.hypot(cur.x-H.x,cur.z-H.z)>17)stop()}}else if(cur&&!fv.classList.contains('big'))stop();
  if(cur&&v.paused&&!v.ended&&v.readyState>1)v.play().catch(()=>{});
  // the class talks when you come near
  const cd=Math.hypot(CL.x-H.x,CL.z-H.z),seen=cam.position.distanceTo(G.position)<330;G.visible=seen;

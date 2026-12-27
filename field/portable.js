@@ -3,12 +3,13 @@
 // Delete the file, and its name in index.html, to undo it all.
 (() => {
 if (!window.FILM || !window.FIELD || !window.FILM.ren) return;
-const { T, S, cam, ren, GY, H, body, blocks, RIVER } = window.FILM, F = window.FIELD;
+const { T, S, cam, ren, GY, H, body, blocks, RIVER, WD = [], CUT = { value: 60 } } = window.FILM, F = window.FIELD;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const V = (x, y, z) => new T.Vector3(x, y, z), lam = c => new T.MeshLambertMaterial({ color: c });
-const NAME = Object.fromEntries(F.spots); NAME.river = 'River'; NAME.bird = 'Bird';
-const SAY = { river: 'the river', bird: 'the bird', hurdy: 'the hurdy-gurdy', pedals: 'the pedals', santoor: 'the santoor', stone: 'the stone Saba', metal: 'the metal Saba', solar: 'the solar Saba', diy: 'the DIY Saba', nomex: 'the Nomex Saba' };
+const NAME = Object.fromEntries(F.spots); NAME.river = 'River'; NAME.bird = 'Bird'; NAME.leaves = 'Leaves'; NAME.cricket = 'Cricket';
+const HERE = ['field', 'roam', 'walk', 'sit', 'pedals', 'recorder', 'store', 'item', 'home', 'game', 'wind', 'look']; // every place on the map: you can record in all of them
+const SAY = { river: 'the river', bird: 'the bird', leaves: 'the leaves', cricket: 'the cricket', hurdy: 'the hurdy-gurdy', pedals: 'the pedals', santoor: 'the santoor', stone: 'the stone Saba', metal: 'the metal Saba', solar: 'the solar Saba', diy: 'the DIY Saba', nomex: 'the Nomex Saba' };
 const lower = id => SAY[id] || 'the ' + NAME[id];
 const mesh = (p, g, c, x, y, z) => { const m = new T.Mesh(g, lam(c)); m.position.set(x, y, z); m.castShadow = true; p.add(m); return m; };
 
@@ -39,6 +40,10 @@ body.mic #f8,body.mic #rec,body.mic #trk,body.mic #zm,body.mic #m{visibility:hid
 #mg .lb{position:absolute;left:0;top:0;pointer-events:none;background:rgba(28,40,33,.88);color:#fff;border-radius:9px;padding:4px 9px 6px;font:700 15px system-ui,sans-serif;white-space:nowrap}#mg .lb i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:3px;overflow:hidden}#mg .lb i b{display:block;height:100%;background:#fff}
 #mg .lb.want{background:#ff8c28;color:#1c2821}#mg .lb.want i b{background:#1c2821}
 #mg .aim{position:absolute;left:-28px;top:-28px;width:56px;height:56px;min-height:0;padding:0;border-radius:50%;background:#f4ecd8;border:4px solid #5a3f24;color:#5a3f24;touch-action:none;display:grid;place-content:center;cursor:grab}
+body:is([data-at=home],[data-at=game],[data-at=look],[data-at=wind]) #f8{top:8px;right:124px}body:is([data-at=game],[data-at=look],[data-at=wind]) #m{padding-top:84px}
+#f8s .em{width:100%;margin-bottom:8px;background:#f6c531}.f8w{display:flex;flex-wrap:wrap;gap:8px}.f8w button{flex:1 1 30%;background:#2d463b!important;color:#f7f3e8!important}.f8w [aria-pressed=true]{background:#f6c531!important;color:#1c2821!important}
+#f8q{margin:14px 0!important}#f8g .rd{width:100%;min-height:54px;font-size:20px}#f8g .tx{width:100%;margin-top:4px}.ad{display:block;font:700 16px system-ui,sans-serif;margin-bottom:12px}.ad input{display:block;width:100%;margin-top:6px;padding:12px;border:0;border-radius:10px;font:18px system-ui,sans-serif;background:#f7f3e8;color:#1c2821}
+#f8n{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);max-width:440px;margin:0 auto;display:flex;align-items:center;gap:12px;background:#1c3229;color:#f7f3e8;border-radius:14px;padding:10px 10px 10px 16px;font:600 17px/1.3 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4)}#f8n[hidden]{display:none}#f8n span{flex:1}#f8n button{width:auto;font-size:17px;padding:12px 16px;background:#f6c531}
 @media(max-height:620px){#f8s canvas{height:110px}.f8r input{height:80px}#mg .hh,#mg .ck{margin-bottom:6px}#mg .br span{display:none}}`;
 document.head.append(css);
 
@@ -53,7 +58,7 @@ for (const s of [-1, 1]) mesh(phones, new T.CylinderGeometry(1.05, 1.05, .7, 18)
 let table = null; S.traverse(o => { if (!table && o.isMesh && o.geometry.type === 'CylinderGeometry' && o.material.color && o.material.color.getHex() === 0xd63a2e && Math.abs(o.position.x - .52) < .01 && Math.abs(o.position.y - 2.8) < .01) table = o.parent; });
 let has = false; try { has = localStorage.getItem('field8-carried') === '1'; } catch (e) {}
 const carry = v => { has = v; try { localStorage.setItem('field8-carried', v ? '1' : '0'); } catch (e) {} dress(); };
-function dress() { pack.visible = has; phones.visible = placing || (REC.on && !!spot); if (table) table.visible = !has || screen === 'recorder'; }
+function dress() { bug.visible = post.visible && src.some(s => s.id === 'cricket'); pack.visible = has; phones.visible = placing || (REC.on && !!spot); if (table) table.visible = !has || screen === 'recorder'; }
 
 // ---------- the mic on its stand, and the heart it hears with ----------
 const stand = new T.Group(); stand.visible = false; S.add(stand);
@@ -70,6 +75,8 @@ function setStand() { const y = TALL[mic.h]; stand.position.set(mic.x, GY, mic.z
 const post = new T.Group(); post.visible = false; S.add(post); mesh(post, new T.CylinderGeometry(.7, .8, 9, 8), 0x7a5c3c, 0, 4.5, 0);
 let bird = null; for (const g of S.children) if (g.isGroup && g.children.some(m => m.geometry && m.geometry.type === 'ConeGeometry' && m.material.color.getHex() === 0xe6a23a)) { if (!bird || g.visible) bird = g; }
 if (bird) { bird = bird.clone(); bird.position.set(0, 9, 0); bird.rotation.set(0, 0, 0); bird.scale.setScalar(.85); bird.visible = true; post.add(bird); }
+
+const bug = new T.Group(); bug.visible = false; S.add(bug); mesh(bug, new T.SphereGeometry(.9, 12, 9), 0x3c5a24, 0, 0, 0).scale.set(.8, .7, 1.7); for (const x of [-1, 1]) mesh(bug, new T.BoxGeometry(.18, 1.7, .18), 0x2b431a, x * .8, .5, -.7).rotation.z = x * -.5;
 
 // ---------- what the mic can hear from where it stands ----------
 let src = [], centre = { x: 0, z: 0 }, brief = null, spot = null, placing = false, wind = { a: 0 };
@@ -91,7 +98,7 @@ function keepOut(m) { const d = Math.hypot(m.x - centre.x, m.z - centre.z); if (
 function solve() { for (let r = 0; r <= REACH; r += 5) for (let k = 0, n = r ? 14 : 1; k < n; k++) for (let h = 0; h < 3; h++) for (let j = 0; j < 16; j++) { const q = k / n * Math.PI * 2, m = keepOut({ x: centre.x + Math.sin(q) * r, z: centre.z + Math.cos(q) * r, a: j / 16 * Math.PI * 2, h }); if (judge(m).ok.every(Boolean)) return m; } return null; }
 
 // where are we, and who is playing here
-const roomFor = () => screen === 'sit' || screen === 'walk' ? SC.at || 'maple' : screen === 'pedals' ? 'pedals' : screen === 'recorder' && !has ? 'rec' : null;
+const roomFor = () => screen === 'sit' || screen === 'walk' ? SC.at || 'maple' : screen === 'pedals' ? 'pedals' : screen === 'recorder' && !has ? 'rec' : ['home', 'game', 'wind', 'look'].includes(screen) ? 'maple' : null;
 function setUp() {
   const at = roomFor(), all = blocks(), me = at && all.find(([s]) => s.id === at);
   if (me) { // stand at the edge of the instrument, on the side that faces the middle of the field
@@ -100,12 +107,13 @@ function setUp() {
   wind.a = Math.random() * Math.PI * 2; src = [];
   if (nearRiver(centre.x, centre.z)[1] < REACH + 14) src.push({ id: 'river', x: 0, z: 0, y: 0, ref: 12 });
   all.filter(([s]) => !['sun', 'store', 'rec'].includes(s.id)).map(([s, r]) => [s, r, Math.hypot(s.c.x - centre.x, s.c.z - centre.z) - r]).filter(q => q[2] < REACH - 4).sort((a, b) => a[2] - b[2]).slice(0, 2).forEach(([s, r]) => src.push({ id: s.id, x: s.c.x, z: s.c.z, y: 7, r: r * .7, ref: 12 }));
+  const tree = WD.map(t => [t, Math.hypot(t.x - centre.x, t.z - centre.z)]).filter(q => q[1] > 9 && q[1] < REACH - 4).sort((a, b) => a[1] - b[1])[0]; if (tree) src.push({ id: 'leaves', x: tree[0].x, z: tree[0].z, y: 13, ref: 11 });
   let best = null; for (let i = 0; i < 60 && !best; i++) { const a = Math.random() * 6.283, r = 16 + Math.random() * 12, x = centre.x + Math.sin(a) * r, z = centre.z + Math.cos(a) * r;
     if (nearRiver(x, z)[1] > 13 && all.every(([s, q]) => Math.hypot(s.c.x - x, s.c.z - z) > q * .85)) best = { x, z }; }
   if (!best) best = { x: centre.x + 14, z: centre.z }; post.position.set(best.x, GY, best.z); src.push({ id: 'bird', x: best.x, z: best.z, y: 12, ref: 10 });
-  if (src.length < 2) src.push({ id: 'pedals', x: centre.x - 20, z: centre.z, y: 4, ref: 10, ghost: true });
+  if (src.length < 3) { const dx = best.x - centre.x, dz = best.z - centre.z, q = Math.hypot(dx, dz) || 1, m = keepOut({ x: centre.x - dx / q * 20, z: centre.z - dz / q * 20 }); src.push({ id: 'cricket', x: m.x, z: m.z, y: 1, ref: 10 }); bug.position.set(m.x, GY + 1.2, m.z); }
   // the next brief is whatever the tape has least of; at an instrument, the instrument
-  const count = id => TRACKS.filter(t => t.of === id).length, order = src.filter(s => !s.ghost).sort((a, b) => (b.id === at) - (a.id === at) || count(a.id) - count(b.id) || Math.random() - .5);
+  const count = id => TRACKS.filter(t => t.of === id).length, order = src.slice().sort((a, b) => (b.id === at) - (a.id === at) || count(a.id) - count(b.id) || Math.random() - .5);
   brief = null; let first = null; for (const want of order) { for (const less of src.slice().sort(() => Math.random() - .5)) { if (less === want) continue; brief = { want, less }; first = first || brief; for (let k = 0; k < 6; k++) { if (solve()) return; wind.a += 1.05; } } } brief = first;
 }
 
@@ -120,7 +128,7 @@ function sound() {
   bus.room.connect(bus.tone).connect(bus.dest); bus.room.stream = bus.dest.stream;
   const n = ac.sampleRate * 4, nb = ac.createBuffer(1, n, ac.sampleRate), d = nb.getChannelData(0); let p = 0; for (let i = 0; i < n; i++) { p = p * .6 + (Math.random() * 2 - 1) * .4; d[i] = p; }
   const noise = (f, q, v) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), o = g(0), k = g(v); s.buffer = nb; s.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; s.connect(b).connect(k).connect(o).connect(bus.mix); s.start(0, Math.random() * 3); return o; };
-  voice.river = noise(720, .5, 1.1); const top = noise(1700, 1.4, .8); voice.river2 = top; const lfo = ac.createOscillator(), lg = g(.25); lfo.frequency.value = 2.3; lfo.connect(lg).connect(top.gain); lfo.start(); voice.wind = noise(210, .5, 1.8);
+  voice.river = noise(720, .5, 1.1); const top = noise(1700, 1.4, .8); voice.river2 = top; const lfo = ac.createOscillator(), lg = g(.25); lfo.frequency.value = 2.3; lfo.connect(lg).connect(top.gain); lfo.start(); voice.leaves = noise(3400, .6, .55); { const l = ac.createOscillator(), k = g(.3), n = voice.leaves, o = g(.7); n.disconnect(); n.connect(o).connect(bus.mix); l.frequency.value = .37; l.connect(k).connect(o.gain); l.start(); } voice.wind = noise(210, .5, 1.8);
   return bus;
 }
 function line(id) { if (!voice[id]) { voice[id] = ac.createGain(); voice[id].gain.value = 0; voice[id].connect(bus.mix); } return voice[id]; }
@@ -128,6 +136,7 @@ const BASE = { maple: 130.81, nomex: 196, hurdy: 98, metal: 261.63, santoor: 293
 function play(id, t, k) {
   const o = line(id), f = (BASE[id] || 196) * STEP[k % 8];
   if (id === 'bird') { if (k % 4) return; const go = calm ? 0 : 1; post.userData.sing = go * performance.now(); [[0, .22, 2500, 2500], [.27, .09, 3750, 3750], [.4, .08, 3100, 3100], [.52, .3, 3700, 2700]].forEach(([at, d, a, b]) => { const q = ac.createOscillator(), g = ac.createGain(); q.frequency.setValueAtTime(a, t + at); q.frequency.linearRampToValueAtTime(b, t + at + d); g.gain.setValueAtTime(0, t + at); g.gain.linearRampToValueAtTime(.3, t + at + .02); g.gain.linearRampToValueAtTime(0, t + at + d); q.connect(g).connect(o); q.start(t + at); q.stop(t + at + d + .02); }); return; }
+  if (id === 'cricket') { if (k % 2) return; for (let i = 0; i < 4; i++) { const q = ac.createOscillator(), g = ac.createGain(), at = t + i * .045; q.frequency.value = 4186; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.2, at + .008); g.gain.linearRampToValueAtTime(0, at + .034); q.connect(g).connect(o); q.start(at); q.stop(at + .04); } return; }
   if (id === 'hurdy') { if (k % 4) return; for (const [h, v] of [[1, .12], [1.5, .08], [2, .05]]) { const q = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(); q.type = 'sawtooth'; q.frequency.value = 98 * h * (1 + Math.random() * .003); l.frequency.value = 1100; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .5); g.gain.linearRampToValueAtTime(0, t + 2.1); q.connect(l).connect(g).connect(o); q.start(t); q.stop(t + 2.2); } return; }
   const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = ks(f, id === 'stone' ? .3 : 1); g.gain.value = .75; s.connect(g).connect(o); s.start(t);
 }
@@ -135,7 +144,7 @@ const busy = id => REC.on && ((screen === 'sit' && SC.at === id) || (screen === 
 function listen() {
   if (!bus) return; const t = ac.currentTime, on = placing || (REC.on && spot), set = (n, v) => n && n.gain.setTargetAtTime(v, t, .07);
   set(bus.mix, on ? 1 : 0); set(bus.ear, muted ? 0 : .8); const heard = {};
-  if (on) { for (const s of src) if (!s.ghost) heard[s.id] = hear(s, mic); while (bus.next < t + .35) { if (bus.next < t) bus.next = t + .05; for (const s of src) if (!s.ghost && s.id !== 'river' && !busy(s.id)) play(s.id, bus.next, bus.step); bus.next += .52; bus.step++; } }
+  if (on) { for (const s of src) heard[s.id] = hear(s, mic); while (bus.next < t + .35) { if (bus.next < t) bus.next = t + .05; for (const s of src) if (s.id !== 'river' && s.id !== 'leaves' && !busy(s.id)) play(s.id, bus.next, bus.step); bus.next += .52; bus.step++; } }
   for (const id in voice) if (id !== 'wind' && id !== 'river2') set(voice[id], (heard[id] || 0) ** 1.4 * (id === 'river' ? .5 : .8)); set(voice.river2, (heard.river || 0) ** 1.6 * .5); set(voice.wind, on ? windy(mic) ** 1.5 * .8 : 0);
   if (REC.on && spot) { // how far the mic is from what you are playing right now
     const at = roomFor(), b = at && blocks().find(([s]) => s.id === at), v = b ? hear({ x: b[0].c.x, z: b[0].c.z, y: 7, r: b[1] * .7, ref: 14 }, mic) : hear({ x: H.x, z: H.z, y: 8, r: 3, ref: 16 }, mic);
@@ -151,7 +160,7 @@ mg.innerHTML = `<div class="hd"><div class="br"><b id="mgb"></b><span id="mgs"><
 document.body.append(mg);
 const el = i => document.getElementById(i), eye = new T.PerspectiveCamera(36, 1, 2, 9000), look = V(0, 0, 0), from = { p: V(0, 0, 0), q: new T.Quaternion(), u: 1 };
 let moved = false, won = false, begin = null, last = null;
-const real = ren.render.bind(ren);
+const real = ren.render.bind(ren); let cut0 = 60;
 ren.render = (s, c) => { if (placing) { if (c === cam) { frame(); real(s, eye); } } else { if (post.visible) hop(); real(s, c); } };
 function hop() { if (!bird) return; const a = (performance.now() - (post.userData.sing || -9e9)) / 1000; bird.position.y = 9 + (a < .85 ? Math.abs(Math.sin(a * 16)) * .5 : 0); bird.rotation.x = a < .85 ? -.2 : 0; }
 const box = () => { const r = ren.domElement.getBoundingClientRect(); return r.width ? r : { left: 0, top: 0, width: innerWidth, height: innerHeight }; };
@@ -165,7 +174,7 @@ const toPx = (x, y, z) => { const r = box(), v = V(x, y, z).project(eye); return
 function ground(px, py) { const r = box(), v = V((px - r.left) / r.width * 2 - 1, 1 - (py - r.top) / r.height * 2, .5).unproject(eye).sub(eye.position).normalize(), k = (GY - eye.position.y) / Math.min(-.05, v.y); return [eye.position.x + v.x * k, eye.position.z + v.z * k]; }
 function frame() {
   aimCam(); if (from.u < 1) { from.u = Math.min(1, (performance.now() - from.t) / 700); const k = from.u * from.u * (3 - 2 * from.u), p = eye.position.clone(), q = eye.quaternion.clone(); eye.position.copy(from.p).lerp(p, k); eye.quaternion.copy(from.q).slerp(q, k); }
-  eye.updateMatrixWorld(); hop(); setStand();
+  eye.updateMatrixWorld(); hop(); setStand(); CUT.value = eye.position.distanceTo(look) + 10; // lift the treetops away
   const j = judge(mic), W = box().width, vals = [j.a, j.b, j.w], lim = [LOUD, SOFT, CALM];
   for (let i = 0; i < 3; i++) { const c = el('ck' + i); c.className = j.ok[i] ? 'ok' : ''; c.querySelector('b').style.width = vals[i] * 100 + '%'; c.querySelector('u').style.left = lim[i] * 100 + '%'; }
   src.forEach(s => { if (!s.lb) return; let x = s.x, z = s.z; if (s.id === 'river') { const [p] = nearRiver(mic.x, mic.z); x = p.x; z = p.z; } const q = toPx(x, GY + s.y + 5, z), w = s.lb.offsetWidth; s.lb.style.transform = `translate(${clamp(q[0] - w / 2, 6, W - w - 6)}px,${q[1] - 30}px)`; s.lb.querySelector('b').style.width = hear(s, mic) * 100 + '%'; });
@@ -184,11 +193,11 @@ function place(then) {
   H.key = {}; H.to = H.f = H.st = null; const pad = el('stick'); if (pad) pad.style.display = 'none';
   el('mgb').textContent = 'Catch ' + lower(brief.want.id) + '. Keep ' + lower(brief.less.id) + ' quiet.'; const sh = id => NAME[id];
   [sh(brief.want.id) + ' loud', sh(brief.less.id) + ' soft', 'Little wind'].forEach((t, i) => el('ck' + i).firstChild.textContent = t);
-  const L = el('mgl'); L.textContent = ''; src.forEach(s => { if (s.ghost) return; const d = document.createElement('div'); d.className = 'lb' + (s === brief.want ? ' want' : ''); d.textContent = NAME[s.id]; d.insertAdjacentHTML('beforeend', '<i><b></b></i>'); L.append(d); s.lb = d; });
+  const L = el('mgl'); L.textContent = ''; src.forEach(s => { const d = document.createElement('div'); d.className = 'lb' + (s === brief.want ? ' want' : ''); d.textContent = NAME[s.id]; d.insertAdjacentHTML('beforeend', '<i><b></b></i>'); L.append(d); s.lb = d; });
   won = null; moved = false; from.p.copy(cam.position); from.q.copy(cam.quaternion); from.u = calm ? 1 : 0; from.t = performance.now(); last = document.activeElement;
-  placing = true; document.body.classList.add('mic'); heightBtns(); setStand(); stand.visible = heart.visible = post.visible = true; sheet(false); mg.hidden = false; el('mgr').focus({ preventScroll: true }); dress();
+  cut0 = CUT.value; placing = true; document.body.classList.add('mic'); note8.hidden = true; heightBtns(); setStand(); stand.visible = heart.visible = post.visible = true; sheet(false); mg.hidden = false; el('mgr').focus({ preventScroll: true }); dress();
 }
-function leave() { placing = false; document.body.classList.remove('mic'); heart.visible = false; mg.hidden = true; dress(); if (last && last.isConnected) last.focus({ preventScroll: true }); }
+function leave() { placing = false; CUT.value = cut0; document.body.classList.remove('mic'); heart.visible = false; mg.hidden = true; dress(); if (last && last.isConnected) last.focus({ preventScroll: true }); }
 el('mgx').onclick = () => { leave(); stand.visible = post.visible = false; spot = null; begin = null; };
 el('mgr').onclick = () => { const j = judge(mic); spot = { cx: H.x, cz: H.z, of: brief.want.id, good: j.ok.filter(Boolean).length }; const f = begin; begin = null; leave(); if (f) f(); dress(); };
 mg.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { mic.h = +b.dataset.h; moved = true; heightBtns(); });
@@ -207,7 +216,7 @@ takeRec = () => {
   place(() => { sound(); REC.dest = bus.room; fxWired = null; tag = { of: spot.of, good: spot.good }; take0(); listen(); if (!REC.on) { stand.visible = post.visible = false; } });
 };
 let tag = null;
-function named() { TRACKS.forEach((t, i) => { if (t.of === undefined) { Object.assign(t, tag && i === TRACKS.length - 1 ? tag : { of: null, good: 0 }); peaks(t); } }); }
+function named() { TRACKS.forEach((t, i) => { if (t.of === undefined) { Object.assign(t, tag && i === TRACKS.length - 1 ? tag : { of: null, good: 0 }); peaks(t); if (tag) { tag = null; done8(); } } }); }
 async function peaks(t) { try { const b = await ac.decodeAudioData(await t.blob.arrayBuffer()), d = b.getChannelData(0), n = 120, k = Math.max(1, Math.floor(d.length / n)); let top = .02; t.pk = Array.from({ length: n }, (_, i) => { let m = 0; for (let j = i * k; j < (i + 1) * k; j += 8) m = Math.max(m, Math.abs(d[j] || 0)); top = Math.max(top, m); return m; }).map(v => v / top); t.sec = b.duration; } catch (e) { t.pk = Array(120).fill(.3); } if (!f8s.hidden) lanes(); }
 
 // ---------- the Field-8 in your hand: eight faders, anywhere in the field ----------
@@ -215,7 +224,7 @@ const f8 = document.createElement('button'); f8.id = 'f8'; f8.hidden = true; con
 const f8s = document.createElement('section'); f8s.id = 'f8s'; f8s.hidden = true; f8s.setAttribute('role', 'dialog'); f8s.setAttribute('aria-label', 'Field-8 mixer'); document.body.append(f8s);
 let sel = 0; const quiet = {};
 f8.onclick = () => { audio(); if (!has) { carry(true); face(); } sheet(true); };
-function face() { const show = ['field', 'roam', 'walk', 'sit', 'pedals'].includes(screen) && !(screen === 'field' && SC.menu); f8.hidden = !show; f8.classList.toggle('off', !has); const t = has ? 'Mixer' : 'Take the Field-8'; if (f8.dataset.t !== t) { f8.dataset.t = t; f8.innerHTML = ICON + t; } }
+function face() { const show = HERE.includes(screen) && screen !== 'recorder' && !(screen === 'field' && SC.menu); f8.hidden = !show; f8.classList.toggle('off', !has); const t = has ? 'Mixer' : 'Take the Field-8'; if (f8.dataset.t !== t) { f8.dataset.t = t; f8.innerHTML = ICON + t; } }
 function sheet(v) { if (v) { sel = clamp(sel, 0, Math.max(0, TRACKS.length - 1)); draw(); f8s.hidden = false; lanes(); el('f8x').focus({ preventScroll: true }); } else if (!f8s.hidden) { f8s.hidden = true; } }
 const label = (t, i) => t && t.of ? NAME[t.of] : 'Track ' + (i + 1);
 function lanes() {
@@ -227,7 +236,7 @@ function draw() {
   const n = TRACKS.length, t = TRACKS[sel], on = playing.length > 0;
   f8s.innerHTML = `<header><h2>Field-8</h2><button id="f8x" aria-label="Close the mixer">✕</button></header><canvas id="f8c" role="img" aria-label="${n} of 8 tracks recorded"></canvas>
 <div class="f8r">${VOL.map((v, i) => `<div><label><input type="range" min="0" max="100" value="${Math.round((quiet[i] ?? v) * 100)}" data-v="${i}" aria-label="Track ${i + 1} loudness"></label><button data-t="${i}" class="${i < n ? 'full' : ''}${i === sel && t ? ' sel' : ''}${quiet[i] != null ? ' mut' : ''}" ${i < n ? '' : 'disabled'} aria-label="Track ${i + 1}">${i + 1}</button></div>`).join('')}</div>
-${t ? `<p>${label(t, sel)}${t.sec ? ', ' + Math.round(t.sec) + ' seconds' : ''}. ${['Mic missed all three marks.', 'Mic made 1 of 3 marks.', 'Mic made 2 of 3 marks.', 'Perfect mic spot.'][t.good]}</p><div class="f8t" style="margin-bottom:8px"><button id="f8o">Hear it</button><button id="f8m">${quiet[sel] != null ? 'Unmute' : 'Mute'}</button><button id="f8v">Save</button><button id="f8d">Delete</button></div>` : '<p>No tracks yet. Press Record, place the mic, and catch the first one.</p>'}
+${t ? `<p>${label(t, sel)}${t.sec ? ', ' + Math.round(t.sec) + ' seconds' : ''}. ${['Mic missed all three marks.', 'Mic made 1 of 3 marks.', 'Mic made 2 of 3 marks.', 'Perfect mic spot.'][t.good]}</p><div class="f8t" style="margin-bottom:8px"><button id="f8o">Hear it</button><button id="f8m">${quiet[sel] != null ? 'Unmute' : 'Mute'}</button><button id="f8v">Save</button><button id="f8d">Delete</button></div><button id="f8e" class="em">Email to myself</button>` : '<p>No tracks yet. Press Record, place the mic, and catch the first one.</p>'}
 <div class="f8t"><button class="rd" id="f8r" ${n >= 8 ? 'disabled' : ''}>${n >= 8 ? 'Tape is full' : '● Record'}</button>${n ? `<button id="f8p">${on ? '■ Stop' : '▶ Play all'}</button>` : ''}<button class="tx" id="f8b">Put it back on the table</button></div>`;
   const click = (i, f) => { const b = el(i); if (b) b.onclick = f; }, again = id => { draw(); lanes(); const b = el(id) || el('f8x'); b.focus({ preventScroll: true }); };
   click('f8x', () => { sheet(false); f8.focus({ preventScroll: true }); }); click('f8r', () => { sheet(false); takeRec(); });
@@ -236,15 +245,62 @@ ${t ? `<p>${label(t, sel)}${t.sec ? ', ' + Math.round(t.sec) + ' seconds' : ''}.
   click('f8m', () => { if (quiet[sel] != null) { const v = quiet[sel]; delete quiet[sel]; setVol(sel, v); } else { quiet[sel] = VOL[sel]; setVol(sel, 0); } again('f8m'); });
   click('f8v', async e => { const b = e.currentTarget; try { await saveFile(label(t, sel) + ' ' + (sel + 1) + '.' + t.ext, t.blob); } catch (x) { b.textContent = 'Not saved'; } });
   click('f8d', e => { const b = e.currentTarget; if (b.textContent === 'Delete') { b.textContent = 'Delete it?'; return; } hush(); const keep = VOL.map((v, i) => quiet[i] ?? v); URL.revokeObjectURL(t.url); TRACKS.splice(sel, 1); keep.splice(sel, 1); keep.push(1); const m = Object.keys(quiet).map(Number).filter(i => i !== sel).map(i => i > sel ? i - 1 : i); for (const k in quiet) delete quiet[k]; keep.forEach((v, i) => { if (m.includes(i)) { quiet[i] = v; setVol(i, 0); } else setVol(i, v); }); sel = Math.max(0, Math.min(sel, TRACKS.length - 1)); render(); again('f8x'); });
+  click('f8e', () => { hush(); mail('one'); });
   click('f8b', () => { sheet(false); carry(false); face(); });
   f8s.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { sel = +b.dataset.t; draw(); lanes(); f8s.querySelector(`[data-t="${sel}"]`).focus({ preventScroll: true }); });
   f8s.querySelectorAll('[data-v]').forEach(f => f.oninput = () => { const i = +f.dataset.v; if (quiet[i] != null) { delete quiet[i]; f8s.querySelector(`[data-t="${i}"]`).classList.remove('mut'); } setVol(i, f.value / 100); lanes(); });
 }
+// ---------- email: the recordings, as sound files any phone can play ----------
+// There is no server here. On a phone the share menu hands the files to Mail; without one, they are saved and an email opens to attach them to.
+async function decode(t) { return ac.decodeAudioData(await t.blob.arrayBuffer()); }
+function wav(b, name) { // 16 bit WAV; one channel when both sides are the same
+  const L = b.getChannelData(0), R = b.numberOfChannels > 1 ? b.getChannelData(1) : L; let two = false, top = 1; for (let i = 0; i < L.length; i++) { if (!two && Math.abs(L[i] - R[i]) > .001) two = true; top = Math.max(top, Math.abs(L[i]), Math.abs(R[i])); }
+  const c = two ? 2 : 1, n = L.length, v = new DataView(new ArrayBuffer(44 + n * c * 2)), s = (o, x) => { for (let i = 0; i < x.length; i++) v.setUint8(o + i, x.charCodeAt(i)); };
+  s(0, 'RIFF'); v.setUint32(4, 36 + n * c * 2, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, c, true); v.setUint32(24, b.sampleRate, true); v.setUint32(28, b.sampleRate * c * 2, true); v.setUint16(32, c * 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * c * 2, true);
+  for (let i = 0, o = 44; i < n; i++) { v.setInt16(o, L[i] / top * 32767, true); o += 2; if (two) { v.setInt16(o, R[i] / top * 32767, true); o += 2; } }
+  return new File([v], name, { type: 'audio/wav' });
+}
+async function mixed(parts, small) { // parts: [buffer, loudness]; all of them together at their fader levels
+  const sec = Math.max(...parts.map(p => p[0].duration)), rate = small ? 22050 : ac.sampleRate, O = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(small ? 1 : 2, Math.ceil(sec * rate), rate);
+  for (const [b, v] of parts) { const s = O.createBufferSource(), g = O.createGain(); s.buffer = b; g.gain.value = v; s.connect(g).connect(O.destination); s.start(); } return O.startRendering();
+}
+const MB = 1048576, ROOM = 18 * MB;
+async function pack_(what) {
+  const file = (t, i) => 'Field-8 ' + (i + 1) + ' ' + label(t, i) + '.wav';
+  if (what === 'mix') { const p = []; for (let i = 0; i < TRACKS.length; i++) p.push([await decode(TRACKS[i]), VOL[i]]); let f = wav(await mixed(p), 'Field-8 mix.wav'); if (f.size > ROOM) f = wav(await mixed(p, true), 'Field-8 mix.wav'); return [f]; }
+  const L = what === 'one' ? [[TRACKS[sel], sel]] : TRACKS.map((t, i) => [t, i]), out = []; for (const [t, i] of L) out.push([wav(await decode(t), file(t, i)), t, i]);
+  if (out.reduce((a, q) => a + q[0].size, 0) > ROOM) for (const q of out) q[0] = wav(await mixed([[await decode(q[1]), 1]], true), file(q[1], q[2]));
+  return out.map(q => q[0]);
+}
+let turn = 0;
+function mail(what) {
+  const me = ++turn, t = TRACKS[sel], n = TRACKS.length; let addr = ''; try { addr = localStorage.getItem('field8-email') || ''; } catch (e) {}
+  f8s.innerHTML = `<header><h2>Email to myself</h2><button id="f8x" aria-label="Back to the mixer">✕</button></header><div class="f8w">${[['one', 'Just ' + label(t, sel)], ['mix', 'The whole mix'], ['all', 'Every track']].filter(w => n > 1 || w[0] === 'one').map(([k, x]) => `<button data-w="${k}" aria-pressed="${k === what}">${x}</button>`).join('')}</div><p id="f8q" role="status">Getting the sound ready…</p><div id="f8g"></div>`;
+  f8s.hidden = false; el('f8x').onclick = () => { turn++; draw(); lanes(); el('f8x').focus({ preventScroll: true }); }; el('f8x').focus({ preventScroll: true });
+  f8s.querySelectorAll('[data-w]').forEach(b => b.onclick = () => mail(b.dataset.w));
+  pack_(what).then(files => { if (me !== turn || !el('f8g')) return;
+    const size = files.reduce((a, f) => a + f.size, 0), big = Math.max(.1, size / MB).toFixed(1) + ' MB', q = el('f8q'), g = el('f8g'), many = files.length > 1 ? files.length + ' files' : '1 file';
+    const keep = async () => { for (const f of files) { await saveFile(f.name, f); await new Promise(r => setTimeout(r, 350)); } };
+    const byHand = () => { q.textContent = many + ', ' + big + '. This saves ' + (files.length > 1 ? 'them' : 'it') + ' to your device and opens an email. Attach ' + (files.length > 1 ? 'them' : 'it') + ' there, then send.';
+      g.innerHTML = '<label class="ad">Your email<input id="f8a" type="email" autocomplete="email" inputmode="email"></label><button class="rd" id="f8z">Save and open email</button>'; el('f8a').value = addr;
+      el('f8z').onclick = async () => { const to = el('f8a').value.trim(); if (!/^[^\s@?&]+@[^\s@?&]+$/.test(to)) { q.textContent = 'Type your email address first.'; el('f8a').focus(); return; } try { localStorage.setItem('field8-email', to); } catch (e) {}
+        try { await keep(); const a = document.createElement('a'); a.href = 'mailto:' + encodeURIComponent(to).replace('%40', '@') + '?subject=' + encodeURIComponent('My Field-8 recordings') + '&body=' + encodeURIComponent('Recorded in the open field, proteinmonochord.net\n\nAttach: ' + files.map(f => f.name).join(', ')); a.click(); q.textContent = 'Saved. Attach ' + files.map(f => f.name).join(', ') + ' to the email, then send it.'; } catch (e) { q.textContent = 'The file could not be saved here.'; } }; };
+    let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files })); } catch (e) {}
+    if (!can) { byHand(); return; }
+    q.textContent = many + ', ' + big + '. Choose Mail in the menu that opens. The recording is already attached: add your address and send.';
+    g.innerHTML = '<button class="rd" id="f8z">Open my email</button><button class="tx" id="f8k">Save to this device instead</button>';
+    el('f8z').onclick = () => navigator.share({ files, title: 'My Field-8 recordings' }).then(() => { if (me === turn) q.textContent = 'Handed over to the app you chose.'; }, e => { if (e.name !== 'AbortError' && me === turn) byHand(); });
+    el('f8k').onclick = () => keep().then(() => { q.textContent = 'Saved.'; }, () => { q.textContent = 'The file could not be saved here.'; });
+  }, () => { if (me === turn && el('f8q')) el('f8q').textContent = 'This recording could not be read. Try Save in the mixer.'; });
+}
+// a small note when a take is done, with email one tap away
+const note8 = document.createElement('div'); note8.id = 'f8n'; note8.hidden = true; note8.setAttribute('role', 'status'); document.body.append(note8); let noteT = 0;
+function done8() { const i = TRACKS.length - 1; clearTimeout(noteT); note8.innerHTML = '<span></span><button>Email it</button>'; note8.firstChild.textContent = label(TRACKS[i], i) + ' is on track ' + (i + 1) + '.'; note8.hidden = false; note8.lastChild.onclick = () => { note8.hidden = true; sel = i; mail('one'); }; noteT = setTimeout(() => { note8.hidden = true; }, 9000); }
 f8s.addEventListener('keydown', e => { if (e.key === 'Escape') { sheet(false); f8.focus({ preventScroll: true }); } e.stopPropagation(); });
 addEventListener('resize', () => { if (!f8s.hidden) lanes(); });
 
 const render0 = render;
-render = () => { render0(); named(); face(); dress(); if (!f8s.hidden) { if (f8.hidden) sheet(false); else { draw(); lanes(); } } };
+render = () => { render0(); document.body.dataset.at = screen; if (HERE.includes(screen) || REC.on) { el('rec').hidden = false; el('trk').hidden = !TRACKS.length && !REC.on; document.body.classList.toggle('tk', !el('trk').hidden); } named(); face(); dress(); if (!f8s.hidden) { if (f8.hidden) sheet(false); else if (el('f8c')) { draw(); lanes(); } } };
 window.PORTABLE = { get placing() { return placing; }, get brief() { return brief; }, mic, judge: () => judge(mic), solve, src: () => src, get carried() { return has; } };
 render();
 })();
