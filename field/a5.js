@@ -42,7 +42,7 @@ PATH.forEach(p=>{if(Math.hypot(p.x,p.z)<620)CLEAR.push([p.x,p.z,11])});
 RIVER.forEach((p,i)=>{if(i%3===0&&Math.hypot(p.x,p.z)<600)CLEAR.push([p.x,p.z,13])});
 // the wild instruments: a ring of percussion, then a ring of strange tunings, out where the woods used to be. Clear of the river and the path
 window.WILD=[];{const put=(id,deg,r0)=>{for(let k=0;k<240;k++){const a=(deg+(k%2?1:-1)*Math.ceil(k/2)*1.1)*Math.PI/180,r=r0+(k%5-2)*9,x=Math.cos(a)*r,z=Math.sin(a)*r;if(RIVER.every(p=>Math.hypot(p.x-x,p.z-z)>34)&&PATH.every(p=>Math.hypot(p.x-x,p.z-z)>30)&&window.WILD.every(w=>Math.hypot(w.x-x,w.z-z)>66)){window.WILD.push({id,x,z});CLEAR.push([x,z,26]);return}}};
- ['drums','marimba','jars','logs','gongs','stones','rattles'].forEach((id,i)=>put(id,20+i*51,268));['diamond','twelfths','bowls','shruti','pipes','thirtyone','fortythree'].forEach((id,i)=>put(id,45+i*51,392))}
+ ['drums','marimba','jars','logs','gongs','stones','rattles'].forEach((id,i)=>put(id,20+i*51,268));['diamond','twelfths','bowls','shruti','pipes','thirtyone','fortythree'].forEach((id,i)=>put(id,45+i*51,392));put('noise',68,452);put('bow',238,452)}
 const spot=(a0,a1)=>{let a,r,x,z,n=0;do{a=rn()*Math.PI*2;r=a0+rn()*(a1-a0);x=Math.cos(a)*r;z=Math.sin(a)*r}while(n++<12&&CLEAR.some(c=>Math.hypot(x-c[0],z-c[1])<c[2]));D.position.set(x,GY,z);return r};
 const grass=()=>sway(new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide}),'0.34');
 inst(tuft,grass(),4400,i=>{const r=spot(28,330);const s=2.2+Math.min(1,r/190)*4+rn()*2;D.scale.set(s*1.5,s,s*1.5);D.rotation.y=rn()*6;return GC[i%6]});
