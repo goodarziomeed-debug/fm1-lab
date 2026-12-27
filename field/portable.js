@@ -7,7 +7,7 @@ const { T, S, cam, ren, GY, H, body, blocks, RIVER, WD = [], CUT = { value: 60 }
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const V = (x, y, z) => new T.Vector3(x, y, z), lam = c => new T.MeshLambertMaterial({ color: c });
-const NAME = Object.fromEntries(F.spots); NAME.river = 'River'; NAME.bird = 'Bird'; NAME.leaves = 'Leaves'; NAME.cricket = 'Cricket';
+const NAME = Object.fromEntries(F.spots); NAME.river = 'River'; NAME.bird = 'Bird'; NAME.leaves = 'Leaves'; NAME.cricket = 'Cricket'; Object.assign(NAME, { outside: 'Outside', both: 'Me, outside', blend: 'Blend', ears: 'Two ears', chase: 'The bird', gusts: 'Between gusts', far: 'Far mic', feet: 'Mixed by feet' });
 const HERE = ['field', 'roam', 'walk', 'sit', 'pedals', 'recorder', 'store', 'item', 'home', 'game', 'wind', 'look']; // every place on the map: you can record in all of them
 const SAY = { river: 'the river', bird: 'the bird', leaves: 'the leaves', cricket: 'the cricket', hurdy: 'the hurdy-gurdy', pedals: 'the pedals', santoor: 'the santoor', stone: 'the stone Saba', metal: 'the metal Saba', solar: 'the solar Saba', diy: 'the DIY Saba', nomex: 'the Nomex Saba' };
 const lower = id => SAY[id] || 'the ' + NAME[id];
@@ -17,7 +17,7 @@ const mesh = (p, g, c, x, y, z) => { const m = new T.Mesh(g, lam(c)); m.position
 const css = document.createElement('style');
 css.textContent = `
 #f8{position:fixed;z-index:6;right:8px;top:66px;width:76px;padding:7px 6px 6px;border-radius:12px;background:#1c3229;color:#f6c531;font:700 13px/1.15 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-#f8[hidden],#f8s[hidden],#mg[hidden]{display:none}#f8 svg{display:block;width:100%;height:auto;margin-bottom:4px}#f8.off{background:#efeadf;color:#1c2821}
+#f8[hidden],#f8s[hidden],#mg[hidden]{display:none}#f8 svg{pointer-events:none;display:block;width:100%;height:auto;margin-bottom:4px}#f8.off{background:#efeadf;color:#1c2821}
 #f8s{position:fixed;z-index:45;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:88vh;max-height:88dvh;overflow:auto;background:#1c3229;color:#f7f3e8;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 30px rgba(0,0,0,.45)}
 #f8s header{display:flex;align-items:center;gap:10px;margin-bottom:10px}#f8s h2{flex:1;margin:0;color:#f6c531;text-shadow:none;font:800 27px system-ui,sans-serif}
 #f8s button,#mg button{width:auto;font:700 17px/1.2 system-ui,sans-serif;padding:12px 14px;min-height:46px;border-radius:12px}
@@ -124,9 +124,9 @@ function sound() {
   if (!ac) return null; if (bus && bus.ac === ac) return bus;
   const g = v => { const n = ac.createGain(); n.gain.value = v; return n; };
   bus = { ac, mix: g(0), ear: g(.8), tape: g(2), room: g(1), tone: ac.createBiquadFilter(), dest: ac.createMediaStreamDestination(), next: 0, step: 0 };
-  bus.tone.type = 'lowpass'; bus.tone.frequency.value = 12000; bus.mix.connect(bus.ear).connect(ac.destination); bus.mix.connect(bus.tape).connect(bus.dest);
+  bus.tone.type = 'lowpass'; bus.tone.frequency.value = 12000; bus.mix.connect(bus.ear).connect(ac.destination); bus.mix.connect(bus.tape).connect(bus.dest); bus.out = g(1); bus.tape.connect(bus.out);
   // the site's own strings reach the tape through here, so where the mic stands is what you get
-  bus.room.connect(bus.tone).connect(bus.dest); bus.room.stream = bus.dest.stream;
+  bus.room.connect(bus.tone).connect(bus.dest); bus.tone.connect(bus.out); bus.room.stream = bus.dest.stream; bus.room.tap = bus.out; // the desk listens at bus.out
   const n = ac.sampleRate * 4, nb = ac.createBuffer(1, n, ac.sampleRate), d = nb.getChannelData(0); let p = 0; for (let i = 0; i < n; i++) { p = p * .6 + (Math.random() * 2 - 1) * .4; d[i] = p; }
   const noise = (f, q, v) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), o = g(0), k = g(v); s.buffer = nb; s.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; s.connect(b).connect(k).connect(o).connect(bus.mix); s.start(0, Math.random() * 3); return o; };
   voice.river = noise(720, .5, 1.1); const top = noise(1700, 1.4, .8); voice.river2 = top; const lfo = ac.createOscillator(), lg = g(.25); lfo.frequency.value = 2.3; lfo.connect(lg).connect(top.gain); lfo.start(); voice.leaves = noise(3400, .6, .55); { const l = ac.createOscillator(), k = g(.3), n = voice.leaves, o = g(.7); n.disconnect(); n.connect(o).connect(bus.mix); l.frequency.value = .37; l.connect(k).connect(o.gain); l.start(); } voice.wind = noise(210, .5, 1.8);
@@ -229,12 +229,13 @@ const shelf = (() => {
 const take0 = takeRec;
 takeRec = () => {
   if (REC.on) { take0(); setTimeout(() => { if (!REC.on) { stand.visible = post.visible = false; dress(); } }, 60); return; }
-  if (TRACKS.length >= 8) { sheet(true); return; }
+  if (window.DESK && window.DESK.input === 'mic') { take0(); return; } // the real outside needs no make-believe mic
+  if (TRACKS.length >= 8 && !(window.DESK && window.DESK.punching)) { sheet(true); if (window.DESK) { window.DESK.tab('tape'); window.DESK.say('The tape is full. Blend the tracks into one to keep going.'); } return; }
   place(() => { sound(); REC.dest = bus.room; fxWired = null; tag = { of: spot.of, good: spot.good }; take0(); listen(); if (!REC.on) { stand.visible = post.visible = false; } });
 };
 let tag = null;
 function named() { TRACKS.forEach((t, i) => { if (t.of === undefined) { Object.assign(t, tag && i === TRACKS.length - 1 ? tag : { of: null, good: 0 }); peaks(t); if (tag) { tag = null; done8(); } } }); }
-async function peaks(t) { try { const b = await ac.decodeAudioData(await t.blob.arrayBuffer()), d = b.getChannelData(0), n = 120, k = Math.max(1, Math.floor(d.length / n)); let top = .02; t.pk = Array.from({ length: n }, (_, i) => { let m = 0; for (let j = i * k; j < (i + 1) * k; j += 8) m = Math.max(m, Math.abs(d[j] || 0)); top = Math.max(top, m); return m; }).map(v => v / top); t.sec = b.duration; } catch (e) { t.pk = Array(120).fill(.3); } if (!f8s.hidden && el('f8c')) lanes(); if (TRACKS.includes(t)) { await shelf.add(t); if (!TRACKS.includes(t)) shelf.prune(TRACKS); if (!shelf.works) { note8.hidden = false; note8.firstChild && (note8.firstChild.textContent = shelf.says); } } }
+async function peaks(t) { const was = t.blob; try { const b = t.buf || await ac.decodeAudioData(await t.blob.arrayBuffer()), d = b.getChannelData(0), n = 120, k = Math.max(1, Math.floor(d.length / n)); let top = .02; t.pk = Array.from({ length: n }, (_, i) => { let m = 0; for (let j = i * k; j < (i + 1) * k; j += 8) m = Math.max(m, Math.abs(d[j] || 0)); top = Math.max(top, m); return m; }).map(v => v / top); t.sec = b.duration; } catch (e) { t.pk = Array(120).fill(.3); } if (window.DESK) window.DESK.draw(); if (!f8s.hidden && el('f8c')) lanes(); if (TRACKS.includes(t)) { await shelf.add(t); if (!TRACKS.includes(t)) shelf.prune(TRACKS); if (!shelf.works) { note8.hidden = false; note8.firstChild && (note8.firstChild.textContent = shelf.says); } } }
 
 // ---------- the Field-8 in your hand: eight faders, anywhere in the field ----------
 const f8 = document.createElement('button'); f8.id = 'f8'; f8.hidden = true; const ICON = '<svg viewBox="0 0 64 34" aria-hidden="true"><rect x="1" y="1" width="62" height="32" rx="4" fill="#24473a" stroke="#0c1c15" stroke-width="2"/><rect x="6" y="6" width="28" height="12" fill="#071018"/><path d="M8 9h22M8 12h16M8 15h20" stroke="#7fe0a2" stroke-width="1.6"/><circle cx="43" cy="12" r="5" fill="#d63a2e"/><circle cx="55" cy="12" r="3.6" fill="#8d8f8c"/>' + Array.from({ length: 8 }, (_, i) => `<rect x="${7 + i * 6.5}" y="${22 + (i * 5) % 4}" width="4.4" height="5" fill="${i % 2 ? '#f6c531' : '#f2e8cf'}"/>`).join('') + '</svg>'; document.body.append(f8);
@@ -242,7 +243,7 @@ const f8s = document.createElement('section'); f8s.id = 'f8s'; f8s.hidden = true
 let sel = 0; const quiet = {};
 f8.onclick = () => { audio(); if (!has) { carry(true); face(); } sheet(true); };
 function face() { const show = HERE.includes(screen) && screen !== 'recorder' && !(screen === 'field' && SC.menu); f8.hidden = !show; f8.classList.toggle('off', !has); const t = has ? 'Mixer' : 'Take the Field-8'; if (f8.dataset.t !== t) { f8.dataset.t = t; f8.innerHTML = ICON + t; } }
-function sheet(v) { if (v) { sel = clamp(sel, 0, Math.max(0, TRACKS.length - 1)); draw(); f8s.hidden = false; lanes(); el('f8x').focus({ preventScroll: true }); } else if (!f8s.hidden) { f8s.hidden = true; } }
+function sheet(v) { if (v && window.DESK) { window.DESK.open(true); return; } if (v) { sel = clamp(sel, 0, Math.max(0, TRACKS.length - 1)); draw(); f8s.hidden = false; lanes(); el('f8x').focus({ preventScroll: true }); } else if (!f8s.hidden) { f8s.hidden = true; } }
 const label = (t, i) => t && t.of ? NAME[t.of] : 'Track ' + (i + 1);
 function lanes() {
   const c = el('f8c'); if (!c) return; const w = c.clientWidth, h = c.clientHeight, r = Math.min(2, devicePixelRatio || 1); c.width = w * r; c.height = h * r; const x = c.getContext('2d'); x.scale(r, r); const lh = h / 8;
@@ -284,6 +285,7 @@ async function mixed(parts, small) { // parts: [buffer, loudness]; all of them t
 const MB = 1048576, ROOM = 18 * MB;
 async function pack_(what) {
   const file = (t, i) => 'Field-8 ' + (i + 1) + ' ' + label(t, i) + '.wav';
+  if (what === 'mix' && window.DESK) { const b = await window.DESK.bounce(); let f = wav(b, 'Field-8 mix.wav'); if (f.size > ROOM) f = wav(await mixed([[b, 1]], true), 'Field-8 mix.wav'); return [f]; }
   if (what === 'mix') { const p = []; for (let i = 0; i < TRACKS.length; i++) p.push([await decode(TRACKS[i]), VOL[i]]); let f = wav(await mixed(p), 'Field-8 mix.wav'); if (f.size > ROOM) f = wav(await mixed(p, true), 'Field-8 mix.wav'); return [f]; }
   const L = what === 'one' ? [[TRACKS[sel], sel]] : TRACKS.map((t, i) => [t, i]), out = []; for (const [t, i] of L) out.push([wav(await decode(t), file(t, i)), t, i]);
   if (out.reduce((a, q) => a + q[0].size, 0) > ROOM) for (const q of out) q[0] = wav(await mixed([[await decode(q[1]), 1]], true), file(q[1], q[2]));
@@ -293,7 +295,7 @@ let turn = 0;
 function mail(what) {
   const me = ++turn, t = TRACKS[sel], n = TRACKS.length; let addr = ''; try { addr = localStorage.getItem('field8-email') || ''; } catch (e) {}
   f8s.innerHTML = `<header><h2>Email to myself</h2><button id="f8x" aria-label="Back to the mixer">✕</button></header><div class="f8w">${[['one', 'Just ' + label(t, sel)], ['mix', 'The whole mix'], ['all', 'Every track']].filter(w => n > 1 || w[0] === 'one').map(([k, x]) => `<button data-w="${k}" aria-pressed="${k === what}">${x}</button>`).join('')}</div><p id="f8q" role="status">Getting the sound ready…</p><div id="f8g"></div>`;
-  f8s.hidden = false; el('f8x').onclick = () => { turn++; draw(); lanes(); el('f8x').focus({ preventScroll: true }); }; el('f8x').focus({ preventScroll: true });
+  f8s.hidden = false; el('f8x').onclick = () => { turn++; if (window.DESK) { f8s.hidden = true; window.DESK.open(true); return; } draw(); lanes(); el('f8x').focus({ preventScroll: true }); }; el('f8x').focus({ preventScroll: true });
   f8s.querySelectorAll('[data-w]').forEach(b => b.onclick = () => mail(b.dataset.w));
   pack_(what).then(files => { if (me !== turn || !el('f8g')) return;
     const size = files.reduce((a, f) => a + f.size, 0), big = Math.max(.1, size / MB).toFixed(1) + ' MB', q = el('f8q'), g = el('f8g'), many = files.length > 1 ? files.length + ' files' : '1 file';
@@ -320,7 +322,7 @@ const render0 = render;
 render = () => { render0(); if (kept) { shelf.prune(TRACKS); shelf.mix(TRACKS, VOL, quiet); } document.body.dataset.at = screen; if (HERE.includes(screen) || REC.on) { el('rec').hidden = false; el('trk').hidden = !TRACKS.length && !REC.on; document.body.classList.toggle('tk', !el('trk').hidden); } named(); face(); dress(); if (!f8s.hidden) { if (f8.hidden) sheet(false); else if (el('f8c')) { draw(); lanes(); } } };
 let kept = false;
 shelf.load().then(list => { const fresh = TRACKS.splice(0); list = list.slice(0, 8 - fresh.length); list.forEach(t => { t.url = URL.createObjectURL(t.blob); t.of = t.of ?? null; delete t.name; TRACKS.push(t); }); TRACKS.push(...fresh);
-  list.forEach((t, i) => { if (t.fader) { if (t.fader[1]) quiet[i] = t.fader[0]; setVol(i, t.fader[1] ? 0 : t.fader[0]); } }); kept = true; if (list.length && !placing) render(); });
-window.PORTABLE = { get placing() { return placing; }, get brief() { return brief; }, mic, judge: () => judge(mic), solve, src: () => src, get carried() { return has; } };
+  if (window.DESK) window.DESK.mix(); else list.forEach((t, i) => { if (t.fader) { if (t.fader[1]) quiet[i] = t.fader[0]; setVol(i, t.fader[1] ? 0 : t.fader[0]); } }); kept = true; if (list.length && !placing) render(); });
+window.PORTABLE = { get placing() { return placing; }, get brief() { return brief; }, mic, judge: () => judge(mic), solve, src: () => src, get carried() { return has; }, NAME, wav, peaks, label, get shelf() { return shelf; }, get bus() { return bus; }, sound, clearTag() { tag = null; }, noteTake: done8, raw: () => take0(), mail(what, i) { sel = clamp(i || 0, 0, TRACKS.length - 1); mail(what); }, putBack() { carry(false); face(); }, hear, nearRiver, blocks };
 render();
 })();
