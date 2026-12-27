@@ -1,10 +1,24 @@
 // ---------- the Field-8 in the plein air school: carry it through the forest and the Vermont woods ----------
-// Cargo loads this file on /?plein-air. It leaves the school's own tape machine and mixer alone and changes none of its files:
+// Cargo loads this file on /?plein-air. The Field-8 takes the place of the school's own tape machine; the school's mixer stays. It changes none of the school's files:
 // it listens to what the school is sounding, asks where you are, and keeps its own eight tracks.
 // Everything it draws lives in a sealed layer (a shadow root), so the school's pop-up rules never touch it.
 // To undo: take the one script line out of Cargo.
 (() => {
 if (window.__field8) return; window.__field8 = 1;
+// ---------- the school's words about its old tape recorder, said of the Field-8 instead: on the page and aloud ----------
+const WORDS = [
+  [/Open it from the little tape recorder at the top left\./g, 'Open it from the little mixer at the top left.'],
+  [/The tape recorder in the corner records what you hear\./g, 'The Field-8 records what you hear.'],
+  [/Four tape recorders are hidden in the forest, and each one you find[\s\S]*?learn the tape loop\./g, 'Tap the Field-8, press Record, and place the microphone. It keeps what you hear on eight tracks while your other takes play along, and you can email your takes to yourself.'],
+  [/Open the mixer with the tape machine at the top left/g, 'Open the mixer at the top left'],
+  [/The tape machine in the middle of the desk is your recorder:[\s\S]*?the Master does not\./g, 'The Field-8 is your recorder. Tap it, press Record, place the microphone, and tap it again to stop. It keeps eight tracks, and you can email them to yourself. Faders change what it hears; the Master does not.'],
+  [/Tap ▤ Arrange above the tape machine/g, 'Tap ▤ Tracks above the mixer'],
+  [/Along the bottom: ◀◀ ▶ ■ ● ▶▶ run the recorder \(and the board game’s tile recording\)\. Your SMC-Mixer’s transport and Chocolate Plus pedals press the same keys\./g, 'Your SMC-Mixer’s transport and Chocolate Plus pedals run the Field-8: record, play and stop. While you record a tile in the board game, they run that.'],
+  [/ Bring two tape recorders and they teach you the tape loop\./g, ''], [/Bring in the tape machine’s takes and the board game/g, 'Bring in your Field-8 takes and the board game'], [/record on the tape machine or play the board game first/g, 'record on the Field-8 or play the board game first'],
+  [/Put the last on the tape/g, 'Put the last on the Field-8'], [/^On the tape$/g, 'On the Field-8'], [/Your voice is on tape\./g, 'Your voice is recorded.'], [/(Open|Minimize) the mixer and tape machine/g, '$1 the mixer'],
+  [/Record a little piece here with the tape, and it keeps the name of this place\./g, 'Record a little piece here with the Field-8, and it keeps the name of this place.']];
+const reword = t => { if (!/tape/i.test(t) && !/Along the bottom: ◀◀/.test(t)) return t; for (const [a, b] of WORDS) t = t.replace(a, b); return t; };
+const rewordIn = n => { if (n.nodeType === 3) { const t = reword(n.data); if (t !== n.data) n.data = t; } else if (n.nodeType === 1 && !/^(SCRIPT|STYLE|CANVAS|IFRAME)$/.test(n.tagName)) { const w = document.createTreeWalker(n, 4); let q; while ((q = w.nextNode())) if (q.data.length < 4000 && !/^(SCRIPT|STYLE)$/.test(q.parentNode.tagName)) { const t = reword(q.data); if (t !== q.data) q.data = t; } } };
 if (!/(^|[?&])plein-air/.test(location.search) && !/still/.test(location.hash) && !window.__gi) { // you can also step in from the front page without a reload
   const t = setInterval(() => { if (window.__gi) { clearInterval(t); start(); } }, 1500); return; }
 const wait = setInterval(() => { if (window.__gi && window.__walk) { clearInterval(wait); start(); } }, 500);
@@ -20,8 +34,9 @@ const root = host.attachShadow({ mode: 'open' }), el = i => root.getElementById(
 for (const t of ['pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mouseup', 'click', 'touchstart', 'touchmove', 'touchend', 'wheel', 'keydown', 'keyup']) host.addEventListener(t, e => e.stopPropagation());
 const css = document.createElement('style'); css.textContent = `
 *{box-sizing:border-box}button{border:0;border-radius:14px;background:#efeadf;color:#1c2821;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.4}
-#f8{position:fixed;right:calc(10px + var(--ttmenu,0px) + env(safe-area-inset-right,0px));bottom:max(calc(var(--ttdesk,0px) + 22px),174px);width:76px;padding:7px 6px 6px;border-radius:12px;background:#1c3229;color:#f6c531;font:700 13px/1.15 system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+#f8{position:fixed;right:calc(10px + var(--ttmenu,0px) + env(safe-area-inset-right,0px));bottom:max(calc(var(--ttdesk,0px) + 50px),174px);width:76px;padding:7px 6px 6px;border-radius:12px;background:#1c3229;color:#f6c531;font:700 13px/1.15 system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.5)}
 @media(min-width:821px){#f8{bottom:max(calc(var(--ttdesk,0px) + 66px),174px)}}
+#f8.up{right:calc(156px + var(--ttmenu,0px) + env(safe-area-inset-right,0px));bottom:calc(var(--ttdesk,0px) + 50px)}
 #f8[hidden],#f8s[hidden],#mg[hidden],#f8n[hidden]{display:none}#f8 svg{display:block;width:100%;height:auto;margin-bottom:4px}#f8.on{background:#d63a2e;color:#fff}
 #f8s{position:fixed;z-index:45;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:88vh;max-height:88dvh;overflow:auto;background:#1c3229;color:#f7f3e8;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 30px rgba(0,0,0,.45)}
 #f8s header{display:flex;align-items:center;gap:10px;margin-bottom:10px}#f8s h2{flex:1;margin:0;color:#f6c531;text-shadow:none;font:800 27px system-ui,sans-serif}
@@ -211,7 +226,7 @@ const label = (t, i) => (t && t.name) || 'Track ' + (i + 1);
 function record() { if (REC.on) { stop(); return; } if (TRACKS.length >= 8) { sheet(true); return; } need(TRACKS); place(roller); }
 function roller() { sound(); const st = worldStream(); if (worldIn) { try { worldIn.disconnect(); } catch (e) {} worldIn = null; } if (st) try { worldIn = ac.createMediaStreamSource(st); worldIn.connect(bus.room); } catch (e) {}
   const m = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(x => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)); let r; try { r = new MediaRecorder(bus.dest.stream, m ? { mimeType: m } : undefined); } catch (e) { say('This browser cannot record here.'); spot = null; return; }
-  const ch = [], at = spot; r.ondataavailable = e => { if (e.data && e.data.size) ch.push(e.data); }; r.onstop = async () => { const blob = new Blob(ch, { type: r.mimeType || m || 'audio/webm' }); try { const buf = await ac.decodeAudioData(await blob.arrayBuffer()), t = Object.assign({ blob, buf, ext: /mp4/.test(blob.type) ? 'm4a' : 'webm' }, at); peaks(t); TRACKS.push(t); shelf.add(t).then(ok => { if (!TRACKS.includes(t)) shelf.prune(TRACKS); else if (!ok) say(shelf.says, true); }); sel = TRACKS.length - 1; say(t.name + ' is on track ' + TRACKS.length + '.', true); } catch (e) { say('That take did not keep. Try again.'); } face(); };
+  const ch = [], at = spot; r.ondataavailable = e => { if (e.data && e.data.size) ch.push(e.data); }; r.onstop = async () => { const blob = new Blob(ch, { type: r.mimeType || m || 'audio/webm' }); try { const buf = await ac.decodeAudioData(await blob.arrayBuffer()), t = Object.assign({ blob, buf, ext: /mp4/.test(blob.type) ? 'm4a' : 'webm' }, at); peaks(t); TRACKS.push(t); shelf.add(t).then(ok => { if (!TRACKS.includes(t)) shelf.prune(TRACKS); else if (!ok) say(shelf.says, true); }); sel = TRACKS.length - 1; share(); say(t.name + ' is on track ' + TRACKS.length + '.', true); } catch (e) { say('That take did not keep. Try again.'); } face(); };
   roll(TRACKS); REC.r = r; REC.on = true; REC.t = performance.now(); r.start(); listen(); face(); }
 function stop() { REC.on = false; hush(); spot = null; try { REC.r.stop(); } catch (e) {} if (worldIn) { try { worldIn.disconnect(); } catch (e) {} worldIn = null; } listen(); face(); }
 function peaks(t) { const d = t.buf.getChannelData(0), n = 120, k = Math.max(1, Math.floor(d.length / n)); let top = .02; t.pk = Array.from({ length: n }, (_, i) => { let m = 0; for (let j = i * k; j < (i + 1) * k; j += 8) m = Math.max(m, Math.abs(d[j] || 0)); top = Math.max(top, m); return m; }).map(v => v / top); t.sec = t.buf.duration; }
@@ -223,7 +238,7 @@ const note = document.createElement('div'); note.id = 'f8n'; note.hidden = true;
 function say(t, mailIt) { clearTimeout(noteT); note.innerHTML = '<span></span>' + (mailIt ? '<button>Email it</button>' : ''); note.firstChild.textContent = t; note.hidden = false; if (mailIt) note.lastChild.onclick = () => { note.hidden = true; mail('one'); }; noteT = setTimeout(() => { note.hidden = true; }, 9000); }
 // it waits out of sight while the school's opening plays, exactly as the school's own tape machine does
 const ready = () => !H.classList.contains('pm-tuning') && !(H.classList.contains('tt-gen-calm') && !H.classList.contains('tt-gen-mix')) && !document.getElementById('joined');
-let shown = ''; function face() { const s = REC.on ? Math.floor((performance.now() - REC.t) / 1000) : 0, t = REC.on ? '■ Stop ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : 'Field-8'; f8.hidden = placing || !f8s.hidden || (!REC.on && !ready()); f8.classList.toggle('on', REC.on); if (shown !== t) { shown = t; f8.innerHTML = ICON + t; f8.setAttribute('aria-label', REC.on ? 'Stop recording' : 'Open the Field-8'); } }
+let shown = ''; function face() { const s = REC.on ? Math.floor((performance.now() - REC.t) / 1000) : 0, t = REC.on ? '■ Stop ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : 'Field-8'; f8.hidden = placing || !f8s.hidden || (!REC.on && !ready()); f8.classList.toggle('on', REC.on); f8.classList.toggle('up', !H.classList.contains('ttrig-min')); if (shown !== t) { shown = t; f8.innerHTML = ICON + t; f8.setAttribute('aria-label', REC.on ? 'Stop recording' : 'Open the Field-8'); } }
 f8.onclick = () => { audio(); if (REC.on) stop(); else sheet(true); }; setInterval(face, 400);
 function sheet(v) { if (v) { sel = clamp(sel, 0, Math.max(0, TRACKS.length - 1)); note.hidden = true; draw(); f8s.hidden = false; lanes(); face(); el('f8x').focus({ preventScroll: true }); } else { f8s.hidden = true; turn++; face(); } }
 function lanes() {
@@ -244,7 +259,7 @@ ${t ? `<p id="f8i"></p><div class="f8t" style="margin-bottom:8px"><button id="f8
   click('f8p', async () => { if (playing.length) hush(); else { sound(); await need(TRACKS); if (f8s.hidden || placing) return; roll(TRACKS, over); } again('f8p'); }); click('f8o', async () => { sound(); await need([t]); if (f8s.hidden || placing) return; roll([t], over); again('f8o'); });
   click('f8m', () => { if (quiet[sel] != null) { const v = quiet[sel]; delete quiet[sel]; setVol(sel, v); } else { quiet[sel] = VOL[sel]; setVol(sel, 0); } shelf.mix(TRACKS, VOL, quiet); again('f8m'); });
   click('f8v', () => saveFile(t.name + ' ' + (sel + 1) + '.' + t.ext, t.blob)); click('f8e', () => { hush(); mail('one'); });
-  click('f8d', e => { const b = e.currentTarget; if (b.textContent === 'Delete') { b.textContent = 'Delete it?'; return; } hush(); const keep = VOL.map((v, i) => quiet[i] ?? v), m = Object.keys(quiet).map(Number).filter(i => i !== sel).map(i => i > sel ? i - 1 : i); TRACKS.splice(sel, 1); keep.splice(sel, 1); keep.push(1); for (const k in quiet) delete quiet[k]; keep.forEach((v, i) => { if (m.includes(i)) { quiet[i] = v; setVol(i, 0); } else setVol(i, v); }); sel = clamp(sel, 0, Math.max(0, TRACKS.length - 1)); shelf.prune(TRACKS); shelf.mix(TRACKS, VOL, quiet); again('f8x'); });
+  click('f8d', e => { const b = e.currentTarget; if (b.textContent === 'Delete') { b.textContent = 'Delete it?'; return; } hush(); const keep = VOL.map((v, i) => quiet[i] ?? v), m = Object.keys(quiet).map(Number).filter(i => i !== sel).map(i => i > sel ? i - 1 : i); TRACKS.splice(sel, 1); keep.splice(sel, 1); keep.push(1); for (const k in quiet) delete quiet[k]; keep.forEach((v, i) => { if (m.includes(i)) { quiet[i] = v; setVol(i, 0); } else setVol(i, v); }); sel = clamp(sel, 0, Math.max(0, TRACKS.length - 1)); shelf.prune(TRACKS); shelf.mix(TRACKS, VOL, quiet); share(); again('f8x'); });
   f8s.querySelectorAll('[data-t]').forEach(b => { b.onclick = () => { sel = +b.dataset.t; draw(); lanes(); f8s.querySelector(`[data-t="${sel}"]`).focus({ preventScroll: true }); }; });
   f8s.querySelectorAll('[data-v]').forEach(f => { f.oninput = () => { const i = +f.dataset.v; if (quiet[i] != null) { delete quiet[i]; f8s.querySelector(`[data-t="${i}"]`).classList.remove('mut'); } setVol(i, f.value / 100); lanes(); shelf.mix(TRACKS, VOL, quiet); }; });
 }
@@ -298,6 +313,46 @@ f8s.addEventListener('keydown', e => { if (e.key === 'Escape') { sheet(false); f
 addEventListener('resize', () => { if (!f8s.hidden && el('f8c')) lanes(); });
 window.FIELD8 = { stream: worldStream, mic, record, solve, survey, get placing() { return placing; }, get brief() { return brief; }, get src() { return src; }, get on() { return REC.on; }, tracks: TRACKS, el, judge: () => judge(mic) };
 shelf.load().then(list => { const fresh = TRACKS.splice(0); list = list.slice(0, 8 - fresh.length); TRACKS.push(...list, ...fresh); list.forEach((t, i) => { if (t.fader) { if (t.fader[1]) quiet[i] = t.fader[0]; setVol(i, t.fader[1] ? 0 : t.fader[0]); } }); if (list.length && !f8s.hidden && el('f8c')) { draw(); lanes(); } });
+tapeAway();
 face();
+
+// ---------- the old tape machine, put away ----------
+// Its engine stays, silent, because the board, the groovebox and the Tracks page keep sounds in it. What you see and press is the Field-8.
+function tapeAway() {
+  const st = document.createElement('style'); st.textContent = `html:not(.f8-tracks) #ttrigbar{display:none!important}
+html:not(.ttrig-min):not(.f8-tracks) #ttrigtab,html:not(.ttrig-min):not(.f8-tracks) #f8door{display:block!important}
+#ttrigtab{right:calc(var(--ttmenu,0px) + 124px)!important}
+html.ttrig-min #f8door,html.f8-tracks #f8door{display:none!important}
+#f8door{position:fixed!important;right:calc(var(--ttmenu,0px) + 228px)!important;bottom:calc(var(--ttdesk,0px) + env(safe-area-inset-bottom,0px))!important;z-index:2147483001!important;min-height:40px!important;padding:0 14px!important;border:1px solid rgba(0,0,0,.5)!important;border-bottom:0!important;border-radius:8px 8px 0 0!important;background:rgba(40,46,52,.92)!important;color:#e8e3d6!important;font:14px "Times New Roman",Times,serif!important}
+html.tt-gen-calm:not(.tt-gen-mix) #f8door{display:none!important}`; document.head.append(st);
+  new MutationObserver(l => { for (const m of l) { if (m.type === 'characterData') rewordIn(m.target); else m.addedNodes.forEach(rewordIn); } }).observe(document.body, { childList: true, subtree: true, characterData: true }); rewordIn(document.body);
+  if (window.__voice && !window.__voice.f8) { const v = window.__voice, say0 = v.say; v.f8 = 1; v.say = (t, ...a) => say0(typeof t === 'string' ? reword(t) : t, ...a); }
+  // the icon at the top left opens the mixer, so it looks like one
+  const icon = document.getElementById('ttrigicon'), door = [...document.querySelectorAll('#ttrigrow button')].find(b => /Tracks/.test(b.textContent)), tab = document.getElementById('ttrigtab');
+  if (icon) icon.innerHTML = '<svg viewBox="0 0 72 58" aria-hidden="true"><rect x="1" y="1" width="70" height="56" rx="7" fill="#2e3439" stroke="#c9c6bd" stroke-width="2"/>' + [[14, 30], [25, 18], [36, 25], [47, 13], [58, 21]].map(([x, y], i) => `<path d="M${x} 9v40" stroke="#0f1214" stroke-width="3" stroke-linecap="round"/><rect x="${x - 4.5}" y="${y}" width="9" height="12" rx="2" fill="${i === 4 ? '#c0392b' : '#e8e3d6'}"/><path d="M${x - 3} ${y + 6}h6" stroke="#2e3439" stroke-width="1.4"/>`).join('') + '</svg>';
+  const rig = window.__rig; if (rig) { const s0 = rig.state, m0 = rig.set; rig.state = (p, q, t) => { s0(p, q, t); if (icon && icon.title !== 'Open the mixer') { icon.title = 'Open the mixer'; icon.setAttribute('aria-label', 'Open the mixer'); } };
+    rig.set = (m, hand) => { m0(m, hand); if (!m && hand && tab && !tab.hidden) tab.focus({ preventScroll: true }); }; if (tab) { tab.title = 'Minimize the mixer'; tab.setAttribute('aria-label', 'Minimize the mixer'); } }
+  if (door) { door.id = 'f8door'; document.body.append(door); door.addEventListener('click', () => need(TRACKS).then(share), true); }
+  setInterval(() => { const on = !!(window.__daw && window.__daw.active); if (H.classList.contains('f8-tracks') !== on) { H.classList.toggle('f8-tracks', on); if (on) need(TRACKS).then(share); }
+    if (on) for (const t of window.__daw.tracks) { const m = /^Tape take (\d+)$/.exec(t.name || ''); if (!m) continue; const s = window.__tape.tracks[m[1] - 1], mine = s && s.f8 && TRACKS.find(q => q.buf === s.buf), was = t.name; t.name = mine ? mine.name : 'Take ' + m[1]; // the takes keep the names the Field-8 gave them
+      document.querySelectorAll('[data-ttp=daw]').forEach(pg => { const w = document.createTreeWalker(pg, 4); let q; while ((q = w.nextNode())) if (q.data === was) q.data = t.name; pg.querySelectorAll('input').forEach(i => { if (i.value === was) i.value = t.name; }); }); } }, 200);
+  // the keys, the pedals and the desk's transport run the Field-8, unless the Tracks page or a board game is using them
+  const X = window.__transport; if (X) { const taken = () => (window.__daw && window.__daw.active) || (window.__game && window.__game.active), keep = {}; for (const k of ['record', 'play', 'stop', 'playStop', 'rewind', 'ff', 'show']) keep[k] = X[k];
+    const mine = { record: () => { if (!placing) record(); }, play: () => { if (!REC.on && !placing && TRACKS.length) { sound(); need(TRACKS).then(() => roll(TRACKS)); } }, stop: () => { if (REC.on) stop(); else hush(); }, playStop: () => { if (REC.on || playing.length) mine.stop(); else mine.play(); }, rewind() {}, ff() {}, show: () => sheet(true) };
+    for (const k in mine) X[k] = (...a) => (taken() ? keep[k](...a) : mine[k]()); }
+  const old = window.__tape; if (old) { old.record = () => { if (!placing) record(); }; old.isRecording = () => REC.on; const leave0 = old.leaveOnBoard;
+    old.leaveOnBoard = (buf, i) => { leave0(buf, i); const tr = old.tracks[i]; if (TRACKS.length < 8) { tr.f8 = true; const t = { buf, blob: wav(buf, 'room.wav'), ext: 'wav', of: 'room', name: 'The room', place: 'Sitting in a room', good: 0 }; peaks(t); TRACKS.push(t); sel = TRACKS.length - 1; shelf.add(t); } }; }
+  // the four recorders that lay hidden in the leaves are no longer needed
+  try { const w = window.__walk, n = (JSON.parse(localStorage.getItem('tt-tapes') || '[]') || []).length; if (n < 4) w.unlockAll(); } catch (e) {}
+  document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('button'); if (b && /Record a take here/.test(b.textContent)) setTimeout(() => { if (!REC.on && !placing) record(); }, 80); }, true);
+  // in the Vermont woods, the Tape panel becomes the woods' own mixer
+  setInterval(() => { const c = document.getElementById('ttgen-center'); if (c && !c.hidden && !c.f8 && rig) { c.f8 = 1; if (!rig.min) rig.set(true); } }, 400); // the mixer folds away when the Center greets you, as it did with the tape machine
+  setInterval(() => { const w = inWoods(), d = w && w.document, box = d && d.getElementById('tape'); if (!box || box.f8) return; box.f8 = 1; const $ = i => d.getElementById(i), hide = n => { if (n) n.style.display = 'none'; };
+    box.setAttribute('aria-label', 'Mixer'); const h = box.querySelector('b'); if (h) h.textContent = 'The woods’ mixer'; hide($('tRec')); hide($('tTakes')); const sm = box.querySelector('small'); if (sm) sm.textContent = 'What you hear here is what the Field-8 records.'; const b = $('bTape'); if (b) { b.textContent = 'Mixer'; b.addEventListener('click', () => { if (innerWidth < 700 && rig && !rig.min && !box.hidden) rig.set(true); }); } // one mixer at a time on a phone
+    const go = $('sGo'), sr = $('sRec'); if (sr) { const lab = () => { const t = REC.on ? '■ Stop' : '● Record'; if (sr.textContent !== t) sr.textContent = t; }; sr.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); if (REC.on) stop(); else { if (go && /Start/.test(go.textContent)) go.click(); record(); } setTimeout(lab, 50); }, true); w.setInterval(lab, 250); }
+    new w.MutationObserver(l => l.forEach(m => m.addedNodes.forEach(rewordIn))).observe(d.body, { childList: true, subtree: true }); }, 400);
+}
+// takes from the Field-8 are lent to the old engine, so the groovebox and the Tracks page can use them
+function share() { const old = window.__tape; if (!old) return; for (const s of old.tracks) if (s.f8) { s.buf = null; s.f8 = false; } for (const t of TRACKS) { if (!t.buf) continue; const s = old.tracks.find(q => !q.buf); if (!s) break; s.buf = t.buf; s.when = t.when || Date.now(); s.where = t.place; s.f8 = true; } }
 }
 })();
