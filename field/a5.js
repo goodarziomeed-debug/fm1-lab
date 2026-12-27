@@ -598,7 +598,7 @@ function airPlay(i){const A=window.SOUND&&window.SOUND();if(!A)return;const c=A.
  for(const [cents,at] of SNIPS[i])for(const [h,v] of [[1,.05],[2,.012]]){const o=c.createOscillator(),g=c.createGain(),t=t0+at;o.type='sine';o.frequency.value=q(cents)*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.09);g.gain.exponentialRampToValueAtTime(.0004,t+2.4);o.connect(g);g.connect(A.out);o.start(t);o.stop(t+2.5)}}
 function airStep(dt,t){const show=airOn&&mode!=='sit';AIR.forEach((n,i)=>{n.g.visible=show;const a=n.a+t*n.sp;n.m.forEach((s,k)=>{const b=a-k*.05*Math.sign(n.sp);s.position.set(Math.cos(b)*n.r,GY+n.y+Math.sin(t*.8+i*2+k*.7)*3,Math.sin(b)*n.r)});n.lit=Math.max(0,n.lit-dt*.4);n.m[0].scale.setScalar(5*(1+n.lit*.8))});
  if(!show||(window.RECORDING&&window.RECORDING())){airNext=Math.max(airNext,5);return}airNext-=dt;if(airNext<=0&&window.SOUND&&window.SOUND()){airPlay(airI++%4);airNext=11+Math.random()*9}}
-window.FILM={T,S,cam,ren,GY,H,hero,body,mono,blocks,RIVER,PATH,CLEAR,lam,mode:()=>mode};
+window.FILM={WD,T,S,cam,ren,GY,H,hero,body,mono,blocks,RIVER,PATH,CLEAR,lam,mode:()=>mode};
 window.FIELD={...FD,air(v){if(v!=null){airOn=v;draw()}return airOn},airPlay(i){airPlay(i)},windy(v,cb){if(!v){VS.forEach(st=>{if(st.home){st.home.add(st.m);st.home=null}});HS=[];windy=false;onWind=null;WI.blow=false;this.look(false);return}
    windy=true;onWind=cb;looking=true;this.look(true,()=>{});openBox();draw()},
  blow(v){WI.blow=v},level(n){WI.level=n},look(v,cb){looking=v;if(cb)onPick=cb;X.visible=v;whole.visible=!v;MONO.forEach(m=>{m.g.visible=!v;m.peg.forEach(p=>p.visible=false)});bm.visible=!v;BD.forEach(b=>b.g.visible=!v&&b.state!=='away');
