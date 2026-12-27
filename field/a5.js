@@ -364,7 +364,10 @@ const openLen=q=>q.block?q.a.distanceTo(q.b)/25.4:SIT.maple?24.87:q.a.distanceTo
 function sounding(q,f,fold=true){let ok=true;if(q.block){let u=q.base/f;if(!fold&&(u<.25||u>1.001)){ok=false;u=Math.max(.25,Math.min(1,u))}while(u>1.001)u/=2;while(u<.25)u*=2;setFrac(q,Math.min(1,u))}
  else if(SIT.maple){const lo=136.5,hi=558;if(!fold&&(f<lo||f>hi)){ok=false;f=Math.max(lo,Math.min(hi,f))}while(f<lo)f*=2;while(f>hi)f/=2;setBridge(q,12.83-24.87*130.8/f)}else q.f=f;return ok}
 function keep(){if(SIT)SIT.strings.forEach(q=>{if(q.built==null){q.built=q.f;q.open=q.block?q.base:SIT.maple?130.8:q.f}})}
-function applyTune(id){const t=TU[id];if(!t||!SIT)return;keep();const S=SIT.strings;if(!S.length)return;const k=2**(t.key/12),sc=SCALES[t.sc][1],order=S.map((q,i)=>i).sort((a,b)=>S[a].built-S[b].built),root=S[order[0]].built*k;
+// a card from the game as steps above its lowest note. A card with more notes than strings is thinned evenly, as the game does
+const cardSteps=(c,n)=>{let L=c.n.map(x=>x[0]).filter(v=>v>=0&&v<c.p-1).sort((a,b)=>a-b);if(!L.length)L=[0];if(L.length>n)L=Array.from({length:n},(_,i)=>L[Math.floor(i*L.length/n)]);return L.map(v=>2**(v/1200))};
+function cardTune(t,S,order,k){const c=t.card,per=2**(c.p/1200),L=cardSteps(c,S.length),root=S[order[0]].built*k;order.forEach((i,r)=>{let f=root*L[r%L.length]*per**Math.floor(r/L.length);while(f>root*4.01)f/=per;sounding(S[i],f)})}
+function applyTune(id){const t=TU[id];if(!t||!SIT)return;keep();const S=SIT.strings;if(!S.length)return;const k=2**(t.key/12);if(t.card){cardTune(t,S,S.map((q,i)=>i).sort((a,b)=>S[a].built-S[b].built),k);return}const sc=SCALES[t.sc][1],order=S.map((q,i)=>i).sort((a,b)=>S[a].built-S[b].built),root=S[order[0]].built*k;
  order.forEach((i,r)=>{let f=sc?root*sc[r%sc.length]*2**Math.floor(r/sc.length):S[i].built*k;while(sc&&f>root*4.01)f/=2;sounding(S[i],f)})}
 function strike(st){const A=window.SOUND&&window.SOUND();if(A)tone(A,st.voice,st.f,sitAt&&(TU[sitAt.id]||{}).ring);st.hit=1;if(!ringing.includes(st))ringing.push(st)}
 function tone(A,kind,f,ring){const c=A.ac,t=c.currentTime;ring=ring||1;
@@ -373,7 +376,7 @@ function tone(A,kind,f,ring){const c=A.ac,t=c.currentTime;ring=ring||1;
  for(let [h,v,d] of P){d*=ring;const o=c.createOscillator(),g=c.createGain();o.type=kind==='sun'?'triangle':'sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(A.out);o.start(t);o.stop(t+d+.05)}}
 let drone=null;
 function setDrone(v){const A=window.SOUND&&window.SOUND();if(drone){const d=drone;drone=null;d.g.gain.setTargetAtTime(0,d.c.currentTime,.12);setTimeout(()=>d.o.forEach(o=>o.stop()),700)}
- if(v&&A){const c=A.ac,g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;g.gain.value=0;g.gain.setTargetAtTime(.09,c.currentTime,.2);lp.connect(g);g.connect(A.out);drone={c,g,o:[98,147,196.4].map(f=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f*2**(((sitAt&&TU[sitAt.id])||{key:0}).key/12);o.connect(lp);o.start();return o})}}}
+ if(v&&A){const c=A.ac,g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;g.gain.value=0;g.gain.setTargetAtTime(.09,c.currentTime,.2);lp.connect(g);g.connect(A.out);const tt=(sitAt&&TU[sitAt.id])||{},fifth=!tt.card||tt.card.n.some(x=>Math.abs(x[0]-702)<9);drone={c,g,o:[98,fifth?147:98.4,196.4].map(f=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f*2**(((sitAt&&TU[sitAt.id])||{key:0}).key/12);o.connect(lp);o.start();return o})}}}
 // fingers on the strings: a swipe strums every string it crosses; on the maple a bridge can be slid
 const hands=new Map();
 const cross=(p,q,a,b)=>{const s=(x,y,z)=>(y[0]-x[0])*(z[1]-x[1])-(y[1]-x[1])*(z[0]-x[0]);return s(p,q,a)*s(p,q,b)<0&&s(a,b,p)*s(a,b,q)<0};
@@ -422,7 +425,7 @@ const FD={spots:SPOTS.map(s=>[s.id,s.name]),
  tune(id,v){TU[id]=Object.assign(TU[id]||{key:0,sc:0,ring:1},v);if(SIT&&sitAt&&sitAt.id===id&&mode==='sit')applyTune(id);if(drone){setDrone(false);setDrone(true)}draw()},
  tuning(id){return TU[id]||{key:0,sc:0,ring:1}},
  keyName(id){const t=TU[id]||{key:0,sc:0},S=SIT&&SIT.strings||[];const f=(S.length?Math.min(...S.map(q=>q.built)):130.8*(id==='solar'||id==='diy'?2:1))*2**(t.key/12);return ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][((Math.round(12*Math.log2(f/261.63))%12)+12)%12]},
- scaleName(i){return SCALES[i][0]},scales:()=>SCALES.length,
+ scaleName(i){return SCALES[i][0]},cardAll(card){SPOTS.forEach(s=>{if(s.id!=='store')this.tune(s.id,{card,sc:0})})},scales:()=>SCALES.length,
  strInfo(i){const q=SIT&&SIT.strings[i];if(!q)return null;const L=openLen(q);return {n:SIT.strings.length,L,len:L*q.open/q.f,f:q.f,open:q.open}},
  pluckF(f,id){const A=window.SOUND&&window.SOUND();if(A)tone(A,id==='metal'?'metal':id==='stone'?'stone':id==='santoor'?'santoor':id==='solar'||id==='diy'?'sun':'ring',f,(TU[id]||{}).ring)},
  strikeAt(i){const q=SIT&&SIT.strings[i];if(q){strike(q);draw()}},
@@ -437,7 +440,7 @@ const FD={spots:SPOTS.map(s=>[s.id,s.name]),
  wind(base){WI.base=base},
  roam(cb){zoomK=1;leaveSit();onNear=cb;near_=undefined;mode='roam';hero.visible=true;roamStep(0);draw()},
  arrow(k,v){H.key[k]=v},turnBack(){const R=Math.hypot(H.x,H.z)||1;H.x*=270/R;H.z*=270/R;H.a=H.c=Math.atan2(-H.x,-H.z);H.out=0},swing(){swing()},hit(){return lastHit},hero(){return {x:H.x,z:H.z,a:H.a,near:near_,loaded:SPOTS.filter(s=>s.ready).length}},
- note(i){const A=window.SOUND&&window.SOUND(),id=sitAt?sitAt.id:'solar',t=TU[id]||{key:0,sc:0,ring:1},sc=SCALES[t.sc][1];if(A)tone(A,'sun',261.6*(sc?sc[i%sc.length]*2**Math.floor(i/sc.length):1/RT[i])*2**(t.key/12),t.ring)},strings(){return SIT?SIT.strings.length:0},
+ note(i){const A=window.SOUND&&window.SOUND(),id=sitAt?sitAt.id:'solar',t=TU[id]||{key:0,sc:0,ring:1},sc=t.card?cardSteps(t.card,12):SCALES[t.sc][1],oct=t.card?2**(t.card.p/1200):2;if(A)tone(A,'sun',261.6*(sc?sc[i%sc.length]*oct**Math.floor(i/sc.length):1/RT[i])*2**(t.key/12),t.ring)},strings(){return SIT?SIT.strings.length:0},
  probe(){return SIT&&SIT.strings.length?{n:SIT.strings.length,f:SIT.strings.map(s=>Math.round(s.f)),hit:ringing.length,mid:SIT.strings.map(s=>toScreen(s,s.a.clone().lerp(s.b,.5))),br:SIT.maple?SIT.strings.map(s=>toScreen(s,new T.Vector3(s.bx,4.5,s.z))):null}:null}};
 // ---------- the finished instruments, lifted exactly from their own pages ----------
 const MODELS={nomex:1,hurdy:1,metal:1,solar:1,diy:1,santoor:1,stone:1};

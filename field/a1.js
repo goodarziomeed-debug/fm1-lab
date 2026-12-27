@@ -29,6 +29,7 @@ function step(dt,t){
  for(const k of Object.values(K)){const calmR=k.p*(1-k.pos)+.01;const r=k.src&&X.amt>.01?par(calmR,R[k.src]/X.amt**1.7):calmR;k.val+=(k.v(r)-k.val)*Math.min(1,dt*9);k.push+=((1-r/k.p)-k.push)*Math.min(1,dt*9)}}
 
 function pluck(ctx,f){const sr=ctx.sampleRate,n=Math.floor(sr*2.6),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0),N=Math.round(sr/f-.5),q=new Float32Array(N);let p=0;for(let i=0;i<N;i++){const w=Math.random()*2-1;p=p*.55+w*.45;q[i]=p}for(let i=0,j=0;i<n;i++){const m=(j+1)%N,y=q[j];d[i]=y*.9*Math.min(1,(n-i)/2000);q[j]=(q[j]*.5+q[m]*.5)*.9965;j=m}return b}
+let CARD=null;
 function makeAudio(x){const g=(v=1)=>{const n=x.createGain();n.gain.value=v;return n},bq=(t,f,q=.7)=>{const n=x.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;return n};
  const a={x,in:g(.5)};const c=n=>{const i=g(),dry=g(),wet=g(0),out=g();i.connect(dry).connect(out);wet.connect(out);return a[n]={i,dry,wet,out}};
  const d=c('drive'),w=c('wah'),t=c('tremolo'),e=c('echo');a.in.connect(d.i);d.out.connect(w.i);w.out.connect(t.i);t.out.connect(e.i);
@@ -40,9 +41,9 @@ function makeAudio(x){const g=(v=1)=>{const n=x.createGain();n.gain.value=v;retu
  const nb=x.createBuffer(1,x.sampleRate*3,x.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=x.createBufferSource();ns.buffer=nb;ns.loop=true;a.wf=bq('bandpass',300,.6);a.wn=g(0);a.rn=g(0);ns.connect(a.wf).connect(a.wn).connect(a.ambi);ns.connect(bq('highpass',2500)).connect(a.rn).connect(a.ambi);ns.start();
  // Ladrang Pangkur, a traditional Javanese piece, core melody, in pélog. Cents above tone 1 are one real gamelan's, as printed in the UCI primer.
  const PL={'1':0,'2':116,'3':281,'5':669,'6':769},TUNE="2 1 2 6_ 2 1 6_ 5_ 6 5 2 1 3 2 1 6_ 2 3 2 1 5 3 2 1 3 2 1 6_ 2 1 6_ 5_".split(' '),beat=.58;
- const N=Math.round(TUNE.length*beat*x.sampleRate);a.demo=x.createBuffer(1,N,x.sampleRate);const o=a.demo.getChannelData(0),C={};
+ const N=Math.round(TUNE.length*beat*x.sampleRate);a.retune=card=>{if(card){const L=card.n.map(q=>q[0]).filter(v=>v>=0&&v<card.p-1).sort((p,q)=>p-q),m=L.length||1;['1','2','3','5','6'].forEach((d,i)=>PL[d]=(L[Math.floor(m>5?i*m/5:i%m)]||0)+(i>=m?card.p:0))}else Object.assign(PL,{'1':0,'2':116,'3':281,'5':669,'6':769});a.demo=x.createBuffer(1,N,x.sampleRate);const o=a.demo.getChannelData(0),C={};
  const hit=(f,i,v)=>{const p=C[f]||(C[f]=pluck(x,f).getChannelData(0)),at=Math.round(i*beat*x.sampleRate);for(let j=0;j<p.length;j++)o[(at+j)%N]+=p[j]*v};
- TUNE.forEach((t,i)=>{const f=261.63*2**(PL[t[0]]/1200+(t.endsWith('_')?-1:0));hit(f,i,i%8===7?.8:.6);if(i%8===7)hit(f/2,i,.45)});
+ TUNE.forEach((t,i)=>{const f=261.63*2**(PL[t[0]]/1200+(t.endsWith('_')?-1:0));hit(f,i,i%8===7?.8:.6);if(i%8===7)hit(f/2,i,.45)})};a.retune(CARD);
  return a}
 
 const SONG=[40,52,55,59,64,59,55,52, 45,52,57,60,64,60,57,52, 43,50,55,59,62,59,55,50, 40,47,55,59,66,64,59,55];
@@ -91,5 +92,5 @@ const std=(c,r=.45,m=0)=>new T.MeshStandardMaterial({color:col(c),roughness:r,me
   if(L.flip){L.flip=0;buck.userData.k=1}const bk=buck.userData.k=(buck.userData.k||0)*Math.exp(-dt*6);buck.rotation.z=bk*.35;
   trem+=dt*K.tspeed.val*6.283;PED.forEach(p=>{p.kn.forEach((k,j)=>{const v=j<2?clamp(p.k[j].push,0,1):.6;k.rotation.y=-(v*300-150)*Math.PI/180});const q=p.id==='tremolo'?1-K.depth.val*(.5+.5*Math.sin(trem)):1;p.led.material.emissiveIntensity=(p.on?1:0)*3.2*q})}
  return {group:S,hit,frame,cables,redraw:()=>redraw.forEach(f=>f())}}
-return {PED,K,SRC,W,L,step,sound,play,stop,build,playing:()=>on,file:b=>{buf=b},input(ac,mic){if(!A)A=makeAudio(ac);if(mic!==undefined)A.mic=mic;A.fx=true;A.master.gain.setTargetAtTime(.9,ac.currentTime,.05);sound();return A.in},fxOff(){if(A){A.fx=false;if(!on&&!A.mic)A.master.gain.setTargetAtTime(0,A.x.currentTime,.08)}},master:()=>A&&A.master,ctx:()=>A&&A.x}
+return {PED,K,SRC,W,L,step,sound,play,stop,build,playing:()=>on,file:b=>{buf=b},input(ac,mic){if(!A)A=makeAudio(ac);if(mic!==undefined)A.mic=mic;A.fx=true;A.master.gain.setTargetAtTime(.9,ac.currentTime,.05);sound();return A.in},fxOff(){if(A){A.fx=false;if(!on&&!A.mic)A.master.gain.setTargetAtTime(0,A.x.currentTime,.08)}},master:()=>A&&A.master,card(c){CARD=c||null;if(!A)return;A.retune(CARD);if(on&&!buf){const x=A.x;stop();play(x)}},ctx:()=>A&&A.x}
 })();
