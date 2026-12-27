@@ -244,7 +244,7 @@ let sel = 0; const quiet = {};
 f8.onclick = () => { audio(); if (!has) { carry(true); face(); } sheet(true); };
 function face() { const show = HERE.includes(screen) && screen !== 'recorder' && !(screen === 'field' && SC.menu); f8.hidden = !show; f8.classList.toggle('off', !has); const t = has ? 'Mixer' : 'Take the Field-8'; if (f8.dataset.t !== t) { f8.dataset.t = t; f8.innerHTML = ICON + t; } }
 function sheet(v) { if (v && window.DESK) { window.DESK.open(true); return; } if (v) { sel = clamp(sel, 0, Math.max(0, TRACKS.length - 1)); draw(); f8s.hidden = false; lanes(); el('f8x').focus({ preventScroll: true }); } else if (!f8s.hidden) { f8s.hidden = true; } }
-const label = (t, i) => t && t.of ? NAME[t.of] : 'Track ' + (i + 1);
+const label = (t, i) => t && t.name ? t.name : t && t.of ? NAME[t.of] : 'Track ' + (i + 1);
 function lanes() {
   const c = el('f8c'); if (!c) return; const w = c.clientWidth, h = c.clientHeight, r = Math.min(2, devicePixelRatio || 1); c.width = w * r; c.height = h * r; const x = c.getContext('2d'); x.scale(r, r); const lh = h / 8;
   for (let i = 0; i < 8; i++) { const y = i * lh, t = TRACKS[i], v = VOL[i]; x.fillStyle = i === sel && t ? '#22392f' : i % 2 ? '#0c1822' : '#101f2a'; x.fillRect(0, y, w, lh - 1); x.fillStyle = t ? '#f7f3e8' : '#62747b'; x.font = '700 13px system-ui,sans-serif'; x.textBaseline = 'middle'; x.fillText(i + 1 + (t ? '  ' + label(t, i) : ''), 8, y + lh / 2);
