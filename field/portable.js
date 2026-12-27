@@ -321,7 +321,7 @@ addEventListener('resize', () => { if (!f8s.hidden) lanes(); });
 const render0 = render;
 render = () => { render0(); if (kept) { shelf.prune(TRACKS); shelf.mix(TRACKS, VOL, quiet); } document.body.dataset.at = screen; if (HERE.includes(screen) || REC.on) { el('rec').hidden = false; el('trk').hidden = !TRACKS.length && !REC.on; document.body.classList.toggle('tk', !el('trk').hidden); } named(); face(); dress(); if (!f8s.hidden) { if (f8.hidden) sheet(false); else if (el('f8c')) { draw(); lanes(); } } };
 let kept = false;
-shelf.load().then(list => { const fresh = TRACKS.splice(0); list = list.slice(0, 8 - fresh.length); list.forEach(t => { t.url = URL.createObjectURL(t.blob); t.of = t.of ?? null; delete t.name; TRACKS.push(t); }); TRACKS.push(...fresh);
+shelf.load().then(list => { const fresh = TRACKS.splice(0); list = list.slice(0, 8 - fresh.length); list.forEach(t => { t.url = URL.createObjectURL(t.blob); t.of = t.of ?? null; if (!t.name || !/^(memo|r-)/.test(t.of || '')) delete t.name; TRACKS.push(t); }); TRACKS.push(...fresh);
   if (window.DESK) window.DESK.mix(); else list.forEach((t, i) => { if (t.fader) { if (t.fader[1]) quiet[i] = t.fader[0]; setVol(i, t.fader[1] ? 0 : t.fader[0]); } }); kept = true; if (list.length && !placing) render(); });
 window.PORTABLE = { get placing() { return placing; }, get brief() { return brief; }, mic, judge: () => judge(mic), solve, src: () => src, get carried() { return has; }, NAME, wav, peaks, label, get shelf() { return shelf; }, get bus() { return bus; }, sound, clearTag() { tag = null; }, noteTake: done8, raw: () => take0(), mail(what, i) { sel = clamp(i || 0, 0, TRACKS.length - 1); mail(what); }, putBack() { carry(false); face(); }, hear, nearRiver, blocks };
 render();
