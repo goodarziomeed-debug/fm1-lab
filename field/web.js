@@ -14,10 +14,10 @@ const css=document.createElement('style');css.textContent=`
 #say.on{opacity:1;transform:none}#say small{display:block;font:600 15px system-ui,sans-serif;color:#8a5a22;margin-bottom:4px;text-shadow:none}body.roam #say~*{}`;document.head.append(css);
 // ---- where the screens stand: scattered through the woods all round the field, between the trunks, clear of the river and the path.
 // Nobody lists them: you find them by walking. The scatter is random but the same on every visit.
-const CL={x:16,z:-68,r:48},EDGE=[240,286];
+const CL={x:16,z:-68,r:48},EDGE=[486,556];
 let seed=20261226;const rnd1=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
 const mixed=list.slice();for(let i=mixed.length-1;i>0;i--){const j=Math.floor(rnd1()*(i+1));[mixed[i],mixed[j]]=[mixed[j],mixed[i]]}
-const SCR=[],trees=(W.WD||[]).filter(t=>Math.hypot(t.x,t.z)<320);
+const SCR=[],trees=(W.WD||[]).filter(t=>Math.hypot(t.x,t.z)<640);
 for(const f of mixed){for(let n=0;n<4000;n++){const gap=n<1500?28:n<3000?22:15,a=rnd1()*Math.PI*2,R=EDGE[0]+rnd1()*(EDGE[1]-EDGE[0]),x=Math.cos(a)*R,z=Math.sin(a)*R;
  if(RIVER.some(p=>Math.hypot(x-p.x,z-p.z)<17)||PATH.some(p=>Math.hypot(x-p.x,z-p.z)<12)||trees.some(t=>Math.hypot(x-t.x,z-t.z)<6)||SCR.some(q=>Math.hypot(x-q.x,z-q.z)<gap))continue;
  SCR.push({...f,x,z,ry:Math.atan2(-x,-z)+(rnd1()-.5)*1.6,lean:(rnd1()-.5)*.26,k1:.62+rnd1()*.24});break}}
@@ -60,9 +60,9 @@ function speak(){const [k,g,w,f]=TALK[ti++%TALK.length];who=k;say.innerHTML='<sm
 // ---- every moment
 let last=performance.now(),acc=0;
 const c0=new T.Color();
-function step(now){requestAnimationFrame(step);if(document.hidden){if(cur&&!v.paused)v.pause();return}const dt=Math.min(.1,(now-last)/1000);last=now;const t=now/1000,walking=document.body.classList.contains('roam')&&!(window.PLEIN&&window.PLEIN.on);
+function step(now){requestAnimationFrame(step);if(document.hidden){if(cur&&!v.paused)v.pause();return}const dt=Math.min(.1,(now-last)/1000);last=now;const t=now/1000,walking=document.body.classList.contains('roam')&&!(window.PLEIN&&window.PLEIN.on)&&!(window.WILDS&&window.WILDS.on);
  // the closest screen plays its film
- if((window.RECORDING&&window.RECORDING())||(window.PORTABLE&&window.PORTABLE.placing)||(window.PLEIN&&window.PLEIN.on)||(window.DESK&&window.DESK.rolling)){if(cur)stop()} // hush while someone records
+ if((window.RECORDING&&window.RECORDING())||(window.PORTABLE&&window.PORTABLE.placing)||(window.PLEIN&&window.PLEIN.on)||(window.WILDS&&window.WILDS.on)||(window.DESK&&window.DESK.rolling)){if(cur)stop()} // hush while someone records
  else if(walking){let b=null,bd=1e9;for(const s of SCR){const d=Math.hypot(s.x-H.x,s.z-H.z);if(d<bd){bd=d;b=s}}if(shut&&Math.hypot(shut.x-H.x,shut.z-H.z)>17)shut=null;if(!fv.classList.contains('big')){if(bd<11.5&&b!==cur&&b!==shut)play(b);else if(cur&&Math.hypot(cur.x-H.x,cur.z-H.z)>17)stop()}}else if(cur&&!fv.classList.contains('big'))stop();
  if(cur&&v.paused&&!v.ended&&v.readyState>1)v.play().catch(()=>{});
  // the class talks when you come near
