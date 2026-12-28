@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Learn the Capirola lute book on guitar</title>
+<meta name="description" content="Forty-three pieces from Venice, about 1517, in tab for guitar. Read along with the page, slow it down, and repeat a line until you have it. Free.">
+<meta property="og:title" content="Learn the Capirola lute book on guitar">
+<meta property="og:description" content="Forty-three pieces from Venice, about 1517, in tab for guitar. Read along, slow down, repeat a line.">
+<meta property="og:image" content="https://fm1.proteinmonochord.net/lute/img/share.jpg">
+<meta name="theme-color" content="#eddfc4">
+<style>
+@font-face{font-family:Canon;src:url(fonts/canon.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pica;src:url(fonts/pica.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pica;src:url(fonts/pica-i.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{--vellum:#efe3ca;--leaf:#f7eedb;--ink:#2f2018;--soft:#6a5240;--red:#b42c1a;--violet:#553163;--ochre:#a97716;--line:#8a6a4c;--rule:rgba(110,78,50,.45)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--vellum) url(img/vellum.webp);background-size:1200px 800px;font:400 21px/1.5 Pica,Georgia,serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Canon,Georgia,serif;font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(42px,9vw,88px);line-height:1.02;letter-spacing:-.01em}
+h1 b,h2 b{font-weight:400;color:var(--red)}
+h2{font-size:clamp(34px,5.6vw,54px);line-height:1.08}
+h3{font-size:27px;line-height:1.2}
+p{margin:0;max-width:36em}
+a{color:var(--red);text-underline-offset:.16em;text-decoration-thickness:1px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+button,.btn{font:400 21px/1.2 Pica,Georgia,serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:3px;padding:13px 20px 14px;min-height:52px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;touch-action:manipulation}
+button:hover,.btn:hover{background:rgba(255,250,235,.75)}
+.go{background:var(--red);border-color:var(--red);color:#fff6e6}.go:hover{background:#96200f}
+button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff6e6}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.frieze{display:block;width:100%;height:auto;mix-blend-mode:multiply;pointer-events:none}
+
+/* opening */
+.open{padding-top:clamp(40px,9vh,104px)}
+.open .wrap{display:grid;gap:24px}
+.open p{font-size:clamp(22px,2.7vw,28px);line-height:1.42}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.open .frieze{margin:clamp(20px,5vh,56px) auto 0;max-width:1800px}
+section{padding:clamp(48px,8vw,96px) 0 0}
+section>.wrap{display:grid;gap:22px}
+
+/* tuning: six lines, six strings */
+.strings{position:relative;margin-top:8px;display:grid;background:rgba(255,250,235,.45);border:1.5px solid var(--line);border-width:0 1.5px}
+.strings button{display:grid;grid-template-columns:86px 1fr auto;gap:14px;border:0;border-radius:0;min-height:54px;padding:0 16px 0 14px;position:relative;text-align:left;justify-items:start}
+.strings button::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--g,2px);margin-top:calc(var(--g,2px)/-2);background:var(--line)}
+.strings button.ring::before{animation:ring .9s ease-out}
+@keyframes ring{0%{background:var(--red);transform:translateY(-3px)}12%{transform:translateY(3px)}24%{transform:translateY(-2px)}36%{transform:translateY(2px)}50%{transform:none}100%{background:var(--line)}}
+.strings span{position:relative;background:#f3e8d1;padding:0 10px}
+.strings b{font:400 30px/1 Canon,serif;color:var(--red)}
+.strings .low b{color:var(--violet)}
+.two{display:grid;gap:30px 56px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr}}
+.read{margin:0;display:grid;gap:12px}
+.read img{width:100%;height:auto;display:block;border:1.5px solid var(--line)}
+.signs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 0;padding:0;list-style:none;text-align:center}
+.signs svg{height:58px;display:block;margin:0 auto 6px;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+dl{margin:0;display:grid;gap:16px}dt{font:400 25px/1.2 Canon,serif;color:var(--red)}dd{margin:2px 0 0}
+
+/* lessons */
+.part{margin-top:22px}
+.part h3{color:var(--violet);padding-bottom:10px;border-bottom:1.5px solid var(--line)}
+.part ol{list-style:none;margin:0;padding:0}
+@media(min-width:900px){.part ol{columns:2;column-gap:56px}.part li{break-inside:avoid}}
+.les{display:grid;grid-template-columns:44px 1fr auto;gap:4px 12px;align-items:baseline;padding:14px 2px 13px;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
+.les:hover{background:rgba(255,250,235,.7)}
+.les i{font:400 23px/1 Canon,serif;color:var(--ochre)}
+.les strong{font-weight:400;font-size:24px;line-height:1.2}
+.les small{font-size:18px;color:var(--soft);font-variant-numeric:lining-nums;white-space:nowrap}
+.les em{grid-column:2/4;font-size:18px;color:var(--violet)}
+.les.done i{color:var(--red)}
+.tally{font-style:italic;color:var(--soft)}
+
+/* announcement and pdf */
+.psa{width:min(330px,100%);aspect-ratio:9/16;background:#2f2018;border:1.5px solid var(--line);display:block}
+.fine{font-size:18px;line-height:1.5;color:var(--soft)}.fine p+p{margin-top:12px}
+footer{padding:clamp(48px,8vw,96px) 0 0}footer .frieze{margin-top:36px}
+
+/* the lesson */
+#lesson{padding:0 0 60px}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0}
+.bar a{min-height:44px;display:inline-flex;align-items:center}
+.head{display:grid;gap:4px;padding:4px 0 16px}.head h1{font-size:clamp(34px,6vw,58px)}
+.head p{color:var(--soft)}
+.stage{position:relative;overflow:hidden;background:#15100c;height:clamp(290px,50vh,620px);cursor:pointer;touch-action:pan-y;border-block:1.5px solid var(--line)}
+@media(min-width:1120px){.stage{border:1.5px solid var(--line)}}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.cam img{position:absolute;left:0;top:0;display:block;max-width:none;opacity:0;transition:opacity .28s}
+.cam img.on{opacity:1}
+.hl{position:absolute;background:#ffd923;mix-blend-mode:multiply;opacity:.62;border-radius:5px;filter:blur(2px)}
+.pt{position:absolute;left:0;top:0;width:44px;height:58px;margin:-58px 0 0 -22px;will-change:transform}
+.pt svg{position:absolute;inset:0;width:100%;height:100%}
+.pt b{position:absolute;left:0;right:0;top:3px;text-align:center;font:700 25px/36px system-ui,sans-serif;color:#fff6e6}
+.pt.and{transform-origin:50% 100%}.pt.and circle,.pt.and path{fill:#f7eedb;stroke:#214a78;stroke-width:3}.pt.and b{color:#214a78;font-size:20px}
+.wait{position:absolute;inset:0;display:grid;place-content:center;color:#f7eedb;background:rgba(21,16,12,.55);font-size:24px;text-align:center;padding:20px}
+.desk{position:sticky;bottom:0;z-index:4;background:#e9dabc;border-top:1.5px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.desk .wrap{display:grid;gap:8px;grid-template-columns:repeat(12,1fr);width:min(1080px,100% - 24px)}
+.desk button{padding:8px 6px;min-height:54px;background:rgba(255,250,235,.6)}
+.desk #play{grid-column:span 5;background:var(--red);border-color:var(--red);color:#fff6e6;font-size:25px}
+.sp{grid-column:span 7;display:grid;grid-template-columns:54px 1fr 54px;align-items:center;text-align:center}
+.sp output{font-size:22px;line-height:1.05;font-variant-numeric:lining-nums}.sp output small{display:block;font-size:16px;color:var(--soft)}
+.sp button{font-size:30px}
+#prev,#next,#loop{grid-column:span 4;white-space:nowrap}#loop[aria-pressed=true]{background:var(--violet)}
+@media(min-width:820px){.desk #play{grid-column:span 2}.sp{grid-column:span 4}#prev,#next{grid-column:span 2}#loop{grid-column:span 2}}
+#seek{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:var(--red)}
+.after{display:grid;gap:30px;padding-top:34px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:4px 10px;counter-increment:s}
+.steps li::before{content:counter(s);font:400 34px/1 Canon,serif;color:var(--red)}
+.steps li>*{grid-column:2}.steps li>p:first-child{grid-row:1}
+.steps button{justify-self:start;margin-top:4px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0;padding:14px 0;border-block:1px solid var(--rule)}
+.facts div{display:flex;gap:8px}.facts dt{font:italic 400 21px/1.4 Pica,serif;color:var(--soft)}.facts dd{margin:0;font-variant-numeric:lining-nums}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.strings button.ring::before{animation:none;background:var(--red)}.cam img{transition:none}}
+</style>
+</head>
+<body>
+
+<main id="home">
+  <header class="open">
+    <div class="wrap">
+      <h1><b>L</b>earn the Capirola lute book, one piece at a time</h1>
+      <p>Forty-three pieces from Venice, written down around 1517, now in tab for guitar. Read along with the page as it plays. Slow it down. Repeat a line until you have it.</p>
+      <div class="acts">
+        <a class="btn go" id="start" href="#1-la-villanella">Begin with La Villanella</a>
+        <a class="btn" href="pdf/capirola-lute-book-guitar-tab.pdf">Get the whole book as a PDF</a>
+        <a class="btn" href="#announcement" data-jump>Watch the announcement</a>
+      </div>
+    </div>
+    <img class="frieze" src="img/f104.webp" width="1800" height="274" alt="Painted border from the book: resting deer, a wolf and flowers">
+  </header>
+
+  <section id="tuning"><div class="wrap">
+    <h2>First, tune like a lute</h2>
+    <p>Only one string changes. Lower the third string from G to F sharp. Tap a string to hear it.</p>
+    <div class="strings" id="strings" role="group" aria-label="Strings, as they appear on the tab"></div>
+    <p>The strings appear here as they do on the tab, with the high E on top. To match a lute in G, put a capo at fret 3. The recordings have no capo.</p>
+  </div></section>
+
+  <section id="reading"><div class="wrap">
+    <h2>Then, read the page</h2>
+    <div class="two">
+      <figure class="read">
+        <img src="img/read.webp" width="1140" height="355" alt="The first bars of La Villanella: six lines with numbers on them, and red and purple signs above">
+        <figcaption>The opening of La Villanella. The scribe’s own numbers, moved to guitar order.</figcaption>
+        <ul class="signs">
+          <li><svg viewBox="0 0 40 60" stroke="#a97716"><path d="M20 5 19 55"/></svg>half</li>
+          <li><svg viewBox="0 0 40 60" stroke="#b42c1a"><path d="M14 55 13 7 31 14"/></svg>quarter</li>
+          <li><svg viewBox="0 0 40 60" stroke="#553163"><path d="M13 55 12 7 31 12M13 27 28 31"/></svg>eighth</li>
+          <li><svg viewBox="0 0 40 60" stroke="#a97716"><path d="M13 55 12 6 31 10M12 21 29 25M13 36 28 40"/></svg>sixteenth</li>
+        </ul>
+      </figure>
+      <dl>
+        <div><dt>Lines and numbers</dt><dd>Each line is a string. Each number is a fret, and 0 is an open string. An x is fret 10. With one dot over it, it is fret 11, and with two, fret 12.</dd></div>
+        <div><dt>Signs above</dt><dd>They tell you how long a note lasts. If a note has no sign, keep the last one. The colors vary, so count the hooks.</dd></div>
+        <div><dt>Dots below</dt><dd>In a run of single notes, a dot means pluck with your index finger. No dot means use your thumb.</dd></div>
+        <div><dt>Advice from 1517</dt><dd>Vidal, the pupil who wrote the book, passed on his teacher’s great secret: keep each finger down until you need it somewhere else.</dd></div>
+      </dl>
+    </div>
+  </div></section>
+
+  <section id="lessons"><div class="wrap">
+    <h2>The lessons</h2>
+    <p>They run from gentle to steep. I judged that by speed, stretches, chords and length, so trust your own hands over my order. The number in front is the piece’s place in the book.</p>
+    <p class="tally" id="tally"></p>
+    <div id="parts"></div>
+  </div></section>
+
+  <img class="frieze" style="margin-top:64px" loading="lazy" src="img/f131.webp" width="1800" height="273" alt="Painted border: guinea fowl, a peacock and parrots">
+
+  <section id="announcement"><div class="wrap two">
+    <div style="display:grid;gap:18px;align-content:start">
+      <h2>A public service announcement</h2>
+      <p>Half a minute about a very old book. Please pass it on.</p>
+      <div class="acts"><button id="share">Share this page</button><a class="btn" href="psa.mp4" download="Learn the lute book PSA.mp4">Save the film</a></div>
+      <p id="shared" role="status"></p>
+    </div>
+    <video class="psa" src="psa.mp4" poster="img/psa.jpg" controls playsinline preload="none"></video>
+  </div></section>
+
+  <section id="paper"><div class="wrap">
+    <h2>On paper</h2>
+    <p>The whole book is 154 pages, with a playing guide and a clickable list of pieces. Every lesson also has its own short PDF to put on a music stand.</p>
+    <div class="acts"><a class="btn" href="pdf/capirola-lute-book-guitar-tab.pdf">Get the whole book, 47 MB</a></div>
+  </div></section>
+
+  <footer><div class="wrap fine">
+    <p>The page images are from the Newberry Library, Chicago, VAULT Case MS minus VM 140 .C25. The numbers have been moved from lute order to guitar order.</p>
+    <p>Rhythms, tempos and notes for the recordings come from the edition by Göran Crona and Sarge Gerbode at <a href="https://www.lutemusic.org">lutemusic.org</a>. In a few places it corrects the manuscript, so you may hear a note that differs from the page. A computer plays the recordings with sampled guitar, tuned in sixth-comma meantone, a temperament that suits the period.</p>
+    <p>The recordings, timing and lessons are free for non-commercial use under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, the same licence as the edition. Guitar samples: FluidR3 by Frank Wen, MIT licence. Type: the Fell types, digitized by Igino Marini.</p>
+    <p><a href="https://proteinmonochord.net">proteinmonochord.net</a></p>
+  </div>
+  <img class="frieze" loading="lazy" src="img/f100.webp" width="1800" height="271" alt="Painted border: a donkey, a deer, a hare and an ox"></footer>
+</main>
+
+<main id="lesson" hidden>
+  <div class="wrap">
+    <nav class="bar"><a href="#lessons" id="back">← All the lessons</a></nav>
+    <div class="head"><h1 id="lt" tabindex="-1"></h1><p id="ls"></p></div>
+  </div>
+  <div class="wrap" style="width:min(1120px,100%)">
+    <div class="stage" id="stage" aria-label="The page of tab. Tap a note to play from there.">
+      <div class="cam" id="cam"><img alt=""><img alt=""><div class="hl" id="hl"></div>
+        <div class="pt" id="pt" aria-hidden="true"><svg viewBox="0 0 44 58"><path d="M13 37 22 56 31 37Z" fill="#214a78"/><circle cx="22" cy="21" r="19" fill="#214a78" stroke="#f7eedb" stroke-width="2"/></svg><b></b></div>
+      </div>
+      <div class="wait" id="wait" hidden></div>
+    </div>
+  </div>
+  <div class="desk" role="group" aria-label="Player"><div class="wrap">
+    <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Place in the piece">
+    <button id="play">Play</button>
+    <div class="sp"><button id="slow" aria-label="Slower">−</button><output id="rate" aria-live="polite"></output><button id="fast" aria-label="Faster">+</button></div>
+    <button id="prev" aria-label="Previous line">Line back</button><button id="loop" aria-pressed="false">Repeat line</button><button id="next" aria-label="Next line">Line on</button>
+  </div></div>
+  <div class="wrap after">
+    <dl class="facts" id="facts"></dl>
+    <div><h2 style="margin-bottom:20px">How to learn it</h2><ol class="steps" id="steps"></ol></div>
+    <div class="acts"><button id="mark" aria-pressed="false"></button><a class="btn" id="lpdf">Print this piece (PDF)</a><a class="btn go" id="nextl"></a></div>
+  </div>
+</main>
+
+<audio id="au" preload="auto"></audio>
+
+<script>
+'use strict';
+const $ = i => document.getElementById(i), esc = s => s.replace(/&/g, '&amp;');
+const au = $('au'), store = { get() { try { return JSON.parse(localStorage.getItem('capirola') || '{}'); } catch (e) { return {}; } }, set(v) { try { localStorage.setItem('capirola', JSON.stringify(v)); } catch (e) {} } };
+let L = null, done = store.get().done || {}, cur = null, D = null;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+
+// ---------- strings ----------
+const ST = [['1', 'E', 'first string', 1.5], ['2', 'B', 'second string', 2], ['3', 'F sharp', 'third string, lowered from G', 2.4], ['4', 'D', 'fourth string', 3], ['5', 'A', 'fifth string', 3.8], ['6', 'E', 'sixth string', 4.8], ['6d', 'D', 'sixth string, lowered, for pieces 14, 16 and 17 only', 4.8]];
+const pluck = new Audio();
+ST.forEach(([id, n, d, g]) => { const b = document.createElement('button'); b.style.setProperty('--g', g + 'px'); if (id === '6d') b.className = 'low'; b.innerHTML = `<span><b>${n.replace(' sharp', '♯')}</b></span><span></span><span>${d}</span>`; b.children[1].remove(); b.style.gridTemplateColumns = '86px 1fr'; b.lastChild.style.justifySelf = 'end'; b.setAttribute('aria-label', `Hear ${n}, ${d}`); b.onclick = () => { pluck.src = `a/string-${id}.m4a`; pluck.play().catch(() => {}); b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); }; $('strings').append(b); });
+
+// ---------- the list ----------
+const PARTS = [['Begin here', 8], ['On your way', 12], ['Further in', 13], ['The steep ones', 10]];
+function list() {
+  let i = 0; $('parts').innerHTML = PARTS.map(([t, n]) => `<div class="part"><h3>${t}</h3><ol>${L.order.slice(i, i += n).map(p => `<li><a class="les${done[p.id] ? ' done' : ''}" href="#${p.id}"><i>${p.n}</i><strong>${esc(p.t)}</strong><small>${mmss(p.dur)}</small>${done[p.id] || p.low ? `<em>${[done[p.id] ? 'You can play this' : '', p.low ? 'Sixth string down to D' : ''].filter(Boolean).join('. ')}</em>` : ''}</a></li>`).join('')}</ol></div>`).join('');
+  const n = L.order.filter(p => done[p.id]).length; $('tally').textContent = n ? `You have learned ${n} of 43.` : ''; $('tally').hidden = !n;
+  const nx = L.order.find(p => !done[p.id]); if (nx) { $('start').href = '#' + nx.id; $('start').textContent = (n ? 'Go on to ' : 'Begin with ') + nx.t; }
+}
+
+// ---------- the player ----------
+const stage = $('stage'), cam = $('cam'), imgs = [...cam.querySelectorAll('img')], hl = $('hl'), pt = $('pt'), PT = pt.querySelector('b');
+let est = 0, last = 0, cx = 0, cy = 0, snap = true, rate = 1, loop = -1, shown = '', front = 0, lab = '', li = -1, raf = 0, wl = null, dragging = false;
+const at3 = (x0, x1, a, x) => { const u = Math.max(0, Math.min(1, (x - x0) / (x1 - x0))) * 2; return u < 1 ? a[0] + (a[1] - a[0]) * u : a[1] + (a[2] - a[1]) * (u - 1); };
+const startOf = i => i <= 0 ? 0 : D.lines[i][5][0];
+const from = i => i <= 0 ? 0 : Math.max(0, startOf(i) - .12), endOf = i => i + 1 < D.lines.length ? startOf(i + 1) - .06 : D.dur - .15;
+const lineAt = t => { let i = D.lines.length - 1; while (i > 0 && D.lines[i][5][0] > t) i--; return i; };
+function xAt(i, t) { const l = D.lines[i], q = l[5], n = q.length / 2; if (t <= q[0]) return q[1]; let a = 0, b = n; while (b - a > 1) { const m = (a + b) >> 1; q[m * 2] <= t ? a = m : b = m; } const x = q[a * 2 + 1]; if (a + 1 < n) return x + (q[a * 2 + 3] - x) * (t - q[a * 2]) / (q[a * 2 + 2] - q[a * 2]); const e = i + 1 < D.lines.length ? startOf(i + 1) : 0; return e ? Math.min(l[2] - 15, x + Math.min(1, (t - q[a * 2]) / (e - q[a * 2])) * 150) : x; }
+const src = p => `p/${String(p).padStart(3, '0')}.webp`;
+function page(p) { if (shown === p) return; shown = p; const dim = L.pg[String(p).padStart(3, '0')]; front ^= 1; const im = imgs[front]; if (im.dataset.p != p) { im.src = src(p); im.dataset.p = p; } im.width = dim[0]; im.height = dim[1]; im.style.width = dim[0] + 'px'; im.style.height = dim[1] + 'px'; im.classList.add('on'); imgs[front ^ 1].classList.remove('on'); snap = true; const k = cur.pages.indexOf(p); if (cur.pages[k + 1]) new Image().src = src(cur.pages[k + 1]); }
+function draw(now) {
+  raf = requestAnimationFrame(draw); if (!D) return;
+  const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; const real = au.currentTime || 0;
+  if (!au.paused && !au.seeking && au.readyState > 2) { est += dt * au.playbackRate; const d = real - est; est = Math.abs(d) > .15 ? real : est + d * .06; } else if (Math.abs(real - est) > .02) { est = real; }
+  if (loop >= 0 && !au.paused && !au.seeking && est >= endOf(loop)) { jump(from(loop)); return; }
+  const t = est, i = lineAt(t), W = stage.clientWidth, H = stage.clientHeight, vw = W >= 900 ? 2500 : W >= 600 ? 1900 : 1380, s = W / vw, vh = H / s;
+  // the camera looks a little ahead at the end of a line
+  let ci = i; if (loop < 0 && i + 1 < D.lines.length && !au.paused) { const q = D.lines[i][5], gap = startOf(i + 1) - q[q.length - 2]; if (t > startOf(i + 1) - Math.max(.1, Math.min(.26, gap * .55))) ci = i + 1; }
+  const l = D.lines[ci], x = ci === i ? xAt(i, t) : l[5][1]; page(l[0]);
+  const lo = l[1] - (vw > 1500 ? 170 : 90), tx = Math.max(lo, Math.min(x - vw * .4, Math.max(lo, l[2] + 60 - vw))), top = at3(l[1], l[2], l[3], x), bot = at3(l[1], l[2], l[4], x), ty = Math.max(0, (top + bot) / 2 - vh * (vh > 1100 ? .42 : .5));
+  if (snap) { cx = tx; cy = ty; snap = false; } else { const k = 1 - Math.exp(-dt / (calm ? .04 : .13)); cx += (tx - cx) * k; cy += (ty - cy) * k; }
+  cam.style.transform = `translate3d(${-cx * s}px,${-cy * s}px,0) scale(${s})`;
+  const hx = xAt(i, t), show = D.lines[i][0] === l[0], T0 = at3(D.lines[i][1], D.lines[i][2], D.lines[i][3], hx), B0 = at3(D.lines[i][1], D.lines[i][2], D.lines[i][4], hx);
+  hl.style.cssText = `width:104px;height:${B0 - T0}px;transform:translate3d(${hx - 52}px,${T0}px,0);visibility:${show ? 'visible' : 'hidden'}`;
+  const c = D.c; let a = 0, b = c.length; while (b - a > 1) { const m = (a + b) >> 1; c[m][0] <= t ? a = m : b = m; }
+  if (show && t >= c[0][0] && t < D.end + .4) { const t0 = c[a][0], t1 = a + 1 < c.length ? c[a + 1][0] : D.end, u = Math.max(0, Math.min(1, (t - t0) / Math.max(.05, t1 - t0))), and = c[a][1] === '&', hop = calm || au.paused ? 0 : 4 * u * (1 - u) * Math.min(15, 36 * (t1 - t0)), z = and ? .8 : 1; if (lab !== c[a][1]) { lab = c[a][1]; PT.textContent = lab; pt.classList.toggle('and', and); } pt.style.visibility = 'visible'; pt.style.transform = `translate3d(${hx}px,${T0 + 6}px,0) scale(${1 / s}) translateY(${-hop}px) scale(${z})`; pt.style.transformOrigin = '22px 58px'; } else pt.style.visibility = 'hidden';
+  if (!dragging) $('seek').value = Math.round(t / D.dur * 1000);
+  if (i !== li) { li = i; tell(); }
+}
+function jump(t, go) { est = Math.max(0, Math.min(D.dur - .1, t)); au.currentTime = est; snap = snap || Math.abs(lineAt(est) - li) > 1; if (go) play(); }
+function play() { stay(); au.play().then(() => { $('wait').hidden = true; }).catch(e => { if (e.name !== 'AbortError') say('Tap Play again to start the sound.'); }); }
+async function stay() { try { if (navigator.wakeLock && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) {} }
+function say(t) { $('wait').textContent = t; $('wait').hidden = false; }
+function tell() { if (!D) return; const p = Math.round(rate * 100); $('rate').innerHTML = `${p}%<small>line ${lineAt(est) + 1} of ${D.lines.length}</small>`; $('slow').disabled = rate <= .41; $('fast').disabled = rate >= .99; $('loop').setAttribute('aria-pressed', loop >= 0); $('loop').textContent = loop >= 0 ? 'Repeating' : 'Repeat line'; }
+function speed(r) { rate = Math.round(Math.max(.4, Math.min(1, r)) * 10) / 10; for (const k of ['preservesPitch', 'mozPreservesPitch', 'webkitPreservesPitch']) if (k in au) au[k] = true; au.defaultPlaybackRate = au.playbackRate = rate; tell(); }
+const setLoop = i => { loop = i; tell(); }, step = d => { const i = Math.max(0, Math.min(D.lines.length - 1, (loop >= 0 ? loop : lineAt(est)) + d)); if (loop >= 0) loop = i; jump(from(i)); tell(); };
+$('play').onclick = () => { if (!D) return; if (au.paused) { if (est > D.dur - .4) jump(0); play(); } else au.pause(); };
+for (const e of ['play', 'pause', 'ended']) au.addEventListener(e, () => { $('play').textContent = au.paused ? 'Play' : 'Pause'; if (au.paused && wl) wl.release().catch(() => {}); });
+au.addEventListener('ended', () => { if (loop >= 0) jump(from(loop), true); });
+au.addEventListener('error', () => { if (cur && au.src) say('The recording did not load. Check your connection and open the lesson again.'); });
+au.addEventListener('loadedmetadata', () => speed(rate));
+$('slow').onclick = () => speed(rate - .1); $('fast').onclick = () => speed(rate + .1); $('prev').onclick = () => D && step(-1); $('next').onclick = () => D && step(1); $('loop').onclick = () => D && setLoop(loop >= 0 ? -1 : lineAt(est));
+$('seek').addEventListener('input', e => { if (!D) return; dragging = true; if (loop >= 0) setLoop(-1); jump(e.target.value / 1000 * D.dur); snap = true; }); $('seek').addEventListener('change', () => { dragging = false; });
+stage.addEventListener('click', e => { if (!D) return; const r = stage.getBoundingClientRect(), s = stage.clientWidth / (stage.clientWidth >= 900 ? 2500 : stage.clientWidth >= 600 ? 1900 : 1380), X = (e.clientX - r.left) / s + cx, Y = (e.clientY - r.top) / s + cy; let best = null, bd = 1e9; D.lines.forEach((l, i) => { if (l[0] !== shown) return; const t = at3(l[1], l[2], l[3], X), b = at3(l[1], l[2], l[4], X), dy = Y < t ? t - Y : Y > b ? Y - b : 0; for (let k = 0; k < l[5].length; k += 2) { const d = Math.abs(l[5][k + 1] - X) + dy * 6; if (d < bd) { bd = d; best = [i, l[5][k]]; } } }); if (best && bd < 420) { if (loop >= 0) setLoop(best[0]); jump(best[1] - .03, true); } });
+addEventListener('keydown', e => { if (!cur || !D || e.metaKey || e.ctrlKey || e.altKey || /^(A|BUTTON|INPUT)$/.test(e.target.tagName) && e.key === ' ' || e.target.tagName === 'INPUT') return; if (e.key === ' ') { e.preventDefault(); $('play').click(); } else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'r') $('loop').click(); });
+
+// ---------- a lesson ----------
+const FORK = { '17-padoana': 1, '28-padoana-alla-francese': 1, '41-ricercar-13': 1 };
+async function lesson(p) {
+  cur = p; D = null; au.pause(); loop = -1; est = 0; li = -1; shown = ''; snap = true; rate = 1; lab = ''; pt.style.visibility = hl.style.visibility = 'hidden'; imgs.forEach(i => { i.classList.remove('on'); i.removeAttribute('src'); delete i.dataset.p; });
+  $('home').hidden = true; $('lesson').hidden = false; document.title = p.t + ', from the Capirola lute book'; $('lt').textContent = p.t; $('ls').textContent = `Piece ${p.n} in the book. Lesson ${p.ord + 1} of 43.`; scrollTo({ top: 0, behavior: 'instant' }); $('lt').focus({ preventScroll: true });
+  $('facts').innerHTML = [['Length', mmss(p.dur)], ['Lines', p.nl], ['Highest fret', p.hi], ['Sixth string', p.low ? 'down to D' : 'E']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const st = []; if (p.low) st.push('<p>Lower your sixth string to D for this piece, as well as the third string to F sharp.</p>');
+  st.push('<p>Listen once at full speed and follow the marker. It counts the beats, starting with a silent bar to bring you in.</p>');
+  st.push('<p>Slow it to 50% and play the first line with it, over and over, until your hands know it. Then move on a line.</p><button data-l="0">Repeat line 1 at 50%</button>');
+  if (p.nl > 1) st.push(`<p>Line ${p.busy} has the most notes to the second. Give it extra time before you try the whole piece.</p><button data-l="${p.busy - 1}">Repeat line ${p.busy} at 50%</button>`);
+  if (FORK[p.id]) st.push('<p>Watch for lines that fork. A lute could fret the two strings of a pair apart. A guitar has one string there, so play just one of the two numbers.</p>');
+  st.push('<p>Now play it from the top, and add 10% each time it feels easy.</p>');
+  $('steps').innerHTML = st.map(s => `<li>${s}</li>`).join(''); $('steps').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { if (!D) return; speed(.5); setLoop(+b.dataset.l); jump(from(+b.dataset.l), true); stage.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); });
+  $('lpdf').href = `pdf/${p.id}.pdf`; markBtn(); const nx = L.order[p.ord + 1]; $('nextl').hidden = !nx; if (nx) { $('nextl').href = '#' + nx.id; $('nextl').textContent = 'Next: ' + nx.t; }
+  say('Opening the page…'); au.src = `a/${p.id}.m4a`; au.load();
+  try { const r = await fetch(`t/${p.id}.json`); if (!r.ok) throw 0; const d = await r.json(); if (cur !== p) return; D = d; $('wait').hidden = true; speed(1); if (!raf) raf = requestAnimationFrame(draw); } catch (e) { if (cur === p) say('This lesson did not load. Check your connection and open it again.'); }
+}
+function markBtn() { const d = !!done[cur.id]; $('mark').setAttribute('aria-pressed', d); $('mark').textContent = d ? 'You can play this' : 'I can play this now'; }
+$('mark').onclick = () => { if (done[cur.id]) delete done[cur.id]; else done[cur.id] = 1; store.set({ done }); markBtn(); list(); };
+function home(id) { cur = null; D = null; au.pause(); if (raf) cancelAnimationFrame(raf); raf = 0; $('lesson').hidden = true; $('home').hidden = false; document.title = 'Learn the Capirola lute book on guitar'; const e = id && $(id); if (e) e.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' }); }
+function route() { const h = decodeURIComponent(location.hash.slice(1)), p = L.pieces.find(q => q.id === h); if (p) lesson(p); else if (!$('home').hidden && h && $(h)) return; else home(h); }
+$('share').onclick = async () => { const u = 'https://fm1.proteinmonochord.net/lute/'; try { if (navigator.share) { await navigator.share({ title: 'Learn the Capirola lute book on guitar', url: u }); return; } await navigator.clipboard.writeText(u); $('shared').textContent = 'The link is copied.'; } catch (e) { if (e.name !== 'AbortError') $('shared').textContent = u; } };
+fetch('list.json').then(r => r.json()).then(d => { L = d; L.order = [...L.pieces].sort((a, b) => a.ord - b.ord); list(); route(); addEventListener('hashchange', route); }).catch(() => { $('parts').innerHTML = '<p>The list of lessons did not load. Please reload the page.</p>'; });
+</script>
+</body>
+</html>
