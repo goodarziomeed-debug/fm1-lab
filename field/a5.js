@@ -131,7 +131,7 @@ function choosePerch(){const onBox=taken().some(t=>Math.abs(t.x)<19&&Math.abs(t.
  let all=STUMP.concat(STUMP,GRASS,FENCE); if(!onBox&&Math.random()<.06)all=BOXTOP;   // now and then one drops by the box
  const free=all.filter(p=>!taken().some(t=>Math.hypot(t.x-p[0],t.z-p[2])<9));return free[Math.floor(Math.random()*free.length)]||GRASS[0]}
 const far=()=>{const a=Math.random()*Math.PI*2;return new T.Vector3(Math.cos(a)*190,30+Math.random()*40,Math.sin(a)*190)};
-function sing(b){const S0=(window.BIRDSONG||[]).find(x=>x.id===b.id),A=window.SOUND&&window.SOUND();if(!A)return;const t0=A.ac.currentTime+.05;
+function sing(b){const S0=(window.BIRDSONG||[]).find(x=>x.id===b.id),A=window.AMBI&&window.AMBI();if(!A)return;const t0=A.ac.currentTime+.05;
  const song=S0?S0.s:[[0,.14,3200,4200],[.2,.12,4200,3000],[.4,.2,3600,3600],[.7,.14,3000,4100]];
  song.slice(0,14).forEach(([at,d,f0,f1])=>{if(!d||!f0)return;const o=A.ac.createOscillator(),g=A.ac.createGain(),t=t0+at;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f1||f0,t+d);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+Math.min(.03,d*.3));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(A.out);o.start(t);o.stop(t+d+.05)})}
@@ -150,7 +150,7 @@ const clear=p=>{const d=Math.hypot(p.x,p.z);if(d<44){const k=44/(d||1);p.x*=k;p.
 BF.forEach(f=>{flyTo(f);f.p.set((Math.random()-.5)*150,GY+6+Math.random()*30,(Math.random()-.5)*150);clear(f.p)});
 function flyStep(f,dt,t){
  if(f.rest>0){f.rest-=dt;const w=.55+Math.sin(t*2+f.ph)*.5;f.W[0].rotation.z=w;f.W[1].rotation.z=-w;if(f.rest<=0)flyTo(f)}
- else{const d=f.to.clone().sub(f.p),L=d.length();if(L<1.2){if(f.land){f.rest=2+Math.random()*4;f.p.copy(f.to);const A=window.SOUND&&window.SOUND();if(A)A.pluck([261.6,294.3,327,392.4,436][Math.floor(Math.random()*5)],.22)}else flyTo(f)}
+ else{const d=f.to.clone().sub(f.p),L=d.length();if(L<1.2){if(f.land){f.rest=2+Math.random()*4;f.p.copy(f.to);const A=window.AMBI&&window.AMBI();if(A)A.pluck([261.6,294.3,327,392.4,436][Math.floor(Math.random()*5)],.22)}else flyTo(f)}
   else{d.multiplyScalar(Math.min(1,f.sp*dt/L));f.p.add(d);clear(f.p);f.g.rotation.y=Math.atan2(d.x,d.z)}
   const w=Math.sin(t*15+f.ph)*.95+.15;f.W[0].rotation.z=w;f.W[1].rotation.z=-w}
  f.g.position.copy(f.p);if(f.rest<=0){f.g.position.y+=Math.sin(t*5+f.ph)*1.3;f.g.position.x+=Math.sin(t*3.1+f.ph)*.9}}
@@ -411,7 +411,7 @@ function purrLoop(c,id){if(purrBuf[id])return purrBuf[id];const [f,rate,modes]=P
    for(const [h,a,dec] of modes){const w=2*Math.PI*f*h*up/R,n=Math.round(R*dec*4),k=Math.exp(-1/(R*dec)),q=2*Math.cos(w)*k,k2=k*k,up4=R*.004;let y1=0,y2=-Math.sin(w)/k*a*e;for(let i=0;i<n;i++){const y=i?q*y1-k2*y2:0;y2=i?y1:y2;y1=y;d[(s+i)%L]+=i<up4?y*i/up4:y}}}};
  breath(0,OUT,rate,1,1);breath(OUT+gap,IN,rate*1.12,.7,1.06);
  let p=0;for(const x of d)p=Math.max(p,Math.abs(x));for(let i=0;i<L;i++)d[i]=d[i]/p*.85;return purrBuf[id]=b}
-function purrStep(){const A=window.SOUND&&window.SOUND(),on=A&&shown&&!document.hidden,lv={};
+function purrStep(){const A=window.AMBI&&window.AMBI(),on=A&&shown&&!document.hidden,lv={};
  if(on&&mode==='roam'){const n=blocks().filter(([s])=>PURRS[s.id]).map(([s,r])=>[s,Math.hypot(H.x-s.c.x,H.z-s.c.z)-r]).sort((a,b)=>a[1]-b[1]).slice(0,2);
    for(const [s,g] of n){const v=Math.max(0,Math.min(1,1-g/36));if(v>0)lv[s.id]=[v*v,Math.max(-.8,Math.min(.8,Math.sin(Math.atan2(s.c.x-H.x,s.c.z-H.z)-H.a)*-.8))]}}
  else if(on&&mode==='walk'&&screen==='walk'&&PURRS[here.id])lv[here.id]=[.7,0];
@@ -557,8 +557,8 @@ const angWrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 function roamStep(dt){if(mode!=='roam')return;const k=H.key,turn=(k.left?1:0)-(k.right?1:0);let go=(k.up?1:0)-(k.down?.6:0),fol=8;if(H.c==null)H.c=H.a;if(turn||go)H.to=null;
  else if(H.st&&H.st.on){const s=H.st,m=Math.min(1,Math.hypot(s.dx,s.dy)/44),an=Math.atan2(s.dx,-s.dy),q=angWrap(H.c-an-H.a);H.a+=Math.max(-dt*8,Math.min(dt*8,q));go=Math.max(0,Math.cos(q))*m*1.5;fol=Math.abs(an)<2.3?1.5*m:0}
  else if(H.to){go=toStep(dt);if(H.to&&Math.hypot(H.to[0]-H.x,H.to[1]-H.z)>30)go*=1.6;fol=2.6}
- H.c+=angWrap(H.a-H.c)*Math.min(1,dt*fol);tapMark.visible=!!H.to;if(H.to){tapMark.position.set(H.to[0],GY+.4,H.to[1]);tapMark.scale.setScalar(1+Math.sin(performance.now()/180)*.12)}
- H.a+=turn*dt*2.2;H.far=go>0?Math.min(1,(H.far||0)+dt*.45):0;if(go){H.step+=dt*(10+3*H.far);go*=1+.75*H.far*H.far;H.x+=Math.sin(H.a)*go*dt*30;H.z+=Math.cos(H.a)*go*dt*30}
+ H.c+=H.spin?H.spin*dt*(H.calm?0:.2):angWrap(H.a-H.c)*Math.min(1,dt*(H.ease>0?Math.min(fol,2.2):fol));tapMark.visible=!!H.to;if(H.to){tapMark.position.set(H.to[0],GY+.4,H.to[1]);tapMark.scale.setScalar(1+Math.sin(performance.now()/180)*.12)}
+ H.a+=(H.spin||turn*2.2)*dt;H.ease=Math.max(0,(H.ease||0)-dt);H.far=go>0?Math.min(1,(H.far||0)+dt*.45):0;if(go){H.step+=dt*(10+3*H.far);go*=1+.75*H.far*H.far;H.x+=Math.sin(H.a)*go*dt*30;H.z+=Math.cos(H.a)*go*dt*30}
  for(const [s,r] of blocks()){const dx=H.x-s.c.x,dz=H.z-s.c.z,d=Math.hypot(dx,dz);if(d<r&&d>.01){H.x=s.c.x+dx/d*r;H.z=s.c.z+dz/d*r}}
  const R=Math.hypot(H.x,H.z);if(R>660){H.x*=660/R;H.z*=660/R}if(R>600){if(!H.out){H.out=1;H.to=H.st=null;H.key={};drawStick();if(window.LEAVE)window.LEAVE()}}else if(R<575)H.out=0;
  const n=blocks().map(([s,r])=>[s.id,Math.hypot(H.x-s.c.x,H.z-s.c.z)-r]).sort((a,b)=>a[1]-b[1])[0],id=n[1]<11&&n[0]!=='sun'?n[0]:null;
@@ -601,10 +601,10 @@ const SNIPS=[ // [cents, start in seconds]
  [[969,0],[702,.5],[551,1],[386,1.5],[231,2.1],[0,2.8]],                          // harmonics 7, 11 and 13 falling
  [[0,0],[400,.22],[800,.44],[1200,.66],[1600,.88],[1400,1.3],[1000,1.75],[600,2.3]]]; // whole-tone wash
 let airOn=true,airNext=4,airI=0;
-function airPlay(i){const A=window.SOUND&&window.SOUND();if(!A)return;const c=A.ac,t0=c.currentTime+.03;AIR[i].lit=1;
+function airPlay(i){const A=window.AMBI&&window.AMBI();if(!A)return;const c=A.ac,t0=c.currentTime+.03;AIR[i].lit=1;
  for(const [cents,at] of SNIPS[i])for(const [h,v] of [[1,.05],[2,.012]]){const o=c.createOscillator(),g=c.createGain(),t=t0+at;o.type='sine';o.frequency.value=q(cents)*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.09);g.gain.exponentialRampToValueAtTime(.0004,t+2.4);o.connect(g);g.connect(A.out);o.start(t);o.stop(t+2.5)}}
 function airStep(dt,t){const show=airOn&&mode!=='sit';AIR.forEach((n,i)=>{n.g.visible=show;const a=n.a+t*n.sp;n.m.forEach((s,k)=>{const b=a-k*.05*Math.sign(n.sp);s.position.set(Math.cos(b)*n.r,GY+n.y+Math.sin(t*.8+i*2+k*.7)*3,Math.sin(b)*n.r)});n.lit=Math.max(0,n.lit-dt*.4);n.m[0].scale.setScalar(5*(1+n.lit*.8))});
- if(!show||(window.RECORDING&&window.RECORDING())){airNext=Math.max(airNext,5);return}airNext-=dt;if(airNext<=0&&window.SOUND&&window.SOUND()){airPlay(airI++%4);airNext=11+Math.random()*9}}
+ if(!show||(window.RECORDING&&window.RECORDING())){airNext=Math.max(airNext,5);return}airNext-=dt;if(airNext<=0&&window.AMBI&&window.AMBI()){airPlay(airI++%4);airNext=11+Math.random()*9}}
 window.FILM={WD,CUT,T,S,cam,ren,GY,H,hero,body,mono,blocks,RIVER,PATH,CLEAR,lam,mode:()=>mode};
 window.FIELD={...FD,air(v){if(v!=null){airOn=v;draw()}return airOn},airPlay(i){airPlay(i)},windy(v,cb){if(!v){VS.forEach(st=>{if(st.home){st.home.add(st.m);st.home=null}});HS=[];windy=false;onWind=null;WI.blow=false;this.look(false);return}
    windy=true;onWind=cb;looking=true;this.look(true,()=>{});openBox();draw()},

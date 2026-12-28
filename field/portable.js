@@ -217,8 +217,9 @@ const shelf = (() => {
   const run = async (store, how, job) => { const d = await open(); return new Promise((ok, no) => { const t = d.transaction(store, how), q = job(t.objectStore(store)); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); };
   return {
     get works() { return works; },
-    async load() { try { const all = (await run('takes', 'readonly', s => s.getAll())).sort((a, b) => a.when - b.when).slice(0, 8), mix = await run('mix', 'readonly', s => s.get('faders')) || {}; return all.map(r => { known.add(r.id); const { data, type, ...t } = r; return Object.assign(t, { blob: new Blob([data], { type }), fader: mix[r.id] || null }); }); } catch (e) { works = false; return []; } },
-    async add(t) { try { if (!t.id) { t.when = Date.now(); t.id = t.when + '-' + Math.random().toString(36).slice(2, 8); } const r = { id: t.id, when: t.when, of: t.of ?? null, name: t.name || '', place: t.place || '', good: t.good || 0, ext: t.ext, sec: t.sec || 0, pk: t.pk || null, type: t.blob.type, data: await t.blob.arrayBuffer() }; await run('takes', 'readwrite', s => s.put(r)); known.add(t.id); works = true; try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {} return true; } catch (e) { works = false; return false; } },
+    async load() { try { const all = (await run('takes', 'readonly', s => s.getAll())).sort((a, b) => a.when - b.when), mix = await run('mix', 'readonly', s => s.get('faders')) || {}; for (const r of all.slice(8)) known.add(r.id); return all.slice(0, 8).map(r => { known.add(r.id); const { data, type, ...t } = r; return Object.assign(t, { blob: new Blob([data], { type }), fader: mix[r.id] || null }); }); } catch (e) { works = false; return []; } },
+    async add(t) { try { if (!t.id) { t.when = Date.now(); t.id = t.when + '-' + Math.random().toString(36).slice(2, 8); } const r = { id: t.id, when: t.when, of: t.of ?? null, name: t.name || '', place: t.place || '', good: t.good || 0, ext: t.ext, sec: t.sec || 0, pk: t.pk || null, type: t.blob.type, data: await t.blob.arrayBuffer() }; if (!TRACKS.includes(t)) return true; await run('takes', 'readwrite', s => s.put(r)); known.add(t.id); works = true; if (!TRACKS.includes(t)) { known.delete(t.id); await run('takes', 'readwrite', s => s.delete(t.id)); return true; } /* deleted while it was being saved: do not let it come back */ try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {} return true; } catch (e) { works = false; return false; } },
+    async clear() { known.clear(); try { await run('takes', 'readwrite', s => s.clear()); await run('mix', 'readwrite', s => s.clear()); works = true; } catch (e) { works = false; } },
     prune(list) { const here = new Set(list.map(t => t.id)); for (const id of [...known]) if (!here.has(id)) { known.delete(id); run('takes', 'readwrite', s => s.delete(id)).catch(() => {}); } },
     mix(list, vol, mute) { clearTimeout(faders); faders = setTimeout(() => { const m = {}; list.forEach((t, i) => { if (t.id) m[t.id] = [mute[i] ?? vol[i], mute[i] != null]; }); run('mix', 'readwrite', s => s.put(m, 'faders')).catch(() => {}); }, 300); },
     get says() { return works ? 'Takes stay in this browser until you delete them.' : 'This browser can’t keep takes. Email them before you leave the page.'; }
@@ -227,11 +228,13 @@ const shelf = (() => {
 
 // ---------- recording: place the mic first, every time ----------
 const take0 = takeRec;
+// a take with no make-believe mic: forget the last spot, or its neighbors would go on playing into every take after it
+function plain() { if (!REC.on) { spot = null; if (window.DESK) window.DESK.placed = false; stand.visible = post.visible = false; const at = screen === 'pedals' ? 'pedals' : screen === 'sit' ? SC.at : null; tag = at && NAME[at] ? { of: at, good: 0 } : window.WILDS && window.WILDS.on ? { of: 'wild-' + window.WILDS.on, good: 0 } : null; } take0(); }
 takeRec = () => {
   if (REC.on) { take0(); setTimeout(() => { if (!REC.on) { stand.visible = post.visible = false; dress(); } }, 60); return; }
-  if (window.DESK && window.DESK.input === 'mic') { take0(); return; } // the real outside needs no make-believe mic
+  if (window.DESK && (window.DESK.input === 'mic' || !window.DESK.set.place)) { plain(); return; } // straight to the tape: only what you play
   if (TRACKS.length >= 8 && !(window.DESK && window.DESK.punching)) { sheet(true); if (window.DESK) { window.DESK.tab('tape'); window.DESK.say('The tape is full. Blend the tracks into one to keep going.'); } return; }
-  place(() => { sound(); REC.dest = bus.room; fxWired = null; tag = { of: spot.of, good: spot.good }; take0(); listen(); if (!REC.on) { stand.visible = post.visible = false; } });
+  place(() => { sound(); REC.dest = bus.room; fxWired = null; if (window.DESK) window.DESK.placed = true; tag = { of: spot.of, good: spot.good }; take0(); listen(); if (!REC.on) { stand.visible = post.visible = false; } });
 };
 let tag = null;
 function named() { TRACKS.forEach((t, i) => { if (t.of === undefined) { Object.assign(t, tag && i === TRACKS.length - 1 ? tag : { of: null, good: 0 }); peaks(t); if (tag) { tag = null; done8(); } } }); }
@@ -323,6 +326,6 @@ render = () => { render0(); if (kept) { shelf.prune(TRACKS); shelf.mix(TRACKS, V
 let kept = false;
 shelf.load().then(list => { const fresh = TRACKS.splice(0); list = list.slice(0, 8 - fresh.length); list.forEach(t => { t.url = URL.createObjectURL(t.blob); t.of = t.of ?? null; if (!t.name || !/^(memo|r-)/.test(t.of || '')) delete t.name; TRACKS.push(t); }); TRACKS.push(...fresh);
   if (window.DESK) window.DESK.mix(); else list.forEach((t, i) => { if (t.fader) { if (t.fader[1]) quiet[i] = t.fader[0]; setVol(i, t.fader[1] ? 0 : t.fader[0]); } }); kept = true; if (list.length && !placing) render(); });
-window.PORTABLE = { get placing() { return placing; }, get brief() { return brief; }, mic, judge: () => judge(mic), solve, src: () => src, get carried() { return has; }, NAME, wav, peaks, label, get shelf() { return shelf; }, get bus() { return bus; }, sound, clearTag() { tag = null; }, noteTake: done8, raw: () => take0(), mail(what, i) { sel = clamp(i || 0, 0, TRACKS.length - 1); mail(what); }, putBack() { carry(false); face(); }, hear, nearRiver, blocks };
+window.PORTABLE = { get placing() { return placing; }, get brief() { return brief; }, mic, judge: () => judge(mic), solve, src: () => src, get carried() { return has; }, NAME, wav, peaks, label, get shelf() { return shelf; }, get bus() { return bus; }, sound, clearTag() { tag = null; }, noteTake: done8, raw: () => plain(), mail(what, i) { sel = clamp(i || 0, 0, TRACKS.length - 1); mail(what); }, putBack() { carry(false); face(); }, hear, nearRiver, blocks };
 render();
 })();

@@ -34,10 +34,10 @@ const pm=new T.Mesh(merge(pics),new T.MeshBasicMaterial({map:at}));pm.frustumCul
 // ---- the film player
 const fv=document.createElement('div');fv.id='fv';fv.setAttribute('role','group');fv.innerHTML='<video playsinline webkit-playsinline preload="none"></video><button id="fs1">Tap for sound</button><button id="fx" aria-label="Close the film">✕</button>';document.body.append(fv);
 const v=fv.querySelector('video');let cur=null,shut=null,unlocked=false;
-const duck=on=>{const A=window.SOUND&&window.SOUND();if(A)try{A.out.gain.setTargetAtTime(on?.12:1,A.ac.currentTime,.4)}catch(e){}};
+const duck=on=>{const A=window.SOUND&&window.SOUND();if(A)try{A.out.gain.setTargetAtTime(on?.12:.8,A.ac.currentTime,on?.4:.05)}catch(e){}};
 const unlock=()=>{if(unlocked)return;unlocked=true;if(cur){v.muted=false;fv.classList.remove('mute');v.play().catch(()=>{});return}v.muted=false;v.src='v/hush.mp4';v.play().then(()=>{if(!cur)v.pause()}).catch(()=>{unlocked=false})};
 addEventListener('pointerup',unlock,true);addEventListener('keydown',unlock,true);
-function play(s){cur=s;fv.setAttribute('aria-label','Film: '+s.t);v.src='v/'+s.f;v.muted=!unlocked;fv.classList.add('on');fv.classList.toggle('mute',v.muted);v.play().then(()=>duck(!v.muted)).catch(()=>{v.muted=true;fv.classList.add('mute');v.play().catch(()=>{})})}
+function play(s){cur=s;fv.setAttribute('aria-label','Film: '+s.t);v.src='v/'+s.f;v.muted=!unlocked||!!(window.FIELDSOUNDS&&!window.FIELDSOUNDS());fv.classList.add('on');fv.classList.toggle('mute',v.muted);v.play().then(()=>duck(!v.muted)).catch(()=>{v.muted=true;fv.classList.add('mute');v.play().catch(()=>{})})}
 function stop(){if(!cur)return;cur=null;fv.classList.remove('on','big');duck(false);setTimeout(()=>{if(!cur){v.pause();v.removeAttribute('src');v.load()}},480)}
 v.onended=()=>{shut=cur;stop()};
 document.getElementById('fx').onclick=e=>{e.stopPropagation();if(fv.classList.contains('big')){fv.classList.remove('big');return}shut=cur;stop()};
@@ -56,7 +56,7 @@ const cb=new T.Mesh(merge([bx(2.6,1.3,5.2,0,7.6,0,0xd8402c)]),new T.MeshLambertM
 // who says what: [student, grade, words, how much of the string sounds]
 const TALK=[[9,'Teacher','What did you hear today?',1],[0,'Kindergarten','I plucked it, and it tickled my nose!',1],[1,'Grade 2','I found a stick that rings. Dry ones are best.',.6667],[2,'Grade 3','Half the string is the same note, but higher.',.5],[3,'Grade 5','Two thirds is a fifth. That’s math I can hear.',.6667],[9,'Teacher','And what do the philosophers say?',1],[4,'Grade 4','Bharata says music has flavors. Mine is plum.',.8],[5,'Grade 7','Al-Farabi listens first, then explains. I do too.',22/27],[6,'Grade 8','Spinoza says it’s all one string. We’re the notes.',.75],[9,'Teacher','What did the woods teach you?',1],[1,'Grade 2','The wind plays our harp. I had to wait for it.',.5],[7,'Grade 9','I wrote down a bird. Then I sang it back, slowly.',.4444],[3,'Grade 5','My song has a note between the piano keys.',9/11],[6,'Grade 8','I found a song inside me. Then I heard it in the river.',.6667],[8,'Grade 12','I built my own. Now I help the little ones.',.5],[9,'Teacher','Good. Shall we drift?',1]];
 const say=document.createElement('div');say.id='say';say.setAttribute('aria-live','polite');document.body.append(say);let ti=0,tn=0,who=-1,amp=0,br=1;
-function speak(){const [k,g,w,f]=TALK[ti++%TALK.length];who=k;say.innerHTML='<small></small><span></span>';say.firstChild.textContent=g;say.lastChild.textContent=w;say.classList.add('on');amp=1;br=f;const A=window.SOUND&&window.SOUND();if(A){A.pluck(146.83/f,.4);setTimeout(()=>A.pluck(146.83/f,.22),900)}}
+function speak(){const [k,g,w,f]=TALK[ti++%TALK.length];who=k;say.innerHTML='<small></small><span></span>';say.firstChild.textContent=g;say.lastChild.textContent=w;say.classList.add('on');amp=1;br=f;const A=window.AMBI&&window.AMBI();if(A){A.pluck(146.83/f,.4);setTimeout(()=>A.pluck(146.83/f,.22),900)}}
 // ---- every moment
 let last=performance.now(),acc=0;
 const c0=new T.Color();
