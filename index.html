@@ -44,8 +44,8 @@
 <header class="meadow">
   <canvas id="back" aria-hidden="true"></canvas>
   <div class="title"><h1>FM-1 LAB</h1><p>Microtonal firmware for the M-VAVE FM&#8209;1, from the Protein Monochord meadow.</p></div>
-  <div class="stand"><div class="fm" id="fm" role="img" aria-label="Drawing of a pink and purple FM-1 in the grass. Its screen shows Robert Fludd's monochord passing from day to sunset to night.">
-    <div class="bez"></div><img src="img/day.png" alt="" class="on"><img src="img/sunset.png" alt=""><img src="img/night.png" alt=""><img src="img/loading.png" alt=""></div></div>
+  <div class="stand"><div class="fm" id="fm" role="img" aria-label="Drawing of a pink and purple FM-1 in the grass. Its screen shows a maple monochord in a meadow with instruments behind it: a diamond marimba, a kithara and a gamelan.">
+    <div class="bez"></div><img src="img/monochord.png" alt="" class="on"><img src="img/diamond.png" alt=""><img src="img/kithara.png" alt=""><img src="img/gamelan.png" alt=""><img src="img/pianos.png" alt=""><img src="img/loading.png" alt=""></div></div>
   <canvas id="front" aria-hidden="true" style="z-index:2"></canvas>
   <nav class="go"><a class="btn" href="demo.html">Play the demo</a><a class="btn" href="#download">Download</a></nav>
 </header>
@@ -60,9 +60,9 @@
 <section id="download"><div class="in">
   <h2>Download</h2>
   <div class="card"><h3>Firmware for your FM-1</h3>
-    <p><b>Experimental: not yet tested on a real FM-1.</b> It builds and passes its software tests, but it could fail to start and need a USB recovery. Install at your own risk.</p>
+    <p><b>Experimental: this version (1.6.1-lab.4) has not run on a real FM-1 yet.</b> The first version did, and this one passes its software tests, but it could fail to start and need a USB recovery. Install at your own risk.</p>
     <p>Install the official <a href="https://keremimo.github.io/melodee/">Melodee 1.6.1</a> first, then follow <b>READ-ME-FIRST.txt</b> in the download. The steps are for a Mac. Bluetooth MIDI is left out to make room; USB MIDI and the MIDI IN jack stay.</p>
-    <a class="btn orange" href="fm1-lab-firmware.zip" download>Download the firmware (0.7&nbsp;MB)</a></div>
+    <a class="btn orange" href="fm1-lab-firmware.zip" download>Download the firmware (0.8&nbsp;MB)</a></div>
   <div class="card"><h3>Source code</h3>
     <p>The whole project, free to study, change and share. <b>LAB.md</b> inside is the manual, with the steps to build the firmware.</p>
     <a class="btn white" style="border-color:var(--line)" id="src" href="fm1-lab-source.zip" download>Download the source (6 MB)</a></div>
@@ -76,13 +76,17 @@
   footer { background: #5a4420; color: #fbf6e6; padding: 36px 20px; font-size: 15px; } footer p { max-width: 80ch; } footer p + p { margin-top: 10px; }
 </style>
 <section id="sounds"><div class="in two">
-  <div><h2>192 tunings, each its own monochord</h2>
-    <p>Erv Wilson's hexanies, just intonation, Harry Partch, Persian, gamelan and more. Change the tuning and the monochord is redrawn with its ratios. The arpeggiator and sequencer still work.</p>
+  <div><h2>89 places, 479 instruments, 379 tunings</h2>
+    <p>The instruments and tunings of proteinmonochord.net, on 27 keys. Play Harry Partch's kithara and diamond marimba, a whole gamelan with one hand, Ivan Wyschnegradsky's two pianos a quarter-tone apart, or a monochord whose bridges you move with a knob.</p>
+    <p>One finger plays a whole microtonal chord. The black keys change it, or shade the white keys by tiny steps. The arpeggiator and sequencer still work. The instruments are synthesized, and some share a sound.</p>
     <a class="btn white" href="tunings.html">Hear 2,890 more in the tuning library</a></div>
   <div class="shots">
-    <figure><img src="img/day.png" width="240" height="240" alt="The monochord screen by day"><figcaption>Day</figcaption></figure>
-    <figure><img src="img/sunset.png" width="240" height="240" alt="The monochord screen at sunset"><figcaption>Sunset</figcaption></figure>
-    <figure><img src="img/night.png" width="240" height="240" alt="The monochord screen at night"><figcaption>Night</figcaption></figure></div>
+    <figure><img src="img/bridges.png" width="240" height="240" alt="A board of eight strings, each with a bridge and its ratio"><figcaption>Movable bridges</figcaption></figure>
+    <figure><img src="img/diamond.png" width="240" height="240" alt="A diamond of wooden bars above a monochord"><figcaption>Diamond marimba</figcaption></figure>
+    <figure><img src="img/kithara.png" width="240" height="240" alt="A wooden frame of strings above a monochord"><figcaption>Kithara</figcaption></figure>
+    <figure><img src="img/gamelan.png" width="240" height="240" alt="Rows of bronze kettles and a great gong above a monochord"><figcaption>Whole gamelan</figcaption></figure>
+    <figure><img src="img/pianos.png" width="240" height="240" alt="A keyboard with red black-keys above a monochord"><figcaption>Two pianos</figcaption></figure>
+    <figure><img src="img/monochord.png" width="240" height="240" alt="A wheel of notes above a monochord"><figcaption>Little Canon</figcaption></figure></div>
 </div></section>
 </main>
 <footer><div class="in">
