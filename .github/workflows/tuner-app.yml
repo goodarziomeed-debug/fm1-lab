@@ -1,0 +1,42 @@
+name: Tuner app
+on:
+  push:
+    branches: [tuner-app]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tuner-app
+            .github
+      - name: Build for iPhone
+        working-directory: tuner-app
+        run: |
+          mkdir -p out; set -o pipefail; xcodebuild -version | tee out/report.txt
+          xcodebuild -project Monochord.xcodeproj -scheme Monochord -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build > out/ios-sim.log 2>&1 && echo "ios simulator build ok" >> out/report.txt || { echo "ios simulator build FAILED" >> out/report.txt; grep -E 'error|warning: ' out/ios-sim.log | head -30 >> out/report.txt; }
+          xcodebuild -project Monochord.xcodeproj -scheme Monochord -configuration Release -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build > out/ios-device.log 2>&1 && echo "ios device build ok" >> out/report.txt || { echo "ios device build FAILED" >> out/report.txt; grep -E 'error' out/ios-device.log | head -30 >> out/report.txt; }
+      - name: Build for Mac
+        working-directory: tuner-app
+        run: |
+          xcodebuild -project Monochord.xcodeproj -scheme Monochord -configuration Release -destination 'generic/platform=macOS' -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build > out/mac.log 2>&1 && echo "mac build ok" >> out/report.txt || { echo "mac build FAILED" >> out/report.txt; grep -E 'error' out/mac.log | head -30 >> out/report.txt; }
+          A=dd/Build/Products/Release/Monochord.app; if [ -d "$A" ]; then codesign -dv --entitlements - "$A" >> out/report.txt 2>&1; codesign --verify --deep --strict "$A" >> out/report.txt 2>&1 && echo "mac signature valid" >> out/report.txt; lipo -archs "$A/Contents/MacOS/Monochord" >> out/report.txt; ditto -c -k --keepParent "$A" out/Monochord-Mac.zip; "$A/Contents/MacOS/Monochord" & sleep 12; pgrep -l Monochord >> out/report.txt && echo "mac app is running" >> out/report.txt; screencapture -x out/mac.png || true; pkill Monochord || true; fi
+      - name: Run on a simulated iPhone and iPad
+        working-directory: tuner-app
+        run: |
+          A=dd/Build/Products/Debug-iphonesimulator/Monochord.app; [ -d "$A" ] || exit 0
+          for k in iPhone iPad; do
+            ID=$(xcrun simctl list devices available | grep -E "^ +$k" | tail -1 | grep -oE '[0-9A-F-]{36}'); xcrun simctl list devices | grep "$ID" >> out/report.txt
+            xcrun simctl bootstatus "$ID" -b > /dev/null; xcrun simctl install "$ID" "$A"; xcrun simctl privacy "$ID" grant microphone net.proteinmonochord.tuner || true
+            (SIMCTL_CHILD_MONO_TEST=1 xcrun simctl launch --console-pty "$ID" net.proteinmonochord.tuner > "out/$k.txt" 2>&1 &) ; sleep 9; xcrun simctl io "$ID" screenshot "out/$k-1.png"; sleep 14; xcrun simctl io "$ID" screenshot "out/$k-2.png"; grep MONOTEST "out/$k.txt" >> out/report.txt || true; xcrun simctl shutdown "$ID"
+          done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tuner-app
+          path: tuner-app/out
+          retention-days: 30
