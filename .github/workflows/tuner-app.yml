@@ -4,9 +4,12 @@ on:
     branches: [tuner-app]
 permissions:
   contents: read
+concurrency:
+  group: tuner-app
+  cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
