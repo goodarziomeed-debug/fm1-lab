@@ -1,0 +1,27 @@
+{
+ "name": "Protein Monochord tuner",
+ "short_name": "Monochord",
+ "description": "Microtonal tuner, birdsong pitches and a playable monochord",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#a3c65c",
+ "theme_color": "#a3c65c",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-1024.png",
+   "sizes": "1024x1024",
+   "type": "image/png"
+  }
+ ]
+}
