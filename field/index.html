@@ -79,7 +79,7 @@ body.roam{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;-webki
 
 
 <div id="ld">The open field<i><b></b></i></div>
-<script>(async()=>{const bar=document.querySelector('#ld b');let n=0;const up=()=>bar.style.width=8+92*(++n)/19+'%';
-const js=['d','geo','parts'],T=await Promise.all(js.map(i=>fetch(i+'.json?v=1798431000').then(r=>r.text()).then(x=>{up();return x})));js.forEach((i,k)=>{const s=document.createElement('script');s.type='application/json';s.id=i;s.textContent=T[k];document.body.append(s)});
-for(const u of ["a0.js", "a1.js", "a2.js", "a3.js", "a4.js", "a5.js", "a6.js", "a7.js", "web.js", "desk.js", "portable.js", "scores.js", "wild.js", "plein.js", "real.js", "wind.js"])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u+'?v=1798431000';s.onload=()=>{up();ok()};s.onerror=no;document.body.append(s)});
+<script>(async()=>{const bar=document.querySelector('#ld b');let n=0;const up=()=>bar.style.width=8+92*(++n)/20+'%';
+const js=['d','geo','parts'],T=await Promise.all(js.map(i=>fetch(i+'.json?v=1798433000').then(r=>r.text()).then(x=>{up();return x})));js.forEach((i,k)=>{const s=document.createElement('script');s.type='application/json';s.id=i;s.textContent=T[k];document.body.append(s)});
+for(const u of ["a0.js", "a1.js", "a2.js", "a3.js", "a4.js", "a5.js", "a6.js", "a7.js", "web.js", "desk.js", "portable.js", "scores.js", "wild.js", "plein.js", "real.js", "wind.js", "spin.js"])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u+'?v=1798433000';s.onload=()=>{up();ok()};s.onerror=no;document.body.append(s)});
 const l=document.getElementById('ld');l.style.opacity=0;setTimeout(()=>l.remove(),700)})().catch(e=>{document.getElementById('ld').firstChild.textContent='Please reload the page'})</script></body></html>
