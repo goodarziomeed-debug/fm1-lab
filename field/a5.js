@@ -34,7 +34,7 @@ const inst=(g,m,n,f)=>{const o=new T.InstancedMesh(g,m,n);for(let i=0;i<n;i++){D
 const tuft=(()=>{const P=[];for(let b=0;b<7;b++){const a=b*2.4,x=Math.cos(a)*.3,z=Math.sin(a)*.3,w=.06,l=Math.cos(a)*.24;P.push(x-w,0,z,x+w,0,z,x+l,.6+.4*((b*37)%10)/10,z+.1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));return g})();
 const GC=['#90b14d','#7ea340','#b4bc5b','#c8b866','#99b653','#d5c37a'];
 const CLEAR=[[36,94,20],[30,80,14],90,126,162,198,234,270,306,342,18,54].map(d=>[Math.cos(d*Math.PI/180)*125,Math.sin(d*Math.PI/180)*125,d===90||d===54||d===126?24:36]).concat([90,126,162,198,234,270,306,342,18,54].map(d=>[Math.cos(d*Math.PI/180)*152,Math.sin(d*Math.PI/180)*152,30]));
-CLEAR.push([0,93,22]);window.TUNERAT=[-61,99];CLEAR.push([-61,99,16]); // the tuner (tuner.js)
+CLEAR.push([0,93,22]);window.TUNERAT=[27,37,0,56];CLEAR.push([27,37,13]); // the tuner (tuner.js)
 const RIVER=new T.CatmullRomCurve3([[-0+700,360],[520,250],[370,205],[260,145],[175,108],[95,70],[40,72],[0,69],[-38,52],[-56,20],[-58,-19],[-52,-55],[-38,-95],[-45,-140],[-64,-196],[-100,-270],[-80,-370],[-140,-480],[-200,-680]].map(([x,z])=>new T.Vector3(x,0,z))).getSpacedPoints(480);
 // the path to the Vermont woods: from the middle of the field, over a footbridge, into the trees
 const PATH=new T.CatmullRomCurve3([[36,126],[52,122],[68,128],[105,129],[150,123],[215,127],[290,122],[380,128],[520,124],[760,126]].map(([r,d])=>new T.Vector3(Math.cos(d*Math.PI/180)*r,0,Math.sin(d*Math.PI/180)*r))).getSpacedPoints(160);
