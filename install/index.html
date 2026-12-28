@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install FM-1 LAB</title>
+<meta name="description" content="Put FM-1 LAB on your FM-1 with one button, in Chrome.">
+<link rel="icon" href="../img/loading.png">
+<style>
+@font-face{font-family:"Work Sans";src:url(../work-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#1c2821;--wood:#5a3f24;--orange:#ff8c28;--green:#2e6d48}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 21px/1.45 "Work Sans",system-ui,sans-serif;background:linear-gradient(#5fa9e2,#cfe6f2 70%,#a3c95a 70.2%) fixed;display:grid;place-items:center;padding:24px 16px 150px;position:relative}
+body::after{content:"";position:fixed;left:0;right:0;bottom:-2px;height:130px;background:url(../menu/img/grass-front.webp) center bottom/auto 100% repeat-x;pointer-events:none}
+main{width:min(620px,100%);background:#fbf6e6;border:7px solid var(--wood);border-radius:22px;padding:34px 32px 28px;box-shadow:0 12px 0 rgba(40,60,15,.28);display:grid;gap:18px;position:relative;z-index:1}
+h1{font:700 clamp(32px,5vw,44px)/1.1 Georgia,serif;margin:0;text-wrap:balance}p{margin:0}
+button,.b{font:700 26px/1.2 "Work Sans",system-ui,sans-serif;color:var(--ink);background:var(--orange);border:0;border-radius:18px;min-height:84px;padding:16px 24px;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+button:hover,.b:hover{background:#ffa14e}button:disabled{opacity:.5}.b.g{background:var(--green);color:#fff}.b.g:hover{background:#37845a}#skip{background:none;font-size:19px;min-height:52px;text-decoration:underline}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+#bar{height:58px;border:4px solid var(--wood);border-radius:16px;overflow:hidden;position:relative;background:#e8dfc4}#fill{height:100%;width:0;background:#8fc455;transition:width .25s}#pct{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:24px}
+[data-state=start] #title+#text{font-size:22px}.note{border-top:3px solid #d8cba6;padding-top:16px;font-size:18px;display:grid;gap:8px}body:not([data-state=start]) .first{display:none}
+@media(max-width:520px){main{padding:24px 18px}}
+</style>
+</head>
+<body data-state="start">
+<main>
+  <div role="status" aria-live="polite" style="display:grid;gap:12px"><h1 id="title">Put FM-1 LAB on your FM-1</h1><p id="text">Plug the FM-1 into this computer and switch it on. Then press the button. It does the rest.</p></div>
+  <div id="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" hidden><div id="fill"></div><span id="pct">0%</span></div>
+  <button id="go" disabled>Install</button>
+  <button id="skip" hidden>Install without saving my songs</button>
+  <a class="b" id="melodee" href="https://keremimo.github.io/melodee/" hidden>Open the Melodee installer</a>
+  <a class="b g" id="field" href="../field/" hidden>Open the field</a>
+  <div class="note first"><p><b>It saves your songs first</b>, as a file in your Downloads.</p><p><b>This is experimental.</b> Version 1 ran on a real FM-1. This version, lab.6, has only been tested on a computer. You can go back to the official Melodee any time with <a href="https://keremimo.github.io/melodee/">its own installer</a>.</p></div>
+</main>
+<script type="module" src="install.js"></script>
+<noscript>This page needs JavaScript.</noscript>
+</body>
+</html>
