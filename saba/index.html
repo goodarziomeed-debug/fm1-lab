@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saba at home · Protein Monochord</title>
+<meta name="description" content="Make a 12 inch touch board for the Saba game at home: two etched copper boards, a Pico and clip leads. No soldering.">
+<link rel="icon" href="../img/loading.png">
+<style>
+  @font-face { font-family: "Work Sans"; src: url(../work-sans.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { color-scheme: light; --ink: #1c2821; --cream: #fbf6e6; --line: #cdbf98; --brown: #80582f; --grass: #a8c06a; --red: #a8301a; }
+  * { box-sizing: border-box; min-width: 0; } body { margin: 0; background: var(--cream); color: var(--ink); font: 18px/1.5 "Work Sans", system-ui, sans-serif; }
+  h1, h2, h3 { font-family: Georgia, serif; line-height: 1.1; margin: 0; text-wrap: balance; } h1 { font-size: clamp(42px, 8vw, 72px); } h2 { font-size: 34px; } h3 { font-size: 24px; } p { margin: 0; max-width: 62ch; }
+  a { color: inherit; } :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .in { max-width: 1000px; margin: 0 auto; display: grid; gap: 22px; } section { padding: 56px 20px; }
+  header { padding: 28px 20px 0; background: linear-gradient(#93c0ec, #cfe3ea 70%, var(--grass) 70.2%, #86a04c); } header .in { gap: 14px; } header p { font-size: 20px; font-weight: 500; }
+  video { display: block; width: 100%; aspect-ratio: 16/9; height: auto; margin: 12px 0 36px; background: #e8dabb; border: 3px solid var(--brown); border-bottom-width: 14px; border-radius: 16px 16px 6px 6px; }
+  dl { margin: 0; display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); } dt, dd { margin: 0; padding: 12px 0; border-top: 2px solid var(--line); } dt { font: 700 20px/1.3 Georgia, serif; padding-right: 16px; }
+  ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 62ch; }
+  .warn { background: var(--red); color: #fff; border-radius: 14px; padding: 22px 24px; display: grid; gap: 10px; } .warn p { max-width: 70ch; }
+  .meadow { background: #dfe8bd; } .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; min-height: 56px; padding: 10px 24px; border-radius: 28px; background: var(--brown); color: #fff; font-weight: 600; text-decoration: none; } .btn.w { background: #fffdf6; color: var(--ink); box-shadow: inset 0 0 0 2px var(--brown); }
+  @media (max-width: 680px) { dl { grid-template-columns: minmax(0, 1fr); } dd { border-top: 0; padding-top: 0; } video { margin-bottom: 28px; border-bottom-width: 8px; } }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="../field/">The open field</a><h1>Saba at home</h1><p>A 12 inch touch board for the whole game, all 474 shapes. You etch it yourself. No soldering, no drilling.</p>
+  <video controls playsinline preload="none" poster="poster.jpg" src="assembly.mp4" aria-label="How to put the kit together, three minutes, with captions"></video>
+</div></header>
+<main>
+<section><div class="in">
+  <p><b>Nobody has built one yet.</b> It is tested in simulation only, so expect to tune it.</p>
+  <h2>Get the guide</h2>
+  <p>It has every measurement, the paper rulers, the wiring list and the paper top. Print it at 100 %.</p>
+  <div class="row"><a class="btn" href="saba-home-kit.pdf">Printed guide (PDF)</a><a class="btn w" href="saba-home.uf2" download>Program for the Pico</a><a class="btn w" href="saba-home-kit.zip" download>Everything, with source</a></div>
+</div></section>
+<section class="meadow"><div class="in"><h2>What to get</h2>
+  <dl>
+    <dt>2 blank copper boards</dt><dd>Single-sided, FR4, 11.8 by 11.8 inches (300 mm).</dd>
+    <dt>1 Raspberry Pi Pico H</dt><dd>H means the pins are already on. Not the W, and not the Pico 2. Plus a Micro-USB cable that carries data.</dd>
+    <dt>2 breadboards</dt><dd>Half size, side by side.</dd>
+    <dt>56 clip leads</dt><dd>A small alligator clip on one end, a male jumper pin on the other.</dd>
+    <dt>For the mask</dt><dd>Vinyl contact paper, a sharp knife, a metal ruler.</dd>
+    <dt>For the etching</dt><dd>1 liter of ferric chloride, a flat plastic tray a little over 12 inches, plastic tongs, chemical gloves, sealed goggles.</dd>
+    <dt>For the stack</dt><dd>Clear packing tape, clamps, and a flat piece of wood.</dd>
+  </dl></div></section>
+<section><div class="in">
+  <div class="warn" role="note"><h3>Ferric chloride can blind you, and it burns skin</h3>
+    <p>Wear sealed goggles and gloves the whole time. Work outside or by an open window. No metal tray, tools or sink. Keep children and pets out.</p>
+    <p>In an eye: rinse with water for at least 15 minutes and get medical help at once. On skin: rinse it off right away. Swallowed: call Poison Control, 1-800-222-1222 in the US.</p>
+    <p>Never pour the etchant, or the first rinse water, down a drain. Take it to a household hazardous waste site.</p></div>
+  <h2>How it goes</h2>
+  <ol>
+    <li>Cover the clean copper with contact paper.</li>
+    <li>Cut along the paper rulers and peel out the gaps. One board gets rows, the other gets columns.</li>
+    <li>Etch until no copper shows in the gaps. Rinse, then peel off the mask.</li>
+    <li>Tape over the copper of the columns board. Lay it on the rows board, copper to copper.</li>
+    <li>Clip a lead to every stripe, and push its pin in beside the Pico leg on the wiring list.</li>
+    <li>Tape the paper top on.</li>
+    <li>Hold the button on the Pico and plug it into a computer. Drag the program onto the drive that appears.</li>
+  </ol>
+</div></section>
+<section class="meadow"><div class="in"><h2>Test it, then play</h2>
+  <p>Plug the board into a computer and open the test page in Chrome. Press Connect and tap a shape: it lights up. The page also shows which wires work.</p>
+  <p>To play, open the field in Chrome. Choose Menu, Connect a synth, Connect by cable, and start the board game.</p>
+  <div class="row"><a class="btn" href="test.html">Test page</a><a class="btn w" href="../field/">Open the field</a></div>
+  <p>iPhones and iPads do not let web pages use the board. Use a computer or an Android phone.</p>
+</div></section>
+</main>
+</body>
+</html>

@@ -135,6 +135,6 @@ function panel(note) {
 }
 lk.addEventListener('pointerdown', e => { if (e.target === lk) lk.hidden = true; }); lk.addEventListener('keydown', e => { if (e.key === 'Escape') lk.hidden = true; e.stopPropagation(); });
 // ---- a button on the first screen
-const f0 = SC.field; SC.field = () => { f0(); const c = M.querySelector('.col'); if (!c || el('lkb')) return; const b = document.createElement('button'); b.id = 'lkb'; b.textContent = 'Connect a synth'; b.onclick = () => panel(); c.prepend(b); }; if (screen === 'field') render();
+const f0 = SC.field; SC.field = () => { f0(); const c = M.querySelector('.col'); if (!c || el('lkb')) return; const b = document.createElement('button'); b.id = 'lkb'; b.textContent = 'Connect a synth'; b.onclick = () => panel(); const h = document.createElement('button'); h.id = 'lkh'; h.textContent = 'Saba at home'; h.onclick = () => window.open('https://fm1.proteinmonochord.net/saba/', '_blank'); c.prepend(b, h); }; if (screen === 'field') render();
 window.LINK = { fitting, unair, onair, air, plug, hear, kind, panel, here, home, get fm() { return fm; }, get midi() { return midi; } };
 })();
