@@ -216,7 +216,7 @@ const DSP = (() => {
         const f = o.target, st = n - back - L, off = x.length - back - L, base = (f * (((st % sr) + sr) % sr) / sr + (f % 1) * Math.floor(st / sr)) % 1, k = 2 * Math.PI * f / sr; let re = 0, im = 0;
         for (let i = 0; i < L; i++) { const v = x[off + i] * w[i], a = 2 * Math.PI * base + k * i; re += v * Math.cos(a); im -= v * Math.sin(a); } return Math.atan2(im, re) / (2 * Math.PI); },
       push(x, n, sr, hint) { // hint: how far off the pitch reader says we are, in Hz; x holds the latest 4096 samples and ends at sample number n
-        if (!o.target) return; const ph = o.phase(x, n, 0, sr), H = 1024; let inside = ph - o.phase(x, n, H, sr); inside -= Math.round(inside); const h = hint * H / sr, sane = hint === undefined || Math.abs(inside - h) < Math.max(.5, o.target * .003) * H / sr; if (!sane) inside = h;
+        if (!o.target) return; const ph = o.phase(x, n, 0, sr), H = 1024; let inside = ph - o.phase(x, n, H, sr); inside -= Math.round(inside); const h = hint * H / sr, sane = hint === undefined || Math.abs(inside - h) < Math.max(.5, o.target * .003) * H / sr; if (!sane) inside = Math.abs(h) < .05 ? h : 0;
         if (last !== null && n > n0) { const s = (n - n0) / H, want = inside * s; let d = ph - last - want; d -= Math.round(d); d = sane && Math.abs(d) < .08 ? want + d : want; // a jump here means sound was skipped, not that the pitch moved
           o.cyc += d; o.df += (d * sr / (n - n0) - o.df) * .3; } last = ph; n0 = n; } };
     return o;
