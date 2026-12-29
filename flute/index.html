@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Microtonal flute maker</title>
+<meta name="description" content="Design a microtonal flute in any scale, hear it, and download the 3D print files.">
+<meta property="og:title" content="Microtonal flute maker">
+<meta property="og:description" content="Pick any scale. Hear it, turn the flute in 3D, and download files to print it.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+DW+Pica&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1330);--ink:light-dark(#16203f,#eef2ff);--soft:light-dark(#4a5678,#b4c0e6);--line:light-dark(#b9c5e2,#3a4a85);--field:light-dark(#eef3fd,#172147);--deep:#1b2a66;--brass:#f0be4a;--warn:light-dark(#a3301a,#ff9a86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:'IM Fell DW Pica',Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:32px}h3{font-size:18px;margin:22px 0 4px}p{margin:8px 0;max-width:66ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.file{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:4px;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.5;cursor:default}
+:is(button,input,select,textarea,canvas,a,summary):focus-visible,.file:focus-within{outline:3px solid #6fa8ff;outline-offset:2px}
+input:not([type=checkbox],[type=range],[type=file]),select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--field)}
+select{appearance:auto}textarea{resize:vertical;line-height:1.45}
+input[type=range]{width:100%;height:32px;accent-color:light-dark(#1b2a66,#f0be4a)}input[type=checkbox]{width:22px;height:22px;accent-color:light-dark(#1b2a66,#f0be4a);flex:none}
+label{display:block;font-weight:500}label small,.hint{display:block;font-weight:400;font-size:15px;color:var(--soft);line-height:1.35}
+.stage{background:var(--deep);color:#fff}.stage button{border-color:#7f95d6}.stage button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.stage header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;padding:26px 0 0}
+#sum{margin:0;font-size:18px;color:#d5ddf5}
+.look{position:relative}canvas{display:block;width:100%;height:clamp(250px,42vh,430px);touch-action:pan-y;cursor:grab}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.tools button{min-height:44px;padding:6px 14px;font-size:16px}
+#wait{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;pointer-events:none;text-align:center}
+#keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin-top:10px}
+#keys button{flex-direction:column;min-height:60px;line-height:1.15;padding:6px}#keys b{font-size:19px;font-variant-numeric:tabular-nums}#keys span{font-size:14px;color:#d5ddf5}#keys [aria-pressed=true] span{color:var(--deep)}
+.go{display:flex;flex-wrap:wrap;gap:10px;padding:14px 0 26px;align-items:center}
+.stage .main{background:var(--brass);color:#16203f;border-color:var(--brass);font-weight:700;font-size:18px;min-height:52px;padding:8px 22px}
+#said{margin:0;flex:1 1 240px;font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:36px 64px;padding-block:44px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}.seg label{position:relative;border:1.5px solid var(--line);padding:10px 14px;cursor:pointer}.seg label:first-child{border-radius:4px 0 0 4px;border-right:0}.seg label:last-child{border-radius:0 4px 4px 0}.seg input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}.seg label:has(:checked){background:var(--deep);color:#fff;border-color:var(--deep)}.seg label:has(:checked) small{color:#d5ddf5}.seg label:has(:focus-visible){outline:3px solid #6fa8ff}
+#steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;margin-top:10px}#steps button{padding:0;font-size:16px}#steps [aria-pressed=true]{background:var(--brass);color:#16203f;border-color:var(--brass);font-weight:700}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px}
+.warn{color:var(--warn);font-weight:500;margin:10px 0 0;padding:0;list-style:none}.warn li{margin:4px 0}
+.chart{background:var(--field)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:14px}th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap}th{font-weight:700;vertical-align:bottom}td input{width:84px!important;background:var(--bg)!important}
+ol{padding-left:22px;margin:10px 0}li{margin:7px 0;max-width:66ch}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}summary::before{content:'+';width:22px;font-size:22px}details[open] summary::before{content:'–'}
+@media(max-width:600px){table{font-size:15px}.two{grid-template-columns:1fr 1fr}th,td{padding-right:10px}}
+</style>
+</head>
+<body>
+<section class="stage"><div class="in">
+<header><div><h1>Microtonal flute maker</h1><p id="sum">Working out the holes…</p></div>
+<div class="tools"><button id="v-cut" aria-pressed="false">Cut open</button><button id="v-apart" aria-pressed="false">Take apart</button><button id="v-out" aria-label="Zoom out">−</button><button id="v-in" aria-label="Zoom in">+</button></div></header>
+<div class="look"><canvas id="cv" tabindex="0" role="img" aria-label="3D model of the flute. Drag or use the arrow keys to turn it."></canvas><div id="wait">Loading the 3D engine…</div></div>
+<div id="keys" role="group" aria-label="Play the notes"></div>
+<div class="go"><button id="play">Play the scale</button><button id="d-3mf" class="main" disabled>Download print file</button><button id="d-stl" disabled>STL files</button><button id="d-csv" disabled>Hole chart</button><p id="said" role="status"></p></div>
+</div></section>
+<main>
+<div class="in cols">
+<section><h2>Scale</h2>
+<label for="preset" style="margin-top:14px">Start from<select id="preset"></select></label>
+<label for="notes" style="margin-top:14px">Notes above the lowest one<small>Cents (150), ratios (9/8) or equal steps (3\22). Up to 8, one hole each.</small><textarea id="notes" rows="3" spellcheck="false" autocapitalize="off"></textarea></label>
+<ul class="warn" id="bad" role="alert"></ul>
+<div class="row"><button id="undo" disabled>Undo</button><label class="file" for="scl" style="font-weight:400;position:relative">Open a Scala file<input id="scl" type="file" accept=".scl,text/plain" style="position:absolute;opacity:0;inset:0;width:100%"></label></div>
+<h3>Or pick from equal steps</h3>
+<label for="edo">Divide the octave into <output id="edo-o"></output><input id="edo" type="range" min="5" max="53" step="1"></label>
+<div id="steps" role="group" aria-label="Steps to keep"></div>
+</section>
+<section><h2>Flute</h2>
+<div class="seg" role="radiogroup" aria-label="Kind of flute"><label><input type="radio" name="kind" id="k-f" value="fipple">Recorder style<small>Blow in the end. Anyone can play it.</small></label><label><input type="radio" name="kind" id="k-s" value="side">Side-blown<small>Held sideways. Takes practice, simpler to print.</small></label></div>
+<div class="two">
+<label for="base">Lowest note<select id="base"></select></label>
+<label for="a4">Tuned to A =<input id="a4" type="number" min="380" max="480" step="0.1" inputmode="decimal"></label>
+<label for="bed">Printer height, mm<input id="bed" type="number" min="100" max="600" step="5" inputmode="numeric"></label>
+<label for="bore">Bore, mm<input id="bore" type="number" min="8" max="30" step="0.5" inputmode="decimal"></label>
+</div>
+<label for="reach" style="margin-top:16px">Widest finger stretch: <output id="reach-o"></output><input id="reach" type="range" min="19" max="38" step="1"></label>
+<label class="tick" for="thumb"><input id="thumb" type="checkbox">Put the top hole on the back, for the thumb</label>
+<details><summary>Fine settings</summary><div class="two" style="margin-top:4px">
+<label for="wall">Wall, mm<input id="wall" type="number" min="2.5" max="7" step="0.1" inputmode="decimal"></label>
+<label for="taper">Bore at the open end, %<input id="taper" type="number" min="65" max="110" step="1" inputmode="numeric"></label>
+<label for="fit">Joint gap, mm<input id="fit" type="number" min="0" max="0.6" step="0.01" inputmode="decimal"></label>
+<label class="tick" for="oring" style="align-self:end"><input id="oring" type="checkbox">Groove for an O-ring</label></div>
+<p class="hint">A narrower open end pulls the upper octave closer to true on recorder-style flutes. Loosen the joint gap if your printer runs tight.</p></details>
+<button id="fresh" style="margin-top:12px">Reset flute settings</button>
+</section>
+</div>
+<div class="chart"><div class="in" style="padding-block:40px"><h2>Holes</h2>
+<ul class="warn" id="warn"></ul>
+<div class="scroll"><table><thead><tr><th>Hole</th><th>Note, cents</th><th>Pitch, Hz</th><th>Center from<br>open end, mm</th><th>Size, mm</th><th>An octave up,<br>cents off</th></tr></thead><tbody id="holes"></tbody></table></div>
+<div class="row"><button id="auto" disabled>Choose the sizes for me</button></div>
+<p class="hint">Hole 1 is nearest the open end. Type a size to change it, and every hole moves so the notes stay in tune. A dash means that note won't jump cleanly to its octave.</p>
+</div></div>
+<div class="in cols">
+<section><h2>Print it</h2><ol id="how"></ol></section>
+<section><h2>Printed one? Correct it</h2>
+<p>These positions are calculated, and every printer and player differs a little. Print one, cover all the holes, blow a steady low note, and read a tuner.</p>
+<div class="two"><label for="heard">Pitch you heard, Hz<input id="heard" type="number" min="100" max="1200" step="0.1" inputmode="decimal"></label><div style="align-self:end"><button id="fix">Correct the design</button></div></div>
+<p id="cal" role="status"></p><button id="uncal" hidden>Remove the correction</button>
+<p class="hint">Leave the settings as they were for the flute you printed, then press the button once. The new files will land closer.</p>
+</section>
+</div>
+</main>
+<footer class="in" style="padding-block:0 40px"><a href="https://proteinmonochord.net" style="color:inherit;display:inline-block;padding:10px 0">Protein Monochord</a><p class="hint">3D engine: <a href="https://github.com/elalish/manifold" style="color:inherit">Manifold</a>, Apache License 2.0</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
