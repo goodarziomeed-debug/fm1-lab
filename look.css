@@ -1,0 +1,10 @@
+/* the look of the front page, laid over a page that has its own layout */
+/* the moving colors of the front page, on every page */
+@property --h{syntax:"<number>";inherits:true;initial-value:215}
+:root{--ink:oklch(.29 .11 calc(var(--h) + 150));--link:oklch(.39 .19 calc(var(--h) + 95));--seen:oklch(.37 .15 calc(var(--h) + 30));--key:linear-gradient(120deg,oklch(.96 .05 calc(var(--h) + 120)),oklch(.88 .1 calc(var(--h) + 200)));--key2:linear-gradient(120deg,oklch(.42 .17 calc(var(--h) + 180)),oklch(.36 .17 calc(var(--h) + 280)));--wash:oklch(.97 .03 calc(var(--h) + 60)/.55);--head:linear-gradient(90deg,oklch(.4 .19 calc(var(--h) + 180)),oklch(.38 .19 calc(var(--h) + 260)),oklch(.4 .19 calc(var(--h) + 340)));--paper:radial-gradient(120% 130% at 20% 0%,oklch(.95 .06 calc(var(--h) + 200)),oklch(.86 .11 calc(var(--h) + 260)) 55%,oklch(.76 .12 calc(var(--h) + 330)));animation:hue 80s steps(960) infinite}
+@keyframes hue{from{--h:215}to{--h:575}}@media(prefers-reduced-motion:reduce){:root{animation:none}}
+html{background:oklch(.87 .08 var(--h))!important}body{background:none!important;background-image:none!important;color:var(--ink)!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(calc(var(--h)*1deg),oklch(.86 .1 var(--h)),oklch(.9 .1 calc(var(--h) + 75)) 50%,oklch(.85 .1 calc(var(--h) + 160)))}
+h1,h2,h3{color:transparent!important;background:var(--head);-webkit-background-clip:text;background-clip:text;width:fit-content}h1,h2,h3{text-shadow:none!important}h1{margin-inline:auto!important}h1 b,h2 b,h3 b{color:inherit!important}
+a:not(.btn):not(.les){color:var(--link)!important}a:visited:not(.btn):not(.les){color:var(--seen)!important}.les{color:var(--link)!important}.les small,p,li,dt,dd,label,small,figcaption,summary{color:var(--ink)!important}
+.chart{background:none!important}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chris Weisman and Omeed Goodarzi</title>
+<meta name="description" content="Still Romantics, fifteen films by Chris Weisman and Omeed Goodarzi, with the records and a concert.">
+<meta property="og:title" content="Chris Weisman and Omeed Goodarzi">
+<meta name="theme-color" content="#c4cfd2">
+<link rel="stylesheet" href="../plain.css?v=2">
+<style>.yt{display:block;width:100%;aspect-ratio:16/9;max-height:86vh;border:0;background:#111;margin-bottom:8px}ol.songs{columns:2 260px;max-width:none}ol.songs li{break-inside:avoid}a[aria-current]{font-weight:700}</style>
+</head>
+<body>
+<h1>Chris Weisman and Omeed Goodarzi</h1>
+<p class="sub">Still Romantics, and everything else together</p>
+<h2>Still Romantics</h2>
+<iframe  id="pl" class="yt" src="https://www.youtube-nocookie.com/embed/5Dq0UtURFq4?rel=0" title="Still Romantics" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p id="now" aria-live="polite">1 of 15: Breathe</p>
+<ol class="songs"><li><a href="https://www.youtube.com/watch?v=5Dq0UtURFq4" data-yt="5Dq0UtURFq4">Breathe</a></li><li><a href="https://www.youtube.com/watch?v=PetKqnCitQ0" data-yt="PetKqnCitQ0">Dedicated Phone</a></li><li><a href="https://www.youtube.com/watch?v=SG6MkSaR5hk" data-yt="SG6MkSaR5hk">Never In My Life</a></li><li><a href="https://www.youtube.com/watch?v=x9nzOeX1PxI" data-yt="x9nzOeX1PxI">Icing / Breathe</a></li><li><a href="https://www.youtube.com/watch?v=mPNEM8xJPTk" data-yt="mPNEM8xJPTk">We Don’t Shape Music</a></li><li><a href="https://www.youtube.com/watch?v=tibPHbNSYp4" data-yt="tibPHbNSYp4">Not Muck Around In Chance’s Room</a></li><li><a href="https://www.youtube.com/watch?v=FYFZ4qId7pw" data-yt="FYFZ4qId7pw">Dear Oh Me</a></li><li><a href="https://www.youtube.com/watch?v=eJuP0WVoSFU" data-yt="eJuP0WVoSFU">Yeah You</a></li><li><a href="https://www.youtube.com/watch?v=XMQciJaU6L0" data-yt="XMQciJaU6L0">Yacht Rock</a></li><li><a href="https://www.youtube.com/watch?v=2hYVxay0lSU" data-yt="2hYVxay0lSU">Crinolyn</a></li><li><a href="https://www.youtube.com/watch?v=Tueihh5pEhQ" data-yt="Tueihh5pEhQ">Romantics</a></li><li><a href="https://www.youtube.com/watch?v=CshBhJS9aeE" data-yt="CshBhJS9aeE">Grunge</a></li><li><a href="https://www.youtube.com/watch?v=yLrHry85tss" data-yt="yLrHry85tss">Jesse</a></li><li><a href="https://www.youtube.com/watch?v=aQQbQeN1B8U" data-yt="aQQbQeN1B8U">Bloopy</a></li><li><a href="https://www.youtube.com/watch?v=ZQlXvDRnepo" data-yt="ZQlXvDRnepo">Brain Damage / Eclipse</a></li></ol>
+<p>Two voices singing the same line. Chris and Omeed were going to play at Wesleyan in March 2020. The show was cancelled, so they filmed it on a green screen in Turners Falls, Massachusetts. Hannah Brookman made the pictures and Elie McAfee-Hahn recorded the sound. The films came out in January 2021.</p>
+<p><a href="https://www.youtube.com/playlist?list=PLnYFObnfk-xU0z3cEOIDFK2n_o1h0vvYG">All fifteen on YouTube, from Looky Here</a></p>
+<h2>Live in Brattleboro</h2>
+<iframe class="yt" src="https://www.youtube-nocookie.com/embed/JF0a4qSDkvE?rel=0" title="Live at Birge Street, Brattleboro, October 1, 2019" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p>Birge Street, October 1, 2019, on a bill with Ruth Garbus and Little Wings. <a href="https://www.youtube.com/watch?v=E1c-fubhtA8">There is a second film of the night</a>.</p>
+<h2>Records</h2>
+<ul><li><a href="https://chrisweisman.bandcamp.com/album/romantics">Romantics, Chris Weisman</a>&nbsp; 2019. Thirty songs. Omeed sings in unison with Chris all the way through.</li>
+<li><a href="https://psychicsidekick.bandcamp.com/album/pickled-dawn">Pickled Dawn, Omeed &amp; The Natural Scene</a>&nbsp; Chris plays bass.</li></ul>
+<footer><p class="row"><a href="../omeed/">About Omeed</a> - <a href="../music/">Every record</a> - <a href="https://chrisweisman.bandcamp.com/">Chris Weisman on Bandcamp</a> - <a href="../menu/">Protein Monochord</a></p></footer>
+<script>
+// a song in the list plays in the big window. Without this script each one opens on YouTube
+const S = [...document.querySelectorAll('[data-yt]')]; S[0].setAttribute('aria-current', 'true');
+S.forEach((a, i) => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const p = document.getElementById('pl'); p.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?rel=0&autoplay=1'; S.forEach(b => b.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true'); document.getElementById('now').textContent = i + 1 + ' of 15: ' + a.textContent; p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
+</script>
+<script src="../plain.js"></script>
+</body>
+</html>

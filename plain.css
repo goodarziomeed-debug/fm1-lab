@@ -26,3 +26,12 @@ footer{border-top:1px solid #8b989c;margin-top:44px;padding:16px 0 50px}
 .pk{width:62px;height:62px;min-height:0;padding:0;border:2px solid #222;border-radius:3px;background:linear-gradient(var(--a) 50%,var(--b) 50%);color:#fff;font:700 16px/1 "Times New Roman",Times,serif;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000;-webkit-user-select:none;user-select:none}.pk.on{outline:4px solid #fff}
 .dm{display:grid;gap:5px;margin:10px 0 16px;justify-items:center}.dm div{display:flex;gap:5px}.dm .pk{width:clamp(46px,14.6vw,104px);height:44px}
 .pc{border-bottom:5px solid var(--p)}
+
+/* the moving colors of the front page, on every page */
+@property --h{syntax:"<number>";inherits:true;initial-value:215}
+:root{--ink:oklch(.29 .11 calc(var(--h) + 150));--link:oklch(.39 .19 calc(var(--h) + 95));--seen:oklch(.37 .15 calc(var(--h) + 30));--key:linear-gradient(120deg,oklch(.96 .05 calc(var(--h) + 120)),oklch(.88 .1 calc(var(--h) + 200)));--key2:linear-gradient(120deg,oklch(.42 .17 calc(var(--h) + 180)),oklch(.36 .17 calc(var(--h) + 280)));--wash:oklch(.97 .03 calc(var(--h) + 60)/.55);--head:linear-gradient(90deg,oklch(.4 .19 calc(var(--h) + 180)),oklch(.38 .19 calc(var(--h) + 260)),oklch(.4 .19 calc(var(--h) + 340)));--paper:radial-gradient(120% 130% at 20% 0%,oklch(.95 .06 calc(var(--h) + 200)),oklch(.86 .11 calc(var(--h) + 260)) 55%,oklch(.76 .12 calc(var(--h) + 330)));animation:hue 80s steps(960) infinite}
+@keyframes hue{from{--h:215}to{--h:575}}@media(prefers-reduced-motion:reduce){:root{animation:none}}
+html{background:oklch(.87 .08 var(--h))}body{background:none;color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(calc(var(--h)*1deg),oklch(.86 .1 var(--h)),oklch(.9 .1 calc(var(--h) + 75)) 50%,oklch(.85 .1 calc(var(--h) + 160)))}
+h1,h2,h3{color:transparent!important;background:var(--head);-webkit-background-clip:text;background-clip:text;width:fit-content}h1{margin-inline:auto}a{color:var(--link)}a:visited{color:var(--seen)}.cr{color:var(--ink)!important}
+button:not(.jack):not(.pk):not([style*="background"]):not(.zs button):not([class*=hex]),select{color:var(--ink);border:1px solid var(--ink);border-radius:4px;background:var(--key)}.keys button.sel,.keys button[aria-pressed=true]{background:var(--key2)!important;color:#fff!important}.zs button{color:var(--link)!important}footer{border-color:var(--ink)}.sub{color:var(--ink)}

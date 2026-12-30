@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><script>if(self!==top&&!location.search&&!location.hash)location.replace('../menu/')</script>
+<script>/* opened from the main menu: the look of the menu, not of the field. look.js and look.css do the rest */window.SITE=(q=>q.has('plans')||(q.has('open')&&q.get('open')!=='walk'&&q.get('look')!=='field'))(new URLSearchParams(location.search));if(SITE){document.documentElement.classList.add('site');document.write('<link rel="stylesheet" href="look.css?v=1798660000">')}</script>
 <title>The open field</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
 <meta name="claude:search" content="A concept page for Saba Maple, a board game that is also a stringed instrument, about mindfulness and listening, shown in a sunny 3D meadow with birds and butterflies. Watch a simulated game or play one on the tiled board with cards, a die and plucked string sounds, and read the build sheets and cut list.">
@@ -79,7 +80,7 @@ body.roam{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;-webki
 
 
 <div id="ld">The open field<i><b></b></i></div>
-<script>(async()=>{const bar=document.querySelector('#ld b');let n=0;const up=()=>bar.style.width=8+92*(++n)/24+'%';
-const js=['d','geo','parts'],T=await Promise.all(js.map(i=>fetch(i+'.json?v=1798648000').then(r=>r.text()).then(x=>{up();return x})));js.forEach((i,k)=>{const s=document.createElement('script');s.type='application/json';s.id=i;s.textContent=T[k];document.body.append(s)});
-for(const u of ["a0.js", "a1.js", "a2.js", "a3.js", "a4.js", "a5.js", "a6.js", "a7.js", "web.js", "desk.js", "portable.js", "scores.js", "wild.js", "plein.js", "real.js", "wind.js", "spin.js", "link.js", "flute.js", "lute.js", "tuner.js", "open.js"])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u+'?v=1798648000';s.onload=()=>{up();ok()};s.onerror=no;document.body.append(s)});
+<script>(async()=>{const bar=document.querySelector('#ld b');let n=0;const up=()=>bar.style.width=8+92*(++n)/25+'%';
+const js=['d','geo','parts'],T=await Promise.all(js.map(i=>fetch(i+'.json?v=1798660000').then(r=>r.text()).then(x=>{up();return x})));js.forEach((i,k)=>{const s=document.createElement('script');s.type='application/json';s.id=i;s.textContent=T[k];document.body.append(s)});
+for(const u of ["a0.js", "a1.js", "a2.js", "a3.js", "a4.js", "a5.js", "a6.js", "a7.js", "web.js", "desk.js", "portable.js", "scores.js", "wild.js", "plein.js", "real.js", "wind.js", "spin.js", "link.js", "flute.js", "lute.js", "tuner.js", "open.js", "look.js"])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u+'?v=1798660000';s.onload=()=>{up();ok()};s.onerror=no;document.body.append(s)});
 const l=document.getElementById('ld');l.style.opacity=0;setTimeout(()=>l.remove(),700)})().catch(e=>{document.getElementById('ld').firstChild.textContent='Please reload the page'})</script></body></html>

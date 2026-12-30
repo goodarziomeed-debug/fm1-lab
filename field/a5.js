@@ -1,7 +1,7 @@
 // ---- the sunny meadow: the box on its easel legs, with birds and butterflies
 (function(){
 const T=window.THREE, G=JSON.parse(document.getElementById('geo').textContent), box=document.getElementById('field');
-let ren; try{ren=new T.WebGLRenderer({antialias:true})}catch(e){box.innerHTML='<img alt="Sketch of the game on its legs" style="height:100%;object-fit:cover" src="'+window.FALLBACK+'">';window.FIELD={show(){},resize(){},walk(){},home(){},sit(){},spots:[],windy(){},look(){},wind(){}};return}
+let ren; try{ren=new T.WebGLRenderer({antialias:true,alpha:!!window.SITE})}catch(e){box.innerHTML='<img alt="Sketch of the game on its legs" style="height:100%;object-fit:cover" src="'+window.FALLBACK+'">';window.FIELD={show(){},resize(){},walk(){},home(){},sit(){},spots:[],windy(){},look(){},wind(){}};return}
 ren.setPixelRatio(Math.min(matchMedia('(pointer:coarse)').matches?1.5:2,window.devicePixelRatio||1)); ren.shadowMap.enabled=true; ren.shadowMap.type=T.PCFSoftShadowMap; box.appendChild(ren.domElement);
 const S=new T.Scene(), cam=new T.PerspectiveCamera(36,1,2,9000), GY=G.ymin, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 S.fog=new T.Fog(0xd8ebf2,500,4200);

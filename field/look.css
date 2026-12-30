@@ -1,0 +1,50 @@
+/* The menu's look for everything that opens from the main menu: slowly turning colors, Times, plain keys. Only used with html.site */
+@property --hu8{syntax:"<number>";inherits:true;initial-value:215}
+html.site{--ink:oklch(.29 .11 calc(var(--hu8) + 150));--link:oklch(.39 .19 calc(var(--hu8) + 95));--key:linear-gradient(120deg,oklch(.96 .05 calc(var(--hu8) + 120)),oklch(.88 .1 calc(var(--hu8) + 200)));--key2:linear-gradient(120deg,oklch(.42 .17 calc(var(--hu8) + 180)),oklch(.36 .17 calc(var(--hu8) + 280)));--wash:oklch(.97 .03 calc(var(--hu8) + 60)/.55);--head:linear-gradient(90deg,oklch(.4 .19 calc(var(--hu8) + 180)),oklch(.38 .19 calc(var(--hu8) + 260)),oklch(.4 .19 calc(var(--hu8) + 340)));animation:hue8 80s steps(960) infinite;background:oklch(.87 .08 var(--hu8))}
+@keyframes hue8{from{--hu8:215}to{--hu8:575}}@media(prefers-reduced-motion:reduce){html.site{animation:none}}
+html.site body{background:none!important;color:var(--ink);font:18px/1.35 "Times New Roman",Times,serif;-webkit-user-select:auto;user-select:auto}
+html.site body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(calc(var(--hu8)*1deg),oklch(.86 .1 var(--hu8)),oklch(.9 .1 calc(var(--hu8) + 75)) 50%,oklch(.85 .1 calc(var(--hu8) + 160)))}
+html.site #field,html.site body.out #field{background:none!important}
+html.site body:not(.scene8) #field{visibility:hidden!important}
+html.site #ld{background:linear-gradient(calc(var(--hu8)*1deg),oklch(.86 .1 var(--hu8)),oklch(.9 .1 calc(var(--hu8) + 75)) 50%,oklch(.85 .1 calc(var(--hu8) + 160)));color:transparent;font:400 27px "Times New Roman",Times,serif}html.site #ld::before{content:"One moment";color:var(--ink)}html.site #ld i{background:var(--wash);border:1px solid var(--ink)}html.site #ld b{background:var(--key2)}
+/* words */
+html.site :is(h1,h2,h3,p,span,small,label,div,b,li,select,input,button,a,summary,em){font-family:"Times New Roman",Times,serif!important;text-shadow:none!important}
+html.site :is(#m,#pg,#wp,#dk,#rl,#lk,#pl,#wl,#sw8) :is(p,h1,h2,h3,span,small,label,li,summary,em){color:var(--ink)!important}
+html.site :is(#m,#dk,#rl,#lk,#pl,#wl,#sw8) :is(h1,h2,h3),html.site .brw b,html.site .br8 b,html.site #rl .tm,html.site #rl .bn{color:transparent!important;background:var(--head);-webkit-background-clip:text;background-clip:text;width:fit-content;font-weight:700!important}
+html.site :is(#m,#dk,#rl,#lk,#pl,#wl) :is(h1,h2),html.site .brw b,html.site .br8 b{font-size:32px!important;line-height:1.15!important}
+/* keys */
+html.site button:not([data-n]):not([data-wd]):not(#wpp button):not(#rq){color:var(--ink)!important;border:1px solid var(--ink)!important;border-radius:4px!important;background:var(--key)!important;box-shadow:none!important;font-weight:400!important;font-size:18px!important;min-height:44px;opacity:1}
+html.site button:is([aria-pressed=true],.on):not([data-n]):not([data-wd]):not(#wpp button):not(#rq){background:var(--key2)!important;color:#fff!important}
+html.site button:disabled{opacity:.45!important}
+html.site button:is(.go,.rd,#rec):not(#rq){font-weight:700!important}
+html.site :is(#pg.roll,#rl.roll) .go,html.site .rd.on{background:#a01c1c!important;color:#fff!important}
+html.site select,html.site input[type=text]{color:var(--ink)!important;background:var(--wash)!important;border:1px solid var(--ink)!important;border-radius:4px!important;font-weight:400!important;font-size:18px!important}
+html.site input[type=range]{accent-color:var(--link)}html.site :focus-visible{outline:3px solid var(--ink)!important}
+html.site a:not(.fl){color:var(--link)!important}
+html.site .fl{color:var(--link)!important;background:none!important;text-decoration:underline;border-radius:0;text-align:left}
+/* panels lose their boxes */
+html.site :is(#pg .ft,#wp .ft,#dk,#rl,#lk .in,#pl .in,#wl .in,#sw8 .in,#pg .br8,#wp .br8,.brw,.card,ul.cut li,.tl span,.faders,.tr,.panel .keys){background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;border-radius:0!important}
+html.site :is(#lk,#pl,#wl,#sw8,#hi8){background:oklch(.92 .07 calc(var(--hu8) + 60))!important;align-items:start!important}
+html.site .keys{color:var(--ink)!important}
+html.site :is(#pg,#rl) .ck div{background:none!important;color:var(--ink)!important;border:1px solid var(--ink);border-radius:4px}html.site .ck i{background:var(--wash)!important;border:1px solid var(--ink)}html.site .ck i u{background:oklch(.8 .1 calc(var(--hu8) + 200))!important}html.site .ck i b{background:var(--ink)!important}html.site .ck .ok{background:var(--key2)!important}html.site .ck .ok,html.site .ck .ok span{color:#fff!important}
+html.site :is(#pg,#rl) canvas{background:var(--wash)!important;border-radius:0!important;border:1px solid var(--ink)}html.site #dkc{border-radius:0!important}
+html.site :is(#f8,#sr8,#tn8,#say,#fb8,#pr8,#pn8,#pw8,#wn8,#got,#fv,#hm8,#f8n){display:none!important}
+html.site #rec{right:12px;top:12px;min-height:44px}html.site #zm button{border-radius:50%!important;padding:0}
+/* the seven scores: a page, not a sheet over a field */
+html.site body.score8 #pg{position:relative;inset:auto;z-index:1;max-width:1100px;margin:0 auto;padding:8px 12px 40px;cursor:auto;touch-action:pan-y;font:18px/1.35 "Times New Roman",Times,serif}html.site body.score8{overflow:auto!important;position:static!important}
+html.site body.score8 :is(#pg .hd,#pg .ft){position:static;max-width:none;padding:0;margin:0}html.site body.score8 #pg .hd{margin:16px 0 14px}html.site body.score8 #m,html.site body.score8 .lb{display:none!important}
+html.site body.score8 #sc{height:min(56vh,520px)!important}html.site body.score8.table8 #sc{background:oklch(.27 .06 calc(var(--hu8) + 180))!important}
+html.site .br8{padding:0!important}html.site .brw{padding:0!important}html.site .brw i,html.site .br8 i{font-style:normal;color:var(--ink)}
+/* recorder and mixer fill the page */
+html.site #rl{background:none!important}html.site body:is(.rl,.dk) #m{display:none!important}html.site #rl .in{max-width:900px}html.site #rl .go{box-shadow:none!important}
+html.site #dk{max-width:900px;bottom:auto;top:0;height:100dvh}html.site #dk .fd{background:var(--wash)!important;border:1px solid var(--ink);border-radius:3px!important}html.site #dk .fd i{background:oklch(.66 .14 calc(var(--hu8) + 200))!important}html.site #dk .fd span{color:var(--ink)!important}html.site #dkt{color:var(--ink)!important}
+html.site #rl .me #rq{box-shadow:0 0 0 5px oklch(.9 .1 var(--hu8)),0 0 0 8px var(--ink)!important}
+/* playing one instrument */
+html.site #m{max-width:900px}html.site #m .top{justify-content:flex-start}html.site .lb{background:var(--wash)!important;color:var(--ink)!important;border:1px solid var(--ink)!important;border-radius:3px!important}
+html.site #wpp button{color:#10160f!important;border-radius:3px!important;font-weight:700}
+html.site ul.cut li{padding:6px 0!important}
+html.site body:not(.scene8):is(.list8,.rl,.dk,.pg) #zm,html.site body:is(.rl,.dk,.pg,.wp) #rec{display:none!important}
+html.site body.list8 #m .sp{display:none}html.site body.list8 #m{padding-top:12px}html.site body.list8 #m .go{width:100%;flex:none;max-height:64px}
+html.site :is(#rl,#dk,#pg,#wp,#m) p{font-weight:400!important}
+html.site body.list8 #m .low .go{width:auto;flex:1 1 0;min-width:0}
+html.site #hi8{display:none!important}
