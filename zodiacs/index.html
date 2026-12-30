@@ -9,17 +9,21 @@
 <meta name="theme-color" content="#c4cfd2">
 <link rel="stylesheet" href="../plain.css">
 <style>.zs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.zs button{background:none;border:0;padding:4px;color:#0000ee;text-decoration:underline;display:grid;gap:4px;justify-items:center;align-content:start;line-height:1.2}.zs button:hover{background:#fff}.zs svg{width:100%;max-width:170px;aspect-ratio:1}#big{-webkit-user-select:none;user-select:none;touch-action:manipulation}</style>
+<link rel="stylesheet" href="prints.css">
 </head>
 <body>
 <h1>Tonal zodiacs</h1>
-<p class="sub">The octave bent into a circle, <span id="n"></span> ways</p>
+<!--prints--><p class="sub">Old prints that play. Tap any part of a picture.</p>
+<div id="prints"></div>
+<h2 id="more">Circles of pitch</h2>
+<!--/prints--><p>The octave bent into a circle, <span id="n"></span> ways. These are our own drawings.</p>
 <div class="pic"><svg id="big" viewBox="-300 -300 600 600" width="900" height="900" role="group"></svg></div>
 <h2 id="t" style="margin-top:8px"></h2>
 <p id="about"></p>
 <div class="keys"><button id="go"><b>Play it round</b></button><button id="ch">All at once</button><button id="up">Turn it</button><button id="nx">Next zodiac</button></div>
 <p>Go once around and you have climbed one octave, back to the same note, higher. Tap any point. The lines join notes that sound well together: <b style="color:#b35600">orange for a fifth</b>, <b style="color:#846800">yellow for a sweet third</b>, <b style="color:#3b7a2e">green for a seventh harmonic</b>. Those are Harry Partch’s colors for 3, 5 and 7. They are the aspects, as an astrologer would say. In his own tunings and Erv Wilson’s, the points are colored by his code too: 1 red, 3 orange, 5 yellow, 7 green, 9 blue, 11 violet. Turn it to hear the same circle from another sign.</p>
 <div id="all"></div>
-<footer><p class="row"><a href="../zodiacs/">Tonal zodiacs</a> - <a href="../keyboards/">Microtonal keyboards</a> - <a href="../color/">Color and sound</a> - <a href="../school/">The plein air school</a> - <a href="../tuner/">The tuner</a> - <a href="../menu/">Protein Monochord</a></p></footer>
+<footer><p class="row"><a href="../zodiacs/">Tonal zodiacs</a> - <a href="../wilson/">Erv Wilson</a> - <a href="../keyboards/">Microtonal keyboards</a> - <a href="../color/">Color and sound</a> - <a href="../school/">The plein air school</a> - <a href="../tuner/">The tuner</a> - <a href="../menu/">Protein Monochord</a></p></footer>
 <script>
 const $ = i => document.getElementById(i), NS = 'http://www.w3.org/2000/svg', C = ['#f4511e', '#2e7d4f', '#2f78c2', '#a01c1c', '#7f898f'], cut = r => 1200 * Math.log2(r);
 const SIGN = ['\u2648\uFE0E', '\u2649\uFE0E', '\u264A\uFE0E', '\u264B\uFE0E', '\u264C\uFE0E', '\u264D\uFE0E', '\u264E\uFE0E', '\u264F\uFE0E', '\u2650\uFE0E', '\u2651\uFE0E', '\u2652\uFE0E', '\u2653\uFE0E'];
@@ -67,5 +71,6 @@ const WORD = { 'Hours': 'A raga, a dastgah, a maqam or a gamelan mode, each with
 fetch('tunings.json').then(r => r.json()).then(D => { const seen = new Set(); ALL = ALL.concat(D.filter(d => { const k = d[0] + d[1]; if (seen.has(k)) return false; seen.add(k); return true; }).map(([n, g, tones, P]) => ({ n, g, tones, P, col: g === 'Erv Wilson and Harry Partch' ? tones.map(t => pcol(t[1])) : null, about: `${WORD[g] || ''} ${tones.length} notes.` + (P !== 1200 ? ' Here one trip around is an octave and a fifth, not an octave.' : '') }))); list(); });
 </script>
 <script src="../plain.js"></script>
+<script src="prints.js"></script>
 </body>
 </html>
