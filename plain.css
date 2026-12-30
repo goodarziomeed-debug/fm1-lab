@@ -22,3 +22,7 @@ dl{margin:0 0 14px;display:grid;grid-template-columns:max-content minmax(0,1fr);
 @media(pointer:coarse){li{padding:9px 0}.row{line-height:2.4}}
 @media(max-width:520px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
 footer{border-top:1px solid #8b989c;margin-top:44px;padding:16px 0 50px}
+/* Harry Partch's keys: the color of the upper number over the color of the lower number */
+.pk{width:62px;height:62px;min-height:0;padding:0;border:2px solid #222;border-radius:3px;background:linear-gradient(var(--a) 50%,var(--b) 50%);color:#fff;font:700 16px/1 "Times New Roman",Times,serif;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000;-webkit-user-select:none;user-select:none}.pk.on{outline:4px solid #fff}
+.dm{display:grid;gap:5px;margin:10px 0 16px;justify-items:center}.dm div{display:flex;gap:5px}.dm .pk{width:clamp(46px,14.6vw,104px);height:44px}
+.pc{border-bottom:5px solid var(--p)}

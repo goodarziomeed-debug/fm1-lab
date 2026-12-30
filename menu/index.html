@@ -81,6 +81,12 @@ a:visited{color:var(--seen)}.rows small,.acts a::after,.grid>*::after{color:var(
 button.key,#top,#dx{color:var(--ink);border:1px solid var(--ink);border-radius:4px;background:linear-gradient(120deg,oklch(.96 .05 calc(var(--h) + 120)),oklch(.88 .1 calc(var(--h) + 200)))}
 details,footer{border-color:var(--ink)}
 @media(prefers-reduced-motion:reduce){:root{animation:none}}
+
+.photo{background:none;overflow:visible;isolation:auto}#home{overflow-x:clip}
+.orb{-webkit-mask:radial-gradient(ellipse 45.5% 44% at 46.5% 54%,#000 66%,transparent 100%);mask:radial-gradient(ellipse 45.5% 44% at 46.5% 54%,#000 66%,transparent 100%)}
+.hand{-webkit-mask:linear-gradient(transparent 2%,#000 42%),linear-gradient(to left,transparent 2%,#000 38%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent 2%,#000 42%) intersect,linear-gradient(to left,transparent 2%,#000 38%)}
+.tag{background:none;font-weight:700;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg),0 0 7px var(--bg),0 0 7px var(--bg),0 0 7px var(--bg),0 0 7px var(--bg),0 0 12px var(--bg),0 0 12px var(--bg),0 0 12px var(--bg)}  .tag:hover{background:#fff}
+@media(max-width:859px){.orb{-webkit-mask:radial-gradient(ellipse 38% 44% at 54% 54%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 38% 44% at 54% 54%,#000 62%,transparent 100%)}}
 </style>
 </head>
 <body>
@@ -88,7 +94,7 @@ details,footer{border-color:var(--ink)}
   <h1>Protein Monochord</h1>
   <nav class="photo" id="photo" aria-label="Sections"><div class="lay" id="lay">
     <div class="mono" id="mono">
-      <svg viewBox="0 0 972 1500" aria-hidden="true"><g class="wheel2"><circle cx="449" cy="806" r="640" fill="none" stroke="#444" stroke-width="12" stroke-dasharray="4 29.5" opacity=".7"/></g><g class="wheel1"><circle cx="449" cy="806" r="545" fill="none" stroke="#444" stroke-width="7" stroke-dasharray="2.5 26" opacity=".9"/><g id="stars" fill="#222"/></g></svg>
+      <svg viewBox="0 0 972 1500" aria-hidden="true"><g transform="translate(449 806) scale(.68) translate(-449 -806)"><g class="wheel2"><circle cx="449" cy="806" r="640" fill="none" stroke="#444" stroke-width="12" stroke-dasharray="4 29.5" opacity=".7"/></g><g class="wheel1"><circle cx="449" cy="806" r="545" fill="none" stroke="#444" stroke-width="7" stroke-dasharray="2.5 26" opacity=".9"/><g id="stars" fill="#222"/></g></g></svg>
       <img class="full orb" src="img/mono-orbits.webp" alt=""><img class="full" src="img/mono-neck.webp" width="1115" height="1721" alt="Robert Fludd’s monochord: a hand from a cloud tunes a single string that runs from the earth, past the sun, to the stars" fetchpriority="high"><img class="sun" src="img/mono-sun.webp" alt=""><img class="hand" src="img/mono-hand.webp" alt="">
       <svg viewBox="0 0 972 1500" aria-hidden="true"><path id="cord"/></svg>
       <button class="neck" id="neck" aria-label="Pluck the string" tabindex="-1"></button><button class="pull" id="pull" aria-label="Let the hand in the cloud change the key"></button>
@@ -239,7 +245,7 @@ secs.forEach((s, i) => {
   a.className = 'tag'; a.href = '#' + s.id; a.textContent = s.dataset.t; k.className = 'jack'; a.addEventListener('click', () => pluck(s.dataset.n)); $('lay').append(k, a);
   const x = X * 17.21, y0 = V * 11.15, y1 = L * 11.15, w = i % 2 ? 26 : -26, d = `M${x} ${y0}C${x + w} ${y0 + (y1 - y0) * .35} ${x - w} ${y0 + (y1 - y0) * .7} ${x} ${y1}`;
   cables += `<path d="${d}" stroke="#0004" stroke-width="9" transform="translate(5 5)"/><path d="${d}" stroke="${c}" stroke-width="8"/>`;
-  s.style.setProperty('--c', c); const h = s.querySelector('h2'), b = document.createElement('button'); b.textContent = s.dataset.n; b.setAttribute('aria-label', `Hear this section’s note, ${s.dataset.n === 'Γ' ? 'gamma' : s.dataset.n}`); b.onclick = () => pluck(s.dataset.n); h.prepend(b);
+  
 });
 $('cables').innerHTML = cables;
 $('neck').onpointerdown = e => { const r = $('mono').getBoundingClientRect(), y = (wide.matches ? (r.right - e.clientX) / r.width : (e.clientY - r.top) / r.height) * 1500; pluck(NOTE.reduce((a, b) => Math.abs(b[1] - y) < Math.abs(a[1] - y) ? b : a)[0]); };
