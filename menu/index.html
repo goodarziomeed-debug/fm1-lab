@@ -176,6 +176,13 @@ details,footer{border-color:var(--ink)}
     </div>
     </section>
 
+    <section class="sec one" id="ears" data-n="B" data-y="1085" data-t="Ear training">
+      <div class="txt">
+      <header><h2>Ear training</h2><p>Learn to hear the notes between the notes, on one string with a sliding bridge.</p></header>
+      <ul class="rows"><li><a class="main" href="../ears/" data-top>Open the ear trainer<small>A monochord you can play, and a course in nine parts</small></a></li><li><a class="main" href="../ears/#videos" data-top>Video lessons<small>Nine short ones, with sound</small></a></li><li><a class="main" href="../ears/#tutorials" data-top>Tutorials<small>Find each interval on the string</small></a></li><li><a class="main" href="../ears/#games" data-top>Games<small>Seven ways to test your ear</small></a></li></ul>
+    </div>
+    </section>
+
     <section class="sec" id="tunings" data-n="A" data-y="1225" data-t="Tuner and tunings">
       <header><h2>Tuner and tunings</h2><p>Tune your own instrument, or play these tunings on a small synth.</p></header>
       <div class="fl" data-plate="temple"><div class="idea"><b>What Fludd meant</b><p>All of music as one building you can walk around and remember. Each part teaches something: the smithy shows how the intervals were found, the columns hold the scale, the grid counts time.</p></div></div>
@@ -239,7 +246,7 @@ function pluck(n) {
   (function wob(t) { if (me !== swing) return; const k = (t - t0) / 900; if (k >= 1) { cord.style.opacity = 0; return; } const a = 26 * Math.exp(-4 * k) * Math.cos(k * 60), c = (y + 236) / 2; cord.setAttribute('d', `M${sx(236)} 236Q${sx(c) + a} ${c} ${sx(y)} ${y}`); cord.style.opacity = .9 * (1 - k); requestAnimationFrame(wob); })(t0);
 }
 // one jack on the neck and one cord for each section. On a wide screen the monochord lies on its side; on a phone it stands up
-const JACK = ['#f4511e', '#2e7d4f', '#2f78c2', '#a01c1c', '#f4511e', '#2e7d4f', '#2f78c2', '#a01c1c', '#7f898f'], DROP = [72, 81, 72, 81, 90, 72, 81, 72, 81];
+const JACK = ['#f4511e', '#2e7d4f', '#2f78c2', '#a01c1c', '#f4511e', '#2e7d4f', '#2f78c2', '#f4511e', '#a01c1c', '#7f898f'], DROP = [72, 81, 72, 81, 90, 72, 81, 90, 72, 81];
 const secs = [...document.querySelectorAll('.sec')], wide = matchMedia('(min-width:860px)'); let cables = '';
 secs.forEach((s, i) => {
   const y = +s.dataset.y, V = 55.4, X = 100 - y / 15, L = DROP[i], a = document.createElement('a'), k = document.createElement('i'), c = JACK[i];

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microtonal ear trainer</title>
+<meta name="description" content="Learn to hear microtones on a one-string monochord: nine short lessons, nine tutorials and seven listening games.">
+<meta property="og:title" content="Microtonal ear trainer"><meta property="og:description" content="Lessons, tutorials and listening games on one string.">
+<meta property="og:image" content="https://fm1.proteinmonochord.net/menu/img/share.jpg"><meta name="theme-color" content="#c4cfd2">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light;--bg:oklch(.93 .05 calc(var(--h) + 60));--line:color-mix(in oklch,var(--ink) 45%,transparent);--gold:#e2b76c}
+html{-webkit-text-size-adjust:100%}
+body{margin:8px;font:18px/1.35 "Times New Roman",Times,serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.15;text-align:center}h2{font-size:27px;line-height:1.2}h3{font-size:21px;line-height:1.2}
+.band{padding:22px 0 10px;max-width:1240px;margin-inline:auto}.band+.band{padding-top:36px}
+.sub{text-align:center;margin:6px auto 14px;max-width:44em}
+/* the menu again, small: a string, a jack for each part, a cord down to its name */
+nav{position:relative;display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:18px auto 0;height:112px}
+nav::before{content:"";position:absolute;left:0;right:0;top:6px;height:28px;border:2px solid #2b1a10;border-radius:16px 4px 4px 16px;background:linear-gradient(#2b1a10,#2b1a10) 0 50%/100% 2px no-repeat,linear-gradient(var(--gold) 82%,#7a4a3c 82%)}
+nav a{position:relative;display:flex;justify-content:center;align-items:flex-start;padding-top:62px;font-weight:700;text-decoration:underline}nav a:nth-of-type(even){padding-top:84px}
+nav a::before{content:"";position:absolute;left:calc(50% - 3px);top:26px;width:6px;height:38px;border-radius:3px;background:var(--c);box-shadow:4px 3px 0 #0003}nav a:nth-of-type(even)::before{height:60px}
+nav a::after,.jk{content:"";width:26px;height:26px;border-radius:50%;border:8px solid var(--c);background:#222;box-shadow:0 2px 3px #0006}nav a::after{position:absolute;left:calc(50% - 13px);top:7px}
+nav a:hover::after{background:#fff}nav a[aria-current]{text-decoration-thickness:3px}nav a[aria-current]::after{background:#fff}
+a{text-decoration:underline}a:hover{background:#fff}
+button,select,input[type=number]{font:inherit;min-height:44px;padding:6px 12px;color:var(--ink);border:1px solid var(--ink);border-radius:4px;background:var(--key);touch-action:manipulation}select,input[type=number]{background:var(--bg)}
+button{cursor:pointer}button:hover{background:#fff}button:disabled{cursor:default;opacity:.65}button.go{font-weight:700}button[aria-pressed=true]{background:var(--key2);color:#fff}
+:focus-visible{outline:3px solid #000;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stack>*+*{margin-top:16px}
+main>section{display:none}main>section.on{display:block}
+.mono svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:visible}.mono .br{cursor:ew-resize;touch-action:none}.mono .st{cursor:pointer}.mono text{font:700 17px "Times New Roman",Times,serif}
+.read{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:baseline;margin:4px 0 12px;min-height:50px;font-size:18px}.read b{font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums}
+label{display:inline-flex;gap:8px;align-items:center}
+.course{list-style:none;margin:16px 0 0;padding:0}.course li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.no{width:46px;height:46px;border-radius:50%;border:9px solid var(--c);background:#222;color:#fff;font:700 17px/28px "Times New Roman",Times,serif;text-align:center;box-shadow:0 2px 3px #0006}
+a.act{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 18px;margin-top:18px}
+.card canvas{width:100%;aspect-ratio:16/9;display:block;margin-bottom:8px}.card p{margin-top:3px}
+.game{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;align-items:start}.game .no{grid-row:span 3}
+.player{max-width:1000px;margin:12px auto 0}.player canvas{display:block;width:100%;aspect-ratio:16/9;cursor:pointer}
+.cap{min-height:4.3em;padding:12px 0;font-size:21px;max-width:44em}
+input[type=range]{accent-color:#a01c1c;flex:1 1 160px;height:44px;margin:0}
+.chap{margin:0;padding:0;list-style:none}.chap button{width:100%;text-align:left;margin-top:6px}
+.steps{display:flex;gap:10px;justify-content:center}.steps i{width:22px;height:22px;border-radius:50%;border:7px solid #7f898f;background:#222;box-shadow:0 2px 3px #0006}.steps i.d{border-color:#2e7d4f;background:#fff}
+.big{font-size:23px;line-height:1.35;max-width:44em}.fb{min-height:52px;font-size:21px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}.opts button{min-height:62px}.opts button.right{background:#2e7d4f;color:#fff;opacity:1}.opts button.wrong{background:#fff;color:#a01c1c;text-decoration:line-through;opacity:1}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:6px 0}.bars div>span+span{border-bottom:1px solid var(--line)}.bars i{height:9px;background:var(--c);border-radius:5px;display:block;box-shadow:3px 3px 0 #0003}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}.stats b{display:block;font-size:44px;line-height:1.1}
+.meter{position:relative;height:56px;border:2px solid #2b1a10;border-radius:28px 4px 4px 28px;background:linear-gradient(90deg,transparent 45%,#2e7d4f 45% 55%,transparent 55%),var(--gold)}.meter i{position:absolute;top:-6px;bottom:-6px;width:8px;margin-left:-4px;background:#a01c1c;border:1px solid #2b1a10;left:50%}
+footer{border-top:1px solid var(--ink);margin-top:44px;padding:14px 0 50px}
+@media(max-width:620px){nav a{font-size:16px}.course li{grid-template-columns:46px minmax(0,1fr)}.course li>:last-child{grid-column:2}.read b{font-size:30px}.cap{font-size:19px}.bars div{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.6em}}
+</style>
+<link rel="stylesheet" href="../look.css?v=2"></head><body>
+<nav id="nav" aria-label="Sections"><a style="--c:#7f898f" href="#monochord">Monochord</a><a style="--c:#a01c1c" href="#videos">Videos</a><a style="--c:#2f78c2" href="#tutorials">Tutorials</a><a style="--c:#2e7d4f" href="#games">Games</a><a style="--c:#f4511e" href="#progress">Progress</a></nav>
+<main>
+<section id="v-monochord">
+ <div class="band"><h1>Microtonal ear trainer</h1><p class="sub">Drag the bridge to change the note. Tap a string to pluck it.</p><div id="home"></div>
+ <div class="row" style="margin-top:12px"><label>Marks <select id="scale"></select></label><label>Drone <select id="base"><option value="110">A2</option><option value="130.81">C3</option><option value="146.83">D3</option><option value="196">G3</option><option value="220">A3</option></select></label><button id="playscale">Play this scale</button></div></div>
+ <div class="band"><h2>The course</h2><p style="margin-top:6px">Nine units. In each one you watch, try it on the string, then test your ear.</p><ol class="course" id="course"></ol></div>
+ <div class="band"><h2>Mark up a real monochord</h2><p style="margin:8px 0 16px;max-width:66ch">Enter the length of your open string. Measure each mark from the end the bridge starts at. The scale is the one chosen under Marks.</p><p><label>String length <input id="len" type="number" min="10" max="300" step="0.1" value="60" style="width:110px;font-size:16px"> cm</label></p><div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Mark<th>Cents<th>Bridge at<th>Sounding</tr></thead><tbody id="marks"></tbody></table></div></div>
+</section>
+<section id="v-videos"><div class="band"><h1>Video lessons</h1><p class="sub">Short animated lessons with narration, captions and live sound. Turn your volume up a little, or use headphones.</p><div class="cards" id="vids"></div></div></section>
+<section id="v-video"><div class="band"><h1 id="vt"></h1><div class="player"><canvas id="cv" width="1280" height="720" tabindex="0" role="img" aria-label="Lesson picture. Click to play or pause."></canvas>
+ <div class="row" style="margin-top:10px"><button class="go" id="vplay">Play</button><button id="vback">Back 10 s</button><input type="range" id="vseek" min="0" max="1000" value="0" aria-label="Position in the video"><span id="vtime" style="font-variant-numeric:tabular-nums"></span><button id="vvoice" aria-pressed="true">Voice</button></div><p class="cap" id="vcap" aria-live="off"></p><div class="row" id="vafter"></div></div></div>
+ <div class="band"><div style="max-width:1000px;margin:auto"><h2>Chapters</h2><ol class="chap" id="vch"></ol></div></div></section>
+<section id="v-tutorials"><div class="band"><h1>Hands-on tutorials</h1><p class="sub">Each one gives you four things to do on the monochord. The last step usually hides the numbers.</p><ol class="course" id="tuts"></ol></div></section>
+<section id="v-try"><div class="band stack" id="tryb"></div></section>
+<section id="v-games"><div class="band"><h1>Ear training games</h1><div class="cards" id="gl"></div></div></section>
+<section id="v-game"><div class="band stack" id="gb"></div></section>
+<section id="v-progress"><div class="band" id="pg"></div></section>
+</main>
+<footer><p class="row"><a href="../menu/">Protein Monochord</a> - <a href="../tuner/">The tuner</a> - <a href="../keyboards/">Microtonal keyboards</a> - <a href="../zodiacs/">Tonal zodiacs</a> - <a href="../wilson/">Erv Wilson</a> - <a href="../school/">The plein air school</a></p><p>The sun and the headstock are from Robert Fludd’s monochord, 1617. Scan from Wellcome Collection, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cut out and newly colored.</p></footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
