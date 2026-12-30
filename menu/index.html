@@ -67,6 +67,20 @@ dialog{border:0;padding:0;background:var(--bg);max-width:none;max-height:none;wi
 dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr)}dialog video{grid-row:3;width:100%;height:100%;object-fit:contain;background:#000}
 dialog div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 12px}dialog h3{margin:0}#de{padding:0 12px;margin:0 0 10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wheel1,.wheel2,.sun,.hand{animation:none!important}}
+/* colour: one slowly turning hue drives every background and all the text. Backgrounds stay light and text stays dark, so it can always be read */
+@property --h{syntax:"<number>";inherits:true;initial-value:215}
+:root{--ink:oklch(.29 .11 calc(var(--h) + 150));--link:oklch(.39 .19 calc(var(--h) + 95));--seen:oklch(.37 .15 calc(var(--h) + 30));--bg:oklch(.93 .05 calc(var(--h) + 60));animation:hue 80s steps(960) infinite}
+@keyframes hue{from{--h:215}to{--h:575}}
+html{background:oklch(.87 .08 var(--h))}body{background:none;color:var(--ink)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(calc(var(--h)*1deg),oklch(.86 .1 var(--h)),oklch(.9 .1 calc(var(--h) + 75)) 50%,oklch(.85 .1 calc(var(--h) + 160)))}
+.photo,.stage::before{background:radial-gradient(120% 130% at 20% 0%,oklch(.95 .06 calc(var(--h) + 200)),oklch(.86 .11 calc(var(--h) + 260)) 55%,oklch(.76 .12 calc(var(--h) + 330)))}
+h1,h3,.idea b,summary{color:transparent;background:linear-gradient(90deg,oklch(.4 .19 calc(var(--h) + 180)),oklch(.38 .19 calc(var(--h) + 260)),oklch(.4 .19 calc(var(--h) + 340)));-webkit-background-clip:text;background-clip:text}
+h1{width:fit-content;margin-inline:auto}h3{width:fit-content}summary::marker{color:var(--ink)}summary small{color:var(--ink)}
+.sec h2{color:oklch(.38 .18 calc(var(--h) + 220))}
+a:visited{color:var(--seen)}.rows small,.acts a::after,.grid>*::after{color:var(--ink)!important}
+button.key,#top,#dx{color:var(--ink);border:1px solid var(--ink);border-radius:4px;background:linear-gradient(120deg,oklch(.96 .05 calc(var(--h) + 120)),oklch(.88 .1 calc(var(--h) + 200)))}
+details,footer{border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){:root{animation:none}}
 </style>
 </head>
 <body>
@@ -84,7 +98,7 @@ dialog div{display:flex;align-items:center;justify-content:space-between;gap:14p
   <header class="intro">
     <p>Robert Fludd drew the whole world as one string: earth at one end, the sun in the middle, heaven at the other, and a hand from a cloud to tune it. Pluck it, tap the hand to change the key, or follow a cord.</p>
     <h2><a data-o="walk">Walk in the open field</a></h2>
-    <div class="acts"><a href="../lute/" data-top>Learn the lute book</a><a href="../flute/" data-top>Make a flute</a><a href="../tuner/" data-top>Open the tuner</a></div>
+    <div class="acts"><a href="../lute/" data-top>Learn the lute book</a><a href="../flute/" data-top>Make a flute</a><a href="../tuner/" data-top>Open the tuner</a><a href="../omeed/">About Omeed</a></div>
   </header>
 </div>
 <main class="rest" id="rest">
