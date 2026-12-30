@@ -14,63 +14,33 @@
 <body>
 <h1>Tonal zodiacs</h1>
 <!--prints--><p class="sub">Old prints that play. Tap any part of a picture.</p>
+<p class="row" style="text-align:center"><a href="#prints">The old prints</a> - <a href="#horagrams">Erv Wilson’s horagrams</a> - <a href="#mclain">Ernest McClain</a> - <a href="#more">Wheels of pitch</a></p>
 <div id="prints"></div>
-<h2 id="more">Circles of pitch</h2>
-<!--/prints--><p>The octave bent into a circle, <span id="n"></span> ways. These are our own drawings.</p>
-<div class="pic"><svg id="big" viewBox="-300 -300 600 600" width="900" height="900" role="group"></svg></div>
+<h2 id="horagrams">Erv Wilson’s golden horagrams</h2>
+<p>In 1994 Erv Wilson printed a set of circles he called horagrams, from the word for hours. Take one interval, stack it, and fold it into the octave, which is the whole circle. Each ring is the scale at the next moment when it has only two sizes of step. Every interval here is a golden one, so the pattern never repeats and never breaks. All thirty-two are here, drawn again from the numbers on his sheets.</p>
+<div class="pic eng"><svg id="hg" viewBox="-505 -505 1010 1010" role="group" aria-label="Horagram"></svg></div>
+<p class="say" id="hs" aria-live="polite"></p>
+<div class="keys"><button id="h1"><b>Play the rings</b></button><button id="h2">Stack the interval</button><button id="h3">Next horagram</button></div>
+<div class="zs" id="hl"></div>
+<p class="cr">After Ervin Wilson, The Golden Horograms of the Scale Tree, 1994, with the Harrison MOS and Phi Pelog from An Assortment of Horograms, 1997. The Wilson Archives, edited by Kraig Grady. <a href="https://anaphoria.com/hrgm.pdf">See his own sheets</a> - <a href="https://anaphoria.com/horosort.pdf">The assortment</a> - <a href="../wilson/">More of his diagrams</a></p>
+<h2 id="mclain">Ernest McClain’s circles and mountains</h2>
+<p>Ernest McClain, 1918 to 2014, taught music in Brooklyn and read old books with a string in his hand. When the Rig Veda, Plato, Babylon or the Bible gave a strange large number, he asked what scale it could hold. He drew the answers two ways: as a circle in the sand, and as a holy mountain of bricks. In the mountain each step to the right is a fifth, times three, and each row up is a third, times five. The number itself is the limit, so it decides how wide and how high the mountain is, and it is always D.</p>
+<div class="pic eng"><svg id="mt" viewBox="0 0 1000 700" role="group" aria-label="A mountain of numbers"></svg></div>
+<p class="say" id="ms" aria-live="polite"></p>
+<div class="keys" id="mk"></div>
+<p>The bricks are our own drawing of his idea. His books are The Myth of Invariance, 1976, and The Pythagorean Plato, 1978. His tone circles are in the wheels below.</p>
+<h2 id="more">Wheels of pitch</h2>
+<p>The octave bent into a circle, <span id="n"></span> ways. Each ray of the sun is a note. Go once around and you have climbed one octave. The fine lines between the rays join notes that sound well together: orange for a fifth, yellow for a sweet third, green for a seventh harmonic. Those are Harry Partch’s colors.</p>
+<div class="pic eng"><svg id="big" viewBox="-505 -505 1010 1010" role="group"></svg></div>
 <h2 id="t" style="margin-top:8px"></h2>
 <p id="about"></p>
-<div class="keys"><button id="go"><b>Play it round</b></button><button id="ch">All at once</button><button id="up">Turn it</button><button id="nx">Next zodiac</button></div>
-<p>Go once around and you have climbed one octave, back to the same note, higher. Tap any point. The lines join notes that sound well together: <b style="color:#b35600">orange for a fifth</b>, <b style="color:#846800">yellow for a sweet third</b>, <b style="color:#3b7a2e">green for a seventh harmonic</b>. Those are Harry Partch’s colors for 3, 5 and 7. They are the aspects, as an astrologer would say. In his own tunings and Erv Wilson’s, the points are colored by his code too: 1 red, 3 orange, 5 yellow, 7 green, 9 blue, 11 violet. Turn it to hear the same circle from another sign.</p>
+<div class="keys"><button id="go"><b>Play it round</b></button><button id="ch">All at once</button><button id="up">Turn it</button><button id="nx">Next wheel</button></div>
+<p class="cr">The clouds and the sun are cut from the engravings in Robert Fludd’s Utriusque Cosmi Historia, volume 1, Oppenheim, 1617, pages 43 and 19. The wheels are our own drawings. <a href="https://archive.org/details/utriusquecosmima01flud">See the book</a></p>
 <div id="all"></div>
 <footer><p class="row"><a href="../zodiacs/">Tonal zodiacs</a> - <a href="../wilson/">Erv Wilson</a> - <a href="../keyboards/">Microtonal keyboards</a> - <a href="../color/">Color and sound</a> - <a href="../school/">The plein air school</a> - <a href="../tuner/">The tuner</a> - <a href="../menu/">Protein Monochord</a></p></footer>
-<script>
-const $ = i => document.getElementById(i), NS = 'http://www.w3.org/2000/svg', C = ['#f4511e', '#2e7d4f', '#2f78c2', '#a01c1c', '#7f898f'], cut = r => 1200 * Math.log2(r);
-const SIGN = ['\u2648\uFE0E', '\u2649\uFE0E', '\u264A\uFE0E', '\u264B\uFE0E', '\u264C\uFE0E', '\u264D\uFE0E', '\u264E\uFE0E', '\u264F\uFE0E', '\u2650\uFE0E', '\u2651\uFE0E', '\u2652\uFE0E', '\u2653\uFE0E'];
-const R = (...a) => a.map(x => { const [p, q] = x.split('/').map(Number); return [cut(p / q), x]; });
-// name, group, tones [cents, label], period, about, and for the old ones: where each point sits on the circle in degrees, and its color
-const OLD = [
- ['Ptolemy’s zodiac', R('1/1', '4/3', '3/2', '2/1'), 'Claudius Ptolemy, in the third book of his Harmonics, laid the string around the zodiac. He counted signs: twelve against six is an octave, twelve against eight a fifth, twelve against nine a fourth. So the opposition, the trine and the square are the three oldest consonances.', [0, 90, 120, 180], ['1/1', 'square', 'trine', 'opposition']],
- ['Kepler’s aspects', R('1/1', '6/5', '5/4', '4/3', '3/2', '8/5', '5/3', '2/1'), 'Johannes Kepler cut the circle with regular figures in Harmonices Mundi, 1619. Compare the whole circle with what is left after the cut, and each angle between planets becomes an interval.', [0, 60, 72, 90, 120, 135, 144, 180], ['1/1', 'sextile 6/5', 'quintile 5/4', 'square 4/3', 'trine 3/2', 'sesquisquare 8/5', 'biquintile 5/3', 'opposition 2/1']],
- ['Kepler’s planets', [[0, 'Saturn'], [200, 'Jupiter'], [400, 'Mars'], [600, 'Earth'], [800, 'Venus'], [1000, 'Mercury']], 'Each planet moves faster near the sun and slower far away. Kepler heard the two speeds as an interval, so every planet slides between two notes: Saturn 4 to 5, Jupiter 5 to 6, Mars 2 to 3, Earth 15 to 16, Venus 24 to 25 and Mercury 5 to 12. Tap one to hear its whole song. Venus barely moves.', [0, 60, 120, 180, 240, 300], null, [[98, 5 / 4], [147, 6 / 5], [294, 3 / 2], [392, 16 / 15], [523, 25 / 24], [587, 12 / 5]]],
- ['The twelve lü and the months', [0, 114, 204, 318, 408, 522, 612, 702, 816, 906, 1020, 1110].map((c, i) => [c, ['Huangzhong', 'Dalü', 'Taicu', 'Jiazhong', 'Guxian', 'Zhonglü', 'Ruibin', 'Linzhong', 'Yize', 'Nanlü', 'Wuyi', 'Yingzhong'][i]]), 'In China the twelve pitch pipes were matched to the twelve months and the twelve earthly branches. Huangzhong, the Yellow Bell, belongs to the month of the winter solstice. Ruibin, across the circle, belongs to midsummer.', [...Array(12)].map((_, i) => i * 30)],
- ['The circle of fifths', [...Array(12)].map((_, i) => [(i * 700) % 1200, ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'][i]]), 'Not a scale going round, but a chain of fifths. Neighbors are close relatives. A tritone sits opposite, as far away as you can get.', [...Array(12)].map((_, i) => i * 30)],
- ['Newton’s color circle', R('1/1', '9/8', '6/5', '4/3', '3/2', '5/3', '16/9').map((x, i) => [x[0], ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'][i]]), 'In Opticks, 1704, Isaac Newton sized the seven colors by the steps of a scale: 1/9, 1/16, 1/10, 1/9, 1/10, 1/16, 1/9. Each note stands where its color begins.', null, null, null, ['#d2201f', '#ea7a1a', '#e3bd12', '#2f8f46', '#2c6fc4', '#3b3a97', '#7a3a9c']],
- ['Scriabin’s wheel', [...Array(12)].map((_, i) => [(i * 700) % 1200, ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'][i]]), 'Alexander Scriabin gave each key a color and wrote a part for a keyboard of light in Prometheus, 1910. Go round by fifths and his colors follow the rainbow. Sources differ on the exact shades. These are approximate.', [...Array(12)].map((_, i) => i * 30), null, null, ['#e02020', '#f07a1c', '#e8c51a', '#2f9a48', '#79c4e6', '#4a90dc', '#3a50c8', '#7b3fb0', '#9a58b8', '#8c93a6', '#a48fa0', '#8e1b28']]
-].map(([n, tones, about, deg, lab, slide, col]) => ({ n, g: 'Old zodiacs', tones, P: 1200, about, deg, lab, slide, col }));
-const EQ = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 29, 31, 34, 36, 41, 43, 46, 48, 53, 58, 60, 72].map(k => ({ n: k + ' equal signs', g: 'Equal zodiacs', P: 1200, tones: [...Array(k)].map((_, i) => [i * 1200 / k, String(i)]), about: `The circle cut into ${k} equal steps of ${(1200 / k).toFixed(1)} cents. ` + ({ 12: 'This is the piano, and the only one that lands on every sign.', 5: 'Close to some slendro gamelans.', 7: 'Close to the classical tuning of Thailand.', 19: 'Good minor thirds.', 22: 'Not the 22 shrutis, which are unequal.', 24: 'Quarter tones.', 31: 'Good thirds and sevenths. Nicola Vicentino and Christiaan Huygens both worked with it.', 41: 'Very good fifths.', 53: 'Fifths and thirds that are almost pure.', 72: 'Six piano tunings, a twelfth of a tone apart.' }[k] || '') }));
-const PC = { 1: '#b8242c', 3: '#ee8420', 5: '#f2cb2e', 7: '#4f9140', 9: '#4f7fc0', 11: '#8c3a8e' }, odd = n => { while (n % 2 === 0) n /= 2; return n; }, pcol = l => { const m = /^(\d+)\/(\d+)$/.exec(l); if (!m) return '#a3a7ad'; const a = odd(+m[1]), b = odd(+m[2]); return a in PC && b in PC ? PC[a] : '#a3a7ad'; };
-let ALL = OLD.concat(EQ), now = 0, turn = 0, run = 0;
-const pt = (a, r) => [r * Math.sin(a * Math.PI / 180), -r * Math.cos(a * Math.PI / 180)], base = 220;
-const el = (n, a, p, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.append(e); return e; };
-function draw(svg, Z, small) {
-  svg.replaceChildren(); const N = Z.tones.length, ang = i => Z.deg ? Z.deg[i] : Z.tones[i][0] / Z.P * 360, S = Z.P === 1200;
-  el('circle', { r: 285, fill: small ? 'none' : '#e9ebea', stroke: '#222', 'stroke-width': small ? 4 : 2 }, svg); el('circle', { r: 235, fill: '#fff', stroke: '#222', 'stroke-width': small ? 4 : 2 }, svg);
-  for (let i = 0; i < 12; i++) { const a = pt(i * 30, 235), b = pt(i * 30, 285); el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: '#222', 'stroke-width': small ? 4 : 1.5 }, svg); if (!small) { const c = pt(i * 30 + 15, 260); el('text', { x: c[0], y: c[1] + 10, 'text-anchor': 'middle', 'font-size': 28, fill: '#444' }, svg, SIGN[i]); } }
-  const c = Z.tones.map(t => t[0]), near = (a, b) => { const d = (((b - a) % Z.P) + Z.P) % Z.P; return S ? (Math.abs(d - 702) < 8 ? '#ee8420' : Math.abs(d - 386.3) < 9 ? '#d9ad00' : Math.abs(d - 968.8) < 8 ? '#4f9140' : 0) : 0; };
-  if (!Z.slide) for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const k = i !== j && near(c[i], c[j]); if (!k) continue; const a = pt(ang(i), 200), b = pt(ang(j), 200); el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: k, 'stroke-width': small ? 5 : N > 25 ? 1.2 : 2.5, opacity: N > 25 ? .5 : .75 }, svg); }
-  if (!Z.slide && !Z.deg) el('polygon', { points: c.map((_, i) => pt(ang(i), 200).join()).join(' '), fill: 'none', stroke: '#222', 'stroke-width': small ? 3 : 1.5 }, svg);
-  const r = small ? Math.min(20, 330 / N + 5) : Math.max(11, Math.min(34, 560 / N));
-  Z.tones.forEach((t, i) => { const [x, y] = pt(ang(i), 200), g = el('g', {}, svg); el('circle', { cx: x, cy: y, r, fill: small ? (Z.col ? Z.col[i] : C[i % 5]) : '#222', stroke: Z.col ? Z.col[i] : C[i % 5], 'stroke-width': small ? 0 : r * .4 }, g);
-    if (small) return; g.style.cursor = 'pointer'; g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); const lab = Z.lab ? Z.lab[i] : t[1]; g.setAttribute('aria-label', 'Play ' + lab); g.dataset.i = i;
-    if (N <= 26) { const [u, v] = pt(ang(i), N > 13 ? 158 : 145); el('text', { x: u, y: v + 6, 'text-anchor': 'middle', 'font-size': N > 16 ? 13 : N > 9 ? 15 : 18, 'font-weight': 700, stroke: '#fff', 'stroke-width': 5, 'paint-order': 'stroke', 'pointer-events': 'none' }, g, lab); }
-    g.onpointerdown = () => hit(i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(i); } }; });
-}
-function hit(i, v = .6) { const Z = ALL[now], g = $('big').querySelector(`[data-i="${i}"] circle`); if (Z.slide) SND.glide(Z.slide[i][0], Z.slide[i][0] * Z.slide[i][1], 2.4); else SND.note(base * 2 ** (turn / 1200) * 2 ** (Z.tones[i][0] / 1200), 'string', v); if (g) { g.style.fill = '#fff'; setTimeout(() => { g.style.fill = ''; }, 350); } }
-function show(i, move) { run++; now = i; turn = 0; const Z = ALL[i]; draw($('big'), Z); $('big').setAttribute('aria-label', Z.n); $('t').textContent = Z.n; $('about').textContent = Z.about; if (move) $('big').closest('.pic').scrollIntoView({ block: 'start' }); }
-$('go').onclick = async () => { const me = ++run, Z = ALL[now], o = Z.tones.map((_, i) => i); if (!Z.deg) o.sort((a, b) => Z.tones[a][0] - Z.tones[b][0]); for (const i of o) { if (me !== run) return; hit(i); await new Promise(r => setTimeout(r, Z.slide ? 2600 : o.length > 24 ? 150 : 320)); } if (me === run && !Z.slide && Z.tones.at(-1)[0] < Z.P) SND.note(base * 2 ** ((turn + Z.P) / 1200)); };
-$('ch').onclick = () => { const Z = ALL[now], n = Z.tones.length; if (Z.slide) return Z.tones.forEach((_, i) => hit(i)); Z.tones.forEach((t, i) => SND.note(base * 2 ** ((turn + t[0]) / 1200), 'string', Math.min(.5, 2.2 / n), i * .02)); };
-$('up').onclick = () => { const Z = ALL[now], k = Z.tones.map(t => t[0]).filter(x => x > 0), s = Math.min(...k); turn = turn > 1000 ? 0 : turn + (Number.isFinite(s) ? s : 100); $('big').style.transition = 'transform .5s'; $('big').style.transform = `rotate(${(turn / 1200 * 360).toFixed(1)}deg)`; $('go').click(); setTimeout(() => { $('big').style.transform = ''; }, 5000); };
-$('nx').onclick = () => show((now + 1) % ALL.length);
-function list() {
-  $('n').textContent = ALL.length; const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { draw(e.target, ALL[+e.target.dataset.z], 1); io.unobserve(e.target); } }), { rootMargin: '300px' }); const G = new Map(); ALL.forEach((z, i) => { if (!G.has(z.g)) G.set(z.g, []); G.get(z.g).push(i); }); $('all').replaceChildren();
-  for (const [g, L] of G) { const h = document.createElement('h2'), d = document.createElement('div'); h.textContent = g; d.className = 'zs'; for (const i of L) { const b = document.createElement('button'), s = el('svg', { viewBox: '-300 -300 600 600' }), t = document.createElement('span'); s.dataset.z = i; t.textContent = ALL[i].n; b.append(s, t); b.onclick = () => { SND.on(); show(i, 1); }; d.append(b); io.observe(s); } $('all').append(h, d); }
-}
-show(0); list();
-const WORD = { 'Hours': 'A raga, a dastgah, a maqam or a gamelan mode, each with its own hour of the day.', 'Greek genera': 'A tuning of the Greek tetrachord, doubled into an octave.', 'European historical tunings': 'A way of tuning keyboards in Europe.', 'Erv Wilson and Harry Partch': 'Built from a few odd numbers, by the methods of Harry Partch and Erv Wilson.', 'World microtonal': 'From the shelf of tunings around the world.', 'Xenharmonikon shelf': 'After an article in the journal Xenharmonikon.', 'Hyperchromatica': 'After Kyle Gann.', 'Ernest McClain': 'A number from an old book, read as string lengths by Ernest McClain.', 'Songs': 'The notes of one tune, set out as a circle.', 'Tarot': 'A tuning used by the school’s tarot deck.' };
-fetch('tunings.json').then(r => r.json()).then(D => { const seen = new Set(); ALL = ALL.concat(D.filter(d => { const k = d[0] + d[1]; if (seen.has(k)) return false; seen.add(k); return true; }).map(([n, g, tones, P]) => ({ n, g, tones, P, col: g === 'Erv Wilson and Harry Partch' ? tones.map(t => pcol(t[1])) : null, about: `${WORD[g] || ''} ${tones.length} notes.` + (P !== 1200 ? ' Here one trip around is an octave and a fifth, not an octave.' : '') }))); list(); });
-</script>
+
 <script src="../plain.js"></script>
 <script src="prints.js"></script>
+<script src="wheels.js"></script>
 </body>
 </html>

@@ -30,8 +30,8 @@ plate({ id: 'man', img: 'man', vb: [119, 155, 861.6, 1157], t: 'Ten tone zodiacs
   by: 'Engraving from Athanasius Kircher, Musurgia universalis, volume 2, Rome, 1650, page 402. The tone zodiacs are after Joscelyn Godwin, Harmonies of Heaven and Earth, 1987, and The Harmony of the Spheres, 1993.', ia: 'chepfl-lipr-AXC19_02',
   make(T) { let z = 0; const lab = []; const play = i => { const n = TZ[z][1].split(' ')[i].split('/'); n.forEach(x => N(eq(pc(x)), 'string', .55 / Math.sqrt(n.length))); T.say(SG[i] + ' is ' + n.join(' and ') + ' for ' + TZ[z][0]); T.fx(`M530 728L${SX[i][0]} ${SX[i][1]}`, INK[i % 4], 6); };
     const go = SX.map(([x, y], i) => T.spot('circle', { cx: x, cy: y, r: 48 }, SG[i], play, INK[i % 4]));
-    SX.forEach(([x, y]) => { const g = el('g', { class: 'bd' }, T.s), X = 530 + (x - 530) * 1.2, Y = 728 + (y - 728) * 1.17; el('ellipse', { cx: X, cy: Y, rx: 33, ry: 24, fill: '#111' }, g); lab.push(el('text', { x: X, y: Y + 9 }, g)); });
-    const set = i => { z = i; TZ[i][1].split(' ').forEach((n, j) => { lab[j].textContent = n; lab[j].style.fontSize = n.length > 2 ? '22px' : ''; }); T.say(TZ[i][0] + ', ' + TZ[i][2]); };
+    SX.forEach(([x, y]) => { const g = el('g', { class: 'bd' }, T.s), X = 530 + (x - 530) * 1.2, Y = 728 + (y - 728) * 1.17; lab.push(el('text', { x: X, y: Y + 12, class: 'nt' }, g)); });
+    const set = i => { z = i; TZ[i][1].split(' ').forEach((n, j) => { lab[j].textContent = n; lab[j].style.fontSize = n.length > 2 ? '32px' : ''; }); T.say(TZ[i][0] + ', ' + TZ[i][2]); };
     TZ.forEach((t, i) => { const b = T.key(t[0], () => { set(i); seq(go, 330); }, 1); if (!i) b.classList.add('sel'); });
     ['Fire', 'Earth', 'Air', 'Water'].forEach((n, e) => T.key(n, () => { const L = [e, e + 4, e + 8]; L.forEach(i => go[i]()); T.fx('M' + L.map(i => SX[i].join(' ')).join('L') + 'z', INK[e], 9, 1800); T.say(n + ' for ' + TZ[z][0] + ': ' + L.map(i => TZ[z][1].split(' ')[i].replace('/', ' and ')).join(', ')); })); set(0); T.say('Ptolemy, about 150 AD. Tap a sign.'); } });
 

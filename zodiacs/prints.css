@@ -4,4 +4,10 @@
 .pl .fx{pointer-events:none;fill:none;stroke-linecap:round;mix-blend-mode:multiply}.pl .bd{pointer-events:none}.pl .bd text{font:700 30px "Times New Roman",Times,serif;text-anchor:middle;fill:#fff}.pl .bd circle{fill:#111}
 .strip{overflow-x:auto}.strip .pl{width:max(100%,820px);max-width:none}
 .say{min-height:1.4em;font-weight:700}.cr{color:#333}.keys button.sel{background:#111;color:#fff}
-@media(prefers-reduced-motion:reduce){.pl .h.on{animation-duration:.5s}}
+@media(prefers-reduced-motion:reduce){.pl .h.on{animation-duration:.5s}}/*eng*/
+@font-face{font-family:Fell;src:url(fonts/fell-rm.woff2) format("woff2");font-display:swap}@font-face{font-family:Fell;font-style:italic;src:url(fonts/fell-it.woff2) format("woff2");font-display:swap}@font-face{font-family:FellSC;src:url(fonts/fell-sc.woff2) format("woff2");font-display:swap}
+.eng{overflow:hidden}.eng svg{width:min(100%,92vh);max-height:none!important;height:auto;-webkit-user-select:none;user-select:none;touch-action:manipulation}.eng text,.fell{font-family:Fell,"Times New Roman",serif}.eng .sg{font-family:"Times New Roman","Segoe UI Symbol","Apple Symbols","Noto Sans Symbols 2",serif}.eng .sc{font-family:FellSC,Fell,serif}.eng .it{font-style:italic}
+.ray,.seg{cursor:pointer;outline:none}.seg{fill:#f4511e;fill-opacity:0}.ray text{pointer-events:none}@media(hover:hover){.ray:hover .fl{fill:#ffd23c}.seg:hover{fill-opacity:.25}}.ray:focus-visible .fl{stroke-width:4}.seg:focus-visible{fill-opacity:.35}
+.ray.lit .fl{animation:rl 1.3s ease-out}@keyframes rl{0%{fill:#ff3d00}60%{fill:#ffc21a}}.seg.lit{animation:sl 1.3s ease-out}@keyframes sl{0%{fill-opacity:.95}100%{fill-opacity:0}}
+.zs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin:0 0 20px}.zs button{background:none;border:0;padding:6px 4px;font:inherit;font-size:16px;line-height:1.2;color:#0000ee;text-decoration:underline}.zs button:hover{background:#fff}.zs svg{display:block;width:100%;height:auto;margin-bottom:4px}
+.pl .bd .nt{font:italic 42px Fell,"Times New Roman",serif;fill:#a3160c;stroke:#dde0e0;stroke-width:9px;paint-order:stroke;stroke-linejoin:round}
