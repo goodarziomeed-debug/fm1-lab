@@ -220,7 +220,7 @@ if (framed) document.querySelectorAll('[data-top]').forEach(a => { a.target = '_
 const vid = (f, t) => `<button data-v="${f}" data-t="${t}">${t}</button>`;
 fetch(FIELD + 'v/list.json').then(r => r.json()).then(L => {
   const G = [['Short films', L.filter(x => x.k === 'film')], ['Great teachers', L.filter(x => /^l/.test(x.f))], ['Pandit Pran Nath', L.filter(x => /^p/.test(x.f))], ['Hazrat Inayat Khan', L.filter(x => /^i/.test(x.f))]].map(([n, a]) => [n, a.map(x => [FIELD + 'v/' + x.f, x.t.replace(/^(Pandit Pran Nath|Hazrat Inayat Khan): /, '')])]);
-  G.push(['Public service announcements', [['../lute/psa.mp4', 'The lute book'], ...['wild|Wild instruments', 'spin|Spin, and drift', 'real|Record real life'].map(s => [FIELD + 'psa/' + s.split('|')[0] + '.mp4', s.split('|')[1]]), ...[...SC, ...AD].map(([i, t]) => [FIELD + `psa/${i}.mp4`, t])]]);
+  G.push(['Public service announcements', [['../zodiacs/psa.mp4', 'The tonal zodiacs'], ['../lute/psa.mp4', 'The lute book'], ...['wild|Wild instruments', 'spin|Spin, and drift', 'real|Record real life'].map(s => [FIELD + 'psa/' + s.split('|')[0] + '.mp4', s.split('|')[1]]), ...[...SC, ...AD].map(([i, t]) => [FIELD + `psa/${i}.mp4`, t])]]);
   $('film').innerHTML = G.map(([n, a], i) => `<details${i ? '' : ' open'}><summary>${n} <small>${a.length}</small></summary><div class="grid">${a.map(x => vid(x[0], x[1].replace(/"/g, '&quot;'))).join('')}</div></details>`).join('');
 }).catch(() => { $('film').innerHTML = '<p>The films did not load. Please reload the page.</p>'; });
 const dlg = $('dlg'), dv = $('dv');
