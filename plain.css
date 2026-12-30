@@ -1,0 +1,24 @@
+/* The plain look shared by every page: pale blue-grey, Times, blue links, big pictures on grey paper */
+:root{color-scheme:light;--bg:#c4cfd2;--paper:linear-gradient(165deg,#dcdddd,#c9caca 45%,#a4a7a8)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:8px;color:#000;background:var(--bg);font:18px/1.35 "Times New Roman",Times,serif;overflow-x:clip}
+h1{font-size:36px;line-height:1.15;text-align:center;margin:24px 0 8px}h2{font-size:27px;line-height:1.2;margin:44px 0 8px}h3{font-size:21px;margin:24px 0 6px}
+p{margin:0 0 12px;max-width:44em}.sub{text-align:center;margin:0 auto 20px}.wide{max-width:none}
+a{color:#0000ee}a:visited{color:#551a8b}a:active{color:#e00}a:hover{background-color:#fff}
+button,select{font:inherit;color:#000;min-height:44px;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #000;outline-offset:2px}
+.pic{display:block;margin-bottom:6px;background:var(--paper)!important}
+.pic img,.pic svg,.pic canvas{display:block;margin:0 auto;max-width:100%;height:auto;max-height:max(520px,88vh);width:auto}
+.pic.full img{width:100%;max-height:none}
+.work{margin:0 0 40px;min-width:0}.work p{margin:4px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:34px 16px}.two .work{margin:0}.two .pic{aspect-ratio:1;display:grid;place-items:center;overflow:hidden}.two .pic img{max-height:100%;height:100%;width:100%;object-fit:contain}
+ul{list-style:none;margin:0 0 12px;padding:0}li{padding:5px 0}ol{margin:0 0 12px;padding-left:1.4em;max-width:44em}
+.row{line-height:1.8;max-width:none}
+dl{margin:0 0 14px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px}dt{font-weight:700}dd{margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.jack{flex:none;width:64px;height:64px;min-height:0;padding:0;border-radius:50%;border:10px solid var(--c,#f4511e);background:#222;color:#fff;font:700 13px/1 "Times New Roman",Times,serif;box-shadow:0 2px 3px #0006;-webkit-user-select:none;user-select:none}
+.jack.on{background:#fff;color:#000}.jack:hover{background:#000}.jack.on:hover{background:#fff}
+@media(pointer:coarse){li{padding:9px 0}.row{line-height:2.4}}
+@media(max-width:520px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
+footer{border-top:1px solid #8b989c;margin-top:44px;padding:16px 0 50px}

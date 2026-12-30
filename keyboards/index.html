@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microtonal keyboards</title>
+<meta name="description" content="Playable diagrams of microtonal keyboards, from Vicentino to Partch.">
+<meta property="og:title" content="Microtonal keyboards">
+<meta name="theme-color" content="#c4cfd2">
+<link rel="stylesheet" href="../plain.css">
+<style>.kb{overflow-x:auto;padding:14px 0}.kb svg{max-height:none!important;width:100%!important;max-width:1500px!important;-webkit-user-select:none;user-select:none;touch-action:pan-x pan-y;cursor:pointer}</style>
+</head>
+<body>
+<h1>Microtonal keyboards</h1>
+<p class="sub"><span id="n"></span> diagrams. Tap or slide to play.</p>
+<div id="all"></div>
+<h2>Not drawn here</h2>
+<p>No page has them all. These are missing because their exact key positions need a better source than I could check: General Thompson’s enharmonic organ, Henry Ward Poole’s keyboard, Colin Brown’s voice harmonium, Shohé Tanaka’s enharmonium, and the Tonal Plexus with its 1,266 keys.</p>
+<footer><p class="row"><a href="../zodiacs/">Tonal zodiacs</a> - <a href="../keyboards/">Microtonal keyboards</a> - <a href="../color/">Color and sound</a> - <a href="../school/">The plein air school</a> - <a href="../tuner/">The tuner</a> - <a href="../menu/">Protein Monochord</a></p></footer>
+<script>
+const NS = 'http://www.w3.org/2000/svg', C = ['#f4511e', '#2e7d4f', '#2f78c2', '#a01c1c', '#7f898f'], cut = r => 1200 * Math.log2(r), P43 = [[0, "1/1"], [21.51, "81/80"], [53.27, "33/32"], [84.47, "21/20"], [111.73, "16/15"], [150.64, "12/11"], [165.0, "11/10"], [182.4, "10/9"], [203.91, "9/8"], [231.17, "8/7"], [266.87, "7/6"], [294.13, "32/27"], [315.64, "6/5"], [347.41, "11/9"], [386.31, "5/4"], [417.51, "14/11"], [435.08, "9/7"], [470.78, "21/16"], [498.04, "4/3"], [519.55, "27/20"], [551.32, "11/8"], [582.51, "7/5"], [617.49, "10/7"], [648.68, "16/11"], [680.45, "40/27"], [701.96, "3/2"], [729.22, "32/21"], [764.92, "14/9"], [782.49, "11/7"], [813.69, "8/5"], [852.59, "18/11"], [884.36, "5/3"], [905.87, "27/16"], [933.13, "12/7"], [968.83, "7/4"], [996.09, "16/9"], [1017.6, "9/5"], [1035.0, "20/11"], [1049.36, "11/6"], [1088.27, "15/8"], [1115.53, "40/21"], [1146.73, "64/33"], [1178.49, "160/81"]];
+const el = (n, a, p, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.append(e); return e; };
+// a key: outline, cents, label, fill, where the label goes
+const box = (x, y, w, h, c, l, f, ly) => ({ d: `M${x} ${y}h${w}v${h}h${-w}z`, c, l, f, tx: x + w / 2, ty: ly || y + h - 12, w });
+const W7 = [0, 2, 4, 5, 7, 9, 11], NM = 'C D E F G A B'.split(' ');
+// a piano shape. step gives the cents of each key in order, whites is the pattern of white keys
+function piano(keys, cents, lab, pat = [1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1], w = 60) { const K = [], B = []; let x = 0; for (let i = 0; i < keys; i++) { if (pat[i % pat.length]) { K.push(box(x, 0, w, 230, cents(i), lab(i), '#fbf8ef')); x += w; } else B.push(box(x - w * .3, 0, w * .6, 140, cents(i), lab(i), '#222')); } return K.concat(B); }
+// a field of hexagons. a is one step right, b is one step up and to the right
+function hexes(a, b, cols, rows, lab, tint, flat) { const K = [], s = 30, H = s * Math.sqrt(3); for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) { const k = q - Math.floor(r / 2), c = k * a + r * b, x = (k + r / 2) * H, y = -r * s * 1.5; if (c < -1300 || c > 3700) continue; const P = [...Array(6)].map((_, i) => { const t = Math.PI / 180 * (60 * i - 90); return [x + s * Math.cos(t), y + s * Math.sin(t)]; }); const u = p => flat ? [-p[1], -p[0]] : p; K.push({ d: 'M' + P.map(p => u(p).map(v => v.toFixed(1)).join(' ')).join('L') + 'z', c, l: lab(c, k, r), f: tint(c, k, r), tx: u([x, y])[0], ty: u([x, y])[1] + 5, w: 44 }); } return K; }
+const near = (v, m) => ((Math.round(v) % m) + m) % m, five = (f) => ({ t: 2 * f - 1200, s: 7 * f - 4800 });
+// names from the chain of fifths: k whole tones and r chromatic half steps
+const NAT = ['F', 'C', 'G', 'D', 'A', 'E', 'B']; const spell = n => { const i = n + 1, o = Math.floor(i / 7), a = NAT[((i % 7) + 7) % 7]; return a + (o > 0 ? '♯'.repeat(o) : '♭'.repeat(-o)); };
+const bos = (f, cols = 12, rows = 7) => { const { t, s } = five(f); return hexes(t, s, cols, rows, (c, k, r) => { const n = 2 * k + 7 * (r - 2); return spell(n).replace(/♯♯♯+|♭♭♭+/, m => m[0] + ['', '', '', '³', '⁴', '⁵', '⁶', '⁷', '⁸'][m.length]); }, (c, k, r) => { const n = 2 * k + 7 * (r - 2), o = Math.floor((n + 1) / 7); return o === 0 ? '#fbf8ef' : o === 1 ? '#222' : o === -1 ? '#a9c8e8' : o === 2 ? '#e9a48c' : o === -2 ? '#b7d6b8' : '#cfd2d2'; }).map(k => ({ ...k, c: k.c - 2 * s })); };
+const semi = c => ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'][near(c / 100, 12)], bw = c => [1, 3, 6, 8, 10].includes(near(c / 100, 12)) ? '#222' : '#fbf8ef';
+const LIM = [[1, 1], [9, 8], [5, 4], [11, 8], [3, 2], [7, 4]], red = (a, b) => { while (a / b >= 2) b *= 2; while (a / b < 1) a *= 2; const g = (x, y) => y ? g(y, x % y) : x, d = g(a, b); return [a / d, b / d]; };
+const rj = (n3, n5) => red(3 ** Math.max(n3, 0) * 5 ** Math.max(n5, 0), 3 ** Math.max(-n3, 0) * 5 ** Math.max(-n5, 0));
+const st = 1200 / 31;
+function split19() { const K = [], B = [], s = 1200 / 19, wh = [0, 3, 6, 8, 11, 14, 17]; for (let o = 0; o < 2; o++) wh.forEach((n, i) => { const x = (o * 7 + i) * 74, c = o * 1200; K.push(box(x, 0, 74, 250, c + n * s, NM[i], '#fbf8ef')); if (i === 2 || i === 6) B.push(box(x + 60, 0, 28, 120, c + (n + 1) * s, i === 2 ? 'E♯' : 'B♯', '#222', 110)); else { B.push(box(x + 52, 78, 44, 76, c + (n + 1) * s, NM[i] + '♯', '#222')); B.push(box(x + 52, 0, 44, 76, c + (n + 2) * s, NM[(i + 1) % 7] + '♭', '#8a5a34')); } }); return K.concat(B); }
+function vicentino() { const K = [], wh = [0, 5, 10, 13, 18, 23, 28]; for (const [m, y] of [[0, 300], [1, 0]]) { const B = []; for (let o = 0; o < 2; o++) wh.forEach((n, i) => { const x = (o * 7 + i) * 74, c = o * 1200 + m * st; K.push(box(x, y, 74, 270, c + n * st, NM[i] + (m ? '·' : ''), m ? '#efe2c4' : '#fbf8ef')); const has = i !== 2 && i !== 6; if (has) B.push(box(x + 52, y + 84, 44, 80, c + (n + 2) * st, NM[i] + '♯' + (m ? '·' : ''), '#222')); if (!m && has) B.push(box(x + 52, y, 44, 82, c + (n + 3) * st, NM[(i + 1) % 7] + '♭', '#8a5a34')); if (!m && !has) B.push(box(x + 58, y, 32, 120, c + (n + (2)) * st, NM[i] + '♯', '#8a5a34', y + 108)); }); K.push(...B); } return K; }
+const BPP = [1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1].slice(0, 13);
+const L = [
+ ['The ordinary keyboard', '12 notes. Everything below is an answer to this one: five black keys must each serve as two notes.', () => piano(25, i => i * 100, i => semi(i * 100)), 1],
+ ['Split keys', 'The cembalo cromatico, Italy, around 1600. Every black key is cut in two, so C sharp and D flat are different notes, and there are new keys between E and F and between B and C. That makes 19 to the octave, shown here in 19 equal steps.', split19],
+ ['Vicentino’s archicembalo', 'Nicola Vicentino, 1555. Two manuals, one over the other. The upper manual repeats the lower, raised by a very small step, the diesis. His instrument had 36 keys to the octave. These are the 31 that make a full circle.', vicentino],
+ ['Bosanquet’s generalized keyboard, 53 notes', 'R. H. M. Bosanquet, 1870s, for a harmonium in 53 equal steps. Move right for a whole tone and up for a half step. Every key and every chord has the same shape. White keys are the naturals.', () => bos(31 * 1200 / 53, 12, 9)],
+ ['Fokker’s organ, 31 notes', 'Adriaan Fokker had an organ built in Haarlem in 1950 with 31 equal steps, after an idea of Christiaan Huygens. This is the same generalized pattern set to 31. The real console staggers its keys in its own way.', () => bos(18 * 1200 / 31, 12, 7)],
+ ['Bosanquet and Wilson, 17 notes', 'Erv Wilson turned Bosanquet’s plan into hexagons and showed that it fits any tuning made of a chain of fifths. In 17, sharps are high and flats are low.', () => bos(10 * 1200 / 17, 12, 7)],
+ ['Bosanquet and Wilson, 19 notes', 'The same keys and the same fingering in 19 equal steps.', () => bos(11 * 1200 / 19, 12, 7)],
+ ['Bosanquet and Wilson, 22 notes', 'In 22 the sharps climb far above the flats, but the shape under your hand does not change.', () => bos(13 * 1200 / 22, 12, 7)],
+ ['Bosanquet and Wilson, 41 notes', 'Almost pure fifths.', () => bos(24 * 1200 / 41, 12, 8)],
+ ['Pythagorean hexagons', 'The same field with pure fifths, 3 to 2. The chain never closes, so no two keys are ever the same note.', () => bos(cut(3 / 2), 12, 8)],
+ ['Quarter-comma meantone hexagons', 'The same field with fifths made slightly narrow, so that every major third is pure.', () => bos(300 * Math.log2(5), 12, 7)],
+ ['Quarter-tone piano', 'Two ordinary keyboards. The back one is tuned a quarter tone higher. Ivan Wyschnegradsky, Alois Hába and others had pianos built on this idea in the 1920s.', () => piano(20, i => i * 100, i => semi(i * 100)).map(k => ({ ...k, d: k.d.replace(/^M(-?[\d.]+) (-?[\d.]+)/, (m, a, b) => `M${a} ${+b + 250}`), ty: k.ty + 250 })).concat(piano(20, i => i * 100 + 50, i => semi(i * 100) + '+').map(k => ({ ...k, f: k.f === '#222' ? '#5a3a24' : '#efe2c4' })))],
+ ['Carrillo’s third-tone piano', 'Julián Carrillo patented a set of pianos that look ordinary, but whose neighboring keys are only a fraction of a tone apart. In this one each key is a third of a tone, so an octave takes 18 keys.', () => piano(37, i => i * 200 / 3, i => String(i % 18), undefined, 52)],
+ ['Carrillo’s sixteenth-tone piano', 'The finest of the set. 96 keys make one octave. Slide across it and it is almost a siren.', () => piano(97, i => i * 12.5, i => i % 8 ? '' : String(i), undefined, 24)],
+ ['Partch’s Chromelodeon', 'Harry Partch retuned a reed organ so that its keys run through all 43 notes of his scale. What looks like three and a half octaves is one. Omeed has built two replicas.', () => piano(44, i => i < 43 ? P43[i][0] : 1200, i => i < 43 ? P43[i][1] : '2/1', undefined, 50)],
+ ['Partch’s diamond marimba', '36 bars. Slide up one diagonal for an otonality, the bright chord, and along the other for a utonality, the dark one.', () => LIM.flatMap((u, i) => LIM.map((o, j) => { const [a, b] = red(o[0] * u[1], o[1] * u[0]), x = (j - i) * 62, y = -(i + j) * 40 + i * 0; return { d: `M${x} ${y - 38}L${x + 58} ${y}L${x} ${y + 38}L${x - 58} ${y}z`, c: cut(a / b), l: a + '/' + b, f: C[(i + j) % 5], tx: x, ty: y + 6, w: 60, k: 'wood', wt: 1 }; }))],
+ ['Euler’s lattice', 'Leonhard Euler drew this net in 1739. Move right for a pure fifth and up for a pure third. Every triangle is a chord. All notes are folded into one octave.', () => { const K = []; for (let y = -2; y <= 2; y++) for (let x = -4; x <= 4; x++) { const [a, b] = rj(x, y), X = x * 84 + y * 42, Y = -y * 73; K.push({ d: `M${X - 36} ${Y}a36 36 0 1 0 72 0a36 36 0 1 0 -72 0z`, c: cut(a / b), l: a + '/' + b, f: x || y ? '#fbf8ef' : '#f4b59f', tx: X, ty: Y + 5, w: a > 99 || b > 99 ? 52 : 60 }); } return K; }],
+ ['Bohlen and Pierce', '13 steps to an octave and a fifth. There is no octave here. The nine white keys are one mode of the scale.', () => piano(27, i => i * cut(3) / 13, i => String(i % 13), [1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1])],
+ ['Jankó’s keyboard', 'Paul von Jankó, 1882. Rows of whole tones. Any scale has the same fingering in every key.', () => hexes(200, 100, 14, 6, semi, bw)],
+ ['Wicki and Hayden', 'Kaspar Wicki, 1896, for concertinas, and Brian Hayden later on his own. Right is a whole tone, up to the right a fifth, up to the left a fourth. Shown in 31 equal steps.', () => hexes(5 * st, 18 * st, 9, 5, c => String(near(c / st, 31)), c => [0, 5, 10, 13, 18, 23, 28].includes(near(c / st, 31)) ? '#fbf8ef' : '#a9c8e8')],
+ ['The harmonic table', 'Straight up is a fifth. Up to the right is a major third, up to the left a minor third. Three keys that touch make a chord. Shown in 31 equal steps.', () => hexes(18 * st, 10 * st, 6, 11, c => String(near(c / st, 31)), c => [0, 5, 10, 13, 18, 23, 28].includes(near(c / st, 31)) ? '#fbf8ef' : '#b7d6b8', 1)],
+ ['Gerhard’s layout', 'Right is a half step. The two diagonals are the thirds, so chords are small triangles.', () => hexes(100, 400, 14, 6, semi, bw)],
+ ['Accordion, C system', 'Three rows of buttons that hold all 12 notes, with extra rows for easier fingering.', () => hexes(300, 100, 11, 5, semi, bw)],
+ ['Accordion, B system', 'The mirror of the C system, used for the Russian bayan.', () => hexes(300, 200, 11, 5, semi, bw)]
+];
+const A = document.getElementById('all'); document.getElementById('n').textContent = L.length;
+L.forEach(([n, t, make, skip], i) => { const K = make(), d = document.createElement('div'); d.className = 'work'; const s = el('svg', { role: 'group', 'aria-label': n }), xs = [], ys = [];
+  K.forEach(k => { let x = 0, y = 0; k.d.replace(/([MLhv])(-?[\d.]+)(?: (-?[\d.]+))?/g, (m, c, a, b) => { if (c === 'M' || c === 'L') { x = +a; y = +b; } else if (c === 'h') x += +a; else y += +a; xs.push(x); ys.push(y); }); if (k.d.includes('a36')) { xs.push(x + 72); ys.push(y - 36, y + 36); } });
+  const x0 = Math.min(...xs) - 16, y0 = Math.min(...ys) - 16, w = Math.max(...xs) - x0 + 16, h = Math.max(...ys) - y0 + 16; s.setAttribute('viewBox', [x0, y0, w, h].join(' ')); s.style.minWidth = Math.min(w, w > 1500 ? 1500 : 760) + 'px';
+  K.forEach((k, j) => { const g = el('g', { 'data-j': j }, s); el('path', { d: k.d, fill: k.f, stroke: '#222', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g); if (k.l) { const z = Math.min(19, Math.max(8, k.w * 1.55 / Math.max(2, k.l.length))); el('text', { x: k.tx, y: k.ty, 'text-anchor': 'middle', 'font-size': z.toFixed(1), 'font-weight': 700, fill: k.f === '#222' || k.f === '#8a5a34' || k.f === '#5a3a24' || k.wt ? '#fff' : '#000', 'pointer-events': 'none' }, g, k.l); } });
+  const lowest = Math.min(...K.map(k => k.c)), off = lowest < -700 ? 1200 : 0; let last = -1; const at = e => { const q = document.elementFromPoint(e.clientX, e.clientY), g = q && q.closest('[data-j]'); return g && s.contains(g) ? +g.dataset.j : -1; };
+  const play = j => { if (j < 0 || j === last) return; last = j; const k = K[j], p = s.querySelector(`[data-j="${j}"] path`); SND.note(174.6 * 2 ** ((k.c + off) / 1200), k.k || 'string', .55); p.style.fill = '#ffe45c'; setTimeout(() => { p.style.fill = ''; }, 260); }; let down = 0;
+  s.addEventListener('pointerdown', e => { down = 1; last = -1; play(at(e)); }); s.addEventListener('pointermove', e => { if (down && e.pointerType === 'mouse') play(at(e)); }); addEventListener('pointerup', () => { down = 0; });
+  const b = document.createElement('div'); b.className = 'pic kb'; b.append(s); const h2 = document.createElement('h2'), p = document.createElement('p'), r = document.createElement('div'), up = document.createElement('button'); h2.textContent = n; h2.style.marginTop = '0'; p.textContent = t; r.className = 'keys'; up.textContent = 'Play an octave'; r.append(up);
+  up.onclick = async () => { const seen = new Set(), base = Math.min(...K.map(k => Math.abs(k.c))), top = n.startsWith('Bohlen') ? 1903 : 1201, o = K.map((k, j) => [k.c, j]).filter(([c]) => c >= base - 1 && c <= base + top).sort((a, b) => a[0] - b[0]).filter(([c]) => { const q = Math.round(c / 3); if (seen.has(q)) return false; seen.add(q); return true; }); const step = o.length > 60 ? 45 : o.length > 26 ? 110 : 230; for (const [, j] of o) { last = -1; play(j); await new Promise(z => setTimeout(z, step)); } };
+  d.append(h2, b, p, r); A.append(d); });
+</script>
+<script src="../plain.js"></script>
+</body>
+</html>

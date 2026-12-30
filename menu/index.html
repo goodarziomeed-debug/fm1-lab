@@ -98,7 +98,7 @@ details,footer{border-color:var(--ink)}
   <header class="intro">
     <p>Robert Fludd drew the whole world as one string: earth at one end, the sun in the middle, heaven at the other, and a hand from a cloud to tune it. Pluck it, tap the hand to change the key, or follow a cord.</p>
     <h2><a data-o="walk">Walk in the open field</a></h2>
-    <div class="acts"><a href="../lute/" data-top>Learn the lute book</a><a href="../flute/" data-top>Make a flute</a><a href="../tuner/" data-top>Open the tuner</a><a href="../omeed/">About Omeed</a></div>
+    <div class="acts"><a href="../lute/" data-top>Learn the lute book</a><a href="../flute/" data-top>Make a flute</a><a href="../tuner/" data-top>Open the tuner</a><a href="../omeed/">About Omeed</a><a href="../music/">Music by Omeed</a></div>
   </header>
 </div>
 <main class="rest" id="rest">
@@ -113,11 +113,12 @@ details,footer{border-color:var(--ink)}
     </section>
 
     <section class="sec" id="instruments" data-n="e" data-y="472" data-t="Instruments">
-      <header><h2>Instruments</h2><p>Open one and play it straight away. Each has building plans too.</p></header>
+      <header><h2>Instruments</h2><p>Each one has its own page. You can play it from there, or build it.</p></header>
       <div class="fl" data-plate="organ"><div class="idea"><b>What Fludd meant</b><p>An organ with no player. Falling water turns a wheel, the wheel turns a barrel, and the pins on the barrel open the pipes. Nature does the work, and art arranges it.</p></div></div>
       <div class="txt">
       
       <ul class="rows"><li><a class="main" href="../flute/" data-top>Microtonal flute maker<small>Choose any scale, hear it, and download files to 3D print your own</small></a></li></ul>
+      <ul class="rows"><li><a class="main" href="../instruments/">Pictures of all of them</a></li></ul>
       <ul class="rows" id="inst"></ul>
       <div class="gap"><h3>Wild instruments</h3><div class="grid" id="wild"></div></div>
       <div class="gap"><h3>Played by the wind</h3><div class="grid" id="wind"></div></div>
@@ -148,7 +149,7 @@ details,footer{border-color:var(--ink)}
       <div class="fl" data-plate="wheel"><div class="idea"><b>What Fludd meant</b><p>Art is the ape of nature: it copies what nature does. So an ape sits in the middle of eleven arts, from arithmetic to music, and points to them like a teacher.</p></div></div>
       <div class="txt">
       
-      <ul class="rows"><li><a class="main" href="https://proteinmonochord.net/?plein-air" data-top>Go to the school</a></li><li><a class="main" href="https://proteinmonochord.net/?plein-air&join" data-top>Join a class with friends</a></li></ul>
+      <ul class="rows"><li><a class="main" href="../school/">How the school teaches</a></li><li><a class="main" href="https://proteinmonochord.net/?plein-air" data-top>Go to the school<small>Into the Vermont woods</small></a></li><li><a class="main" href="https://proteinmonochord.net/?plein-air&join" data-top>Join a class with friends</a></li></ul>
     </div>
     </section>
 
@@ -171,7 +172,7 @@ details,footer{border-color:var(--ink)}
       <div class="fl" data-plate="temple"><div class="idea"><b>What Fludd meant</b><p>All of music as one building you can walk around and remember. Each part teaches something: the smithy shows how the intervals were found, the columns hold the scale, the grid counts time.</p></div></div>
       <div class="txt">
       
-      <ul class="rows"><li><a class="main" href="../tuner/" data-top>The tuner<small>It listens to you play, on Fludd’s own monochord</small></a></li><li><a class="main" href="../demo.html" data-top>Play the FM-1 demo<small>In your browser</small></a></li><li><a class="main" href="../tunings.html" data-top>The tuning library</a></li><li><a class="main" href="../" data-top>FM-1 LAB<small>Firmware for the M-VAVE FM-1, free and experimental</small></a></li><li><a class="main" href="../band.html" data-top>The whole band<small>Connect your instruments to the field</small></a></li></ul>
+      <ul class="rows"><li><a class="main" href="../tuner/" data-top>The tuner<small>It listens to you play, on Fludd’s own monochord</small></a></li><li><a class="main" href="../demo.html" data-top>Play the FM-1 demo<small>In your browser</small></a></li><li><a class="main" href="../zodiacs/">Tonal zodiacs<small>Every tuning as a circle you can play</small></a></li><li><a class="main" href="../keyboards/">Microtonal keyboards<small>From Vicentino to Partch</small></a></li><li><a class="main" href="../color/">Color and sound<small>Goethe and Annie Besant</small></a></li><li><a class="main" href="../tunings.html" data-top>The tuning library</a></li><li><a class="main" href="../" data-top>FM-1 LAB<small>Firmware for the M-VAVE FM-1, free and experimental</small></a></li><li><a class="main" href="../band.html" data-top>The whole band<small>Connect your instruments to the field</small></a></li></ul>
     </div>
     </section>
 
@@ -194,9 +195,9 @@ details,footer{border-color:var(--ink)}
 <script>
 'use strict';
 const $ = i => document.getElementById(i), FIELD = '../field/', framed = self !== top, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const row = (o, t, s, v, plans) => `<li><a class="main" data-o="${o}">${t}${s ? `<small>${s}</small>` : ''}</a>${v ? `<button class="side" data-v="../field/psa/${v}.mp4" data-t="${t}" aria-label="Watch the film about ${t}">Watch</button>` : ''}${plans ? `<a class="side" href="${FIELD}?plans=${plans}" aria-label="Building plans for ${t}">Plans</a>` : ''}</li>`;
+const row = (o, t, s, v, plans) => `<li><a class="main" ${plans ? `href="../instruments/${o}/"` : `data-o="${o}"`}>${t}${s ? `<small>${s}</small>` : ''}</a>${v ? `<button class="side" data-v="../field/psa/${v}.mp4" data-t="${t}" aria-label="Watch the film about ${t}">Watch</button>` : ''}${plans ? `<a class="side" data-o="${o}" aria-label="Play ${t}">Play</a><a class="side" href="${FIELD}?plans=${plans}" aria-label="Building plans for ${t}">Plans</a>` : ''}</li>`;
 $('inst').innerHTML = [['maple', 'Saba Maple', 'Four sets of strings in one maple box'], ['santoor', 'Santoor', '72 strings, played with two light mallets'], ['hurdy', 'Hurdy-gurdy', 'A rosined wheel rubs eight strings, and 24 more ring along'], ['stone', 'Stone', 'It stays outside, with sliding bridges and a wind harp'], ['metal', 'Metal', 'A kit you put together with three wrenches'], ['nomex', 'Nomex', 'The drawer box with a light spruce and honeycomb top'], ['solar', 'Solar', 'An electronic one that runs on the sun'], ['diy', 'DIY', 'Paper and card, from things around the house'], ['pedals', 'Protein Pedals', 'Wind, rain and sun turn the knobs'], ['rec', 'Field-8 Recorder', 'Eight tracks, on sunlight']].map(([i, t, s]) => row(i, t, s, '', i)).join('');
-const cell = a => a.map(([i, t]) => `<a data-o="wild-${i}">${t}</a>`).join('');
+const cell = a => a.map(([i, t]) => `<a href="../instruments/${i}/">${t}</a>`).join('');
 $('wild').innerHTML = cell([['drums', 'Frame drums'], ['marimba', 'Stick marimba'], ['jars', 'Water jars'], ['logs', 'Log drums'], ['gongs', 'Undertone gongs'], ['stones', 'Ringing stones'], ['rattles', 'Rattles and rain'], ['diamond', 'Diamond marimba'], ['twelfths', 'Twelfth chimes'], ['bowls', 'Glass bowls'], ['shruti', 'Shruti harp'], ['pipes', 'Overtone pipes'], ['thirtyone', 'Thirty-one tubes'], ['fortythree', 'Forty-three strings'], ['noise', 'Noise boxes'], ['bow', 'Long bowed string']]);
 $('wind').innerHTML = cell([['gender', 'Wind gendèr'], ['windharp', 'Wind harp'], ['whistle', 'Wind whistle'], ['winddrum', 'Wind drum'], ['windgamelan', 'Wind gamelan'], ['windxylo', 'Wind xylophone']]);
 const SC = [['city', 'Noise boxes', 'After Luigi Russolo, 1914'], ['boxes', 'Soft boxes', 'After Morton Feldman, 1950'], ['turn', 'Sticks in the grass', 'After Earle Brown, 1952'], ['leaves', 'Toss the leaves', 'After John Cage, 1958'], ['wheel', 'Ring of drums', 'After Karlheinz Stockhausen, 1959'], ['rules', 'You make the rules', 'After Cornelius Cardew, 1963 to 1967'], ['table', 'The drawing table', 'After Iannis Xenakis, 1977']];
