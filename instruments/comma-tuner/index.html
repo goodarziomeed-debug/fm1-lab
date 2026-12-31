@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comma Tuner</title>
+<meta name="description" content="A small guitar tuner pedal for 25 tunings. Strum a chord and it shows every string at once.">
+<meta property="og:title" content="Comma Tuner">
+<meta name="theme-color" content="#c4cfd2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="../../plain.css?v=2">
+<style>
+.pic.demo{padding:18px 8px}#box{position:relative;width:min(100%,400px);margin:0 auto}.pic #box svg{width:100%;max-height:none}
+.pic #scr{position:absolute;left:16.6%;top:15.3%;width:66.8%;height:auto;max-height:none;image-rendering:pixelated;background:#000}
+#knob{cursor:pointer;touch-action:none}#knob:focus-visible,#foot:focus-visible{outline:3px solid #000}#foot{cursor:pointer}
+label{display:inline-block;margin:0 14px 10px 0}#say{min-height:1.4em}
+</style>
+</head>
+<body>
+<h1>Comma Tuner</h1>
+<div class="pic demo"><div id="box"><svg viewBox="0 0 66 121" role="group" aria-label="Comma Tuner pedal"></svg><canvas id="scr" width="128" height="64" role="img" aria-label="The tuner’s screen"></canvas></div></div>
+<p id="say" aria-live="polite">Press a button, or let it listen to your guitar.</p>
+<div class="keys"><button id="mic">Use my microphone</button><button data-s="40,45,50,55,59,64">Strum the open strings</button><button data-s="48,52,55,60,64">Strum C major</button><button data-s="45">Pluck one string</button><button id="fix">Tune the strings</button></div>
+<label>Tuning <select id="tun"></select></label><label>Built on <select id="root"></select></label>
+<p style="margin-top:10px">A small guitar tuner pedal for 25 tunings. Strum a chord and it shows every string at once.</p>
+<p>Play one note and the screen names it, says which step of the tuning it is, and shows how far off you are in cents. 100 cents is one fret. Play a chord and each string gets its own column. Thick blocks on the line are in tune.</p>
+<p>The strings in the demo are made by the page and start a little out of tune. What the screen shows comes from the pedal’s own code. Your microphone stays on your device.</p>
+<h2>What it is made of</h2>
+<dl><dt>Size</dt><dd>66 × 121 × 39 mm, a standard 125B box. About a quarter the area of Comma</dd><dt>Brain</dt><dd>Daisy Seed3, or the older Daisy Seed</dd><dt>Screen</dt><dd>1.54 inch OLED, 128 × 64 dots, SSD1309</dd><dt>Controls</dt><dd>one knob that turns and clicks, one footswitch</dd><dt>Tunings</dt><dd>12 equal, plus the same 24 as Comma</dd><dt>Hears</dt><dd>one note, or up to six strings together</dd><dt>Power</dt><dd>9 volts, center negative</dd></dl>
+<h2>How to use it</h2>
+<ul><li><b>Turn the knob</b> to change what is lit at the top of the screen.</li><li><b>Click the knob</b> to move from tuning, to the note it is built on, to concert A, 400 to 480 Hz.</li><li><b>Step on the switch</b> to tune in silence. Step again to play. The screen keeps working either way.</li></ul>
+<p>Your guitar goes straight through a switch and a wire, never through the computer. It still sounds with the power off.</p>
+<h2>Build it</h2>
+<ul><li><a href="files/Comma-Tuner-files.zip">Everything in one file: the program, the source and the plans</a></li><li><a href="files/wiring.pdf">Wiring and parts, one page</a></li><li><a href="files/drill-template.pdf">Drill template, 1:1</a></li></ul>
+<h3>Know this first</h3>
+<ul><li>Nobody has built one yet. The program compiles for the Daisy but has not run on a real board.</li><li>In a test with 660 computer-made strums, it found 93 of every 100 strings. About 1 reading in 100 was a note nobody played.</li><li>Its hardest job is a string that sits exactly on another string’s overtone, like the high E over the low E. It may leave that one off the screen. Pluck it alone.</li><li>Give the Daisy 5 volts from a regulator, never 9 straight from the plug.</li><li>Print the template at 100%. The 50 mm line must measure 50 mm. Measure your own parts before you drill.</li></ul>
+<footer><p class="row"><a href="../comma/">Comma</a> - <a href="../">All instruments</a> - <a href="../pedals/">Protein Pedals</a> - <a href="../../menu/#pedals">Protein Monochord</a></p></footer>
+<script src="../../plain.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), NOTE = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+// the pedal, in millimetres
+document.querySelector('#box svg').innerHTML = `
+<rect x="1" y="2" width="65" height="119" rx="5" fill="#0003"/><rect x="0" y="0" width="65" height="119" rx="5" fill="#a985ea"/><rect x="1.4" y="1.2" width="62.2" height="115" rx="4" fill="#cdb0ff"/>
+<rect x="8" y="16" width="49.6" height="28.6" rx="2" fill="#1c1c22"/>
+<g id="knob" tabindex="0" role="spinbutton" aria-label="Knob. Turn to change, click for the next setting"><circle cx="33" cy="58" r="8" fill="#0003"/><circle cx="32.5" cy="57" r="7.6" fill="#1b1b1f"/><circle cx="32.5" cy="57" r="5.8" fill="#e9e9ee"/><path id="mark" d="M32.5 55V51.8" stroke="#1b1b1f" stroke-width="1.3" stroke-linecap="round"/></g>
+<g fill="none" stroke-width="3.2"><path d="M12.5 116V101a20 20 0 0 1 40 0v15" stroke="#5b2a86"/><path d="M15.7 116V101a16.8 16.8 0 0 1 33.6 0v15" stroke="#e8357c"/><path d="M18.9 116V101a13.6 13.6 0 0 1 27.2 0v15" stroke="#ff8c28"/><path d="M22.1 116V101a10.4 10.4 0 0 1 20.8 0v15" stroke="#ffd23c"/></g>
+<text x="32.5" y="76" font-family="'Bagel Fat One',Georgia,serif" font-size="8.6" text-anchor="middle" fill="#1b1b1f">Comma Tuner</text>
+<g id="foot" tabindex="0" role="button" aria-label="Footswitch: mute"><circle cx="33" cy="102" r="6.6" fill="#0004"/><path d="M32.5 94.6l5.6 3.2v6.4l-5.6 3.2-5.6-3.2v-6.4z" fill="#9a9aa4"/><circle cx="32.5" cy="101" r="4.6" fill="#d9d9e0"/><circle cx="31.6" cy="100" r="2.4" fill="#fff"/></g>
+<text x="16" y="7.5" font-size="3" text-anchor="middle" fill="#1b1b1f">out</text><text x="32.5" y="7.5" font-size="3" text-anchor="middle" fill="#1b1b1f">9 volts</text><text x="49" y="7.5" font-size="3" text-anchor="middle" fill="#1b1b1f">in</text>`;
+let x, field = 0, tun = 0, root = 4, a4 = 440, muted = 0, ang = 0, ac, src, node, off = {}, mic = null;
+const g = $('scr').getContext('2d'), im = g.createImageData(128, 64);
+const paint = () => { const u = new Uint8Array(x.memory.buffer, x.draw(tun, root, field, a4, muted), 1024); for (let y = 0; y < 64; y++) for (let i = 0; i < 128; i++) { const o = (y * 128 + i) * 4, on = u[(y >> 3) * 128 + i] >> (y & 7) & 1; im.data[o] = on ? 235 : 8; im.data[o + 1] = on ? 245 : 8; im.data[o + 2] = on ? 255 : 14; im.data[o + 3] = 255; } g.putImageData(im, 0, 0); };
+const turn = d => { ang += d * 18; $('mark').setAttribute('transform', `rotate(${ang} 32.5 57)`); if (field === 0) tun = (tun + d + 25) % 25; else if (field === 1) root = (root + d + 12) % 12; else a4 = Math.max(400, Math.min(480, a4 + d)); $('tun').value = tun; $('root').value = root; paint(); };
+const click = () => { field = (field + 1) % 3; paint(); };
+// feed sound to the pedal's code at 48 kHz, whatever rate the browser uses
+let pos = 0, prev = 0, q = [];
+const feed = (b, rate) => { const st = rate / 48000; while (pos < b.length) { const i = Math.floor(pos), a = i ? b[i - 1] : prev; q.push(a + (b[i] - a) * (pos - i)); pos += st; } pos -= b.length; prev = b[b.length - 1]; while (q.length >= 480) { new Float32Array(x.memory.buffer, x.buf(), 480).set(q.splice(0, 480)); x.feed(480); } paint(); };
+const wake = () => { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); node = ac.createScriptProcessor(2048, 1, 1); node.onaudioprocess = e => feed(e.inputBuffer.getChannelData(0), ac.sampleRate); node.connect(ac.destination); } ac.resume(); };
+const strum = notes => {
+  wake(); stopMic(); if (src) { try { src.stop(); } catch (e) {} src.disconnect(); }
+  const sr = ac.sampleRate, n = sr * 4 | 0, buf = ac.createBuffer(1, n, sr), d = buf.getChannelData(0);
+  notes.forEach((m, k) => { if (!(m in off)) off[m] = (Math.random() < .5 ? -1 : 1) * (6 + Math.random() * 16); const f = 440 * 2 ** ((m + off[m] / 100 - 69) / 12), s0 = k * .012 * sr | 0;
+    for (let h = 1; h < 15 && h * f < 9000; h++) { const w = 2 * Math.PI * h * f * Math.sqrt(1 + 4e-5 * h * h) / sr, ph = h * k; let a = .16 * Math.sin(Math.PI * h * .17) / h; const c = Math.exp(-(.7 + .3 * h) / sr); for (let i = s0; i < n; i++) { d[i] += a * Math.sin(w * i + ph) * Math.min(1, (i - s0) / 90, (n - i) / 4000); a *= c; } } });
+  src = ac.createBufferSource(); src.buffer = buf; src.connect(node); const v = ac.createGain(); v.gain.value = muted ? 0 : .8; src.connect(v).connect(ac.destination); src.start(); last = notes;
+};
+let last = [40, 45, 50, 55, 59, 64];
+const stopMic = () => { if (!mic) return; mic.getTracks().forEach(t => t.stop()); mic = null; $('mic').textContent = 'Use my microphone'; $('say').textContent = 'The microphone is off.'; };
+$('mic').onclick = async () => { if (mic) return stopMic(); wake(); if (src) { try { src.stop(); } catch (e) {} }
+  try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); ac.createMediaStreamSource(mic).connect(node); $('mic').textContent = 'Stop listening'; $('say').textContent = 'Listening. Play a note or strum.'; } catch (e) { mic = null; $('say').textContent = 'The microphone did not open. Allow it in your browser, or use the strum buttons.'; } };
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { strum(b.dataset.s.split(',').map(Number)); $('say').textContent = 'These strings are a little out of tune. Press “Tune the strings”.'; });
+$('fix').onclick = () => { const lastRoot = 48 + root; last.forEach(m => { off[m] = x.near(tun, (m - lastRoot) * 100) - (m - lastRoot) * 100; }); strum(last); $('say').textContent = 'Now each string sits on its nearest step of ' + $('tun').selectedOptions[0].textContent + '.'; };
+$('tun').onchange = e => { tun = +e.target.value; field = 0; paint(); }; $('root').onchange = e => { root = +e.target.value; field = 1; paint(); };
+const K = $('knob'); let drag = null;
+K.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, m: 0 }; K.setPointerCapture(e.pointerId); });
+K.addEventListener('pointermove', e => { if (!drag) return; const d = Math.trunc((e.clientX - drag.x + drag.y - e.clientY) / 16); if (d) { turn(Math.sign(d)); drag = { x: e.clientX, y: e.clientY, m: 1 }; } });
+K.addEventListener('pointerup', () => { if (drag && !drag.m) click(); drag = null; });
+K.addEventListener('keydown', e => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); turn(d); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); click(); } });
+const foot = () => { muted ^= 1; $('say').textContent = muted ? 'Muted. The screen still hears you.' : 'Your guitar is on again.'; paint(); };
+$('foot').onclick = foot; $('foot').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); foot(); } };
+fetch('tuner.wasm').then(r => r.arrayBuffer()).then(b => WebAssembly.instantiate(b, { wasi_snapshot_preview1: new Proxy({}, { get: () => () => 0 }) })).then(r => {
+  x = r.instance.exports; x._initialize(); x.init();
+  const str = p => { const u = new Uint8Array(x.memory.buffer, p); let s = ''; for (let i = 0; u[i]; i++) s += String.fromCharCode(u[i]); return s; };
+  $('tun').innerHTML = [...Array(25)].map((_, i) => `<option value="${i}">${str(x.name(i))}</option>`).join(''); $('root').innerHTML = NOTE.map((n, i) => `<option value="${i}"${i === root ? ' selected' : ''}>${n}</option>`).join('');
+  window.__tuner = { feed, paint }; paint();
+}).catch(e => { console.error(e); $('say').textContent = 'The demo did not load. Please reload the page.'; });
+}
+</script>
+</body>
+</html>

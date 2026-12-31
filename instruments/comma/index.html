@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comma</title>
+<meta name="description" content="A guitar pedal that moves each note you play into another tuning. 24 are built in, and you can add your own.">
+<meta property="og:title" content="Comma">
+<meta name="theme-color" content="#c4cfd2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="../../plain.css?v=2">
+<style>
+.scroll{overflow-x:auto}.pic.demo{padding:18px 8px}
+.pic svg#pedal{width:100%;min-width:620px;max-width:940px;max-height:none;color:#1b1b1f;font-family:Arial,Helvetica,sans-serif;user-select:none;-webkit-user-select:none}
+#pedal [tabindex]{cursor:pointer}#pedal .k{touch-action:none;cursor:ns-resize}#pedal text{fill:currentColor;pointer-events:none}
+.neck{display:grid;grid-template-columns:34px repeat(13,minmax(0,1fr));min-width:720px;background:#4a2114;color:#fff}
+.neck>span{font-weight:700;display:grid;place-items:center;font-size:16px}
+.neck button{font:16px "Times New Roman",Times,serif!important;color:#fff!important;background:linear-gradient(#0000 47%,#d9d3c0 47% 53%,#0000 53%)!important;border:0!important;border-right:2px solid #c9c2ae!important;border-radius:0!important;height:44px;padding:0}
+.neck button i{font-style:normal;background:#4a2114;padding:2px 4px;position:relative}.neck button.on i,.neck button:hover i{background:#ffd23c;color:#000}
+.neck .n{height:28px;background:#2f140b}#map{width:100%;height:210px;display:block}.now{margin:10px 0}
+</style>
+</head>
+<body>
+<h1>Comma</h1>
+<div class="pic demo scroll"><svg id="pedal" viewBox="0 0 205 160" role="group" aria-label="Comma pedal, playable"></svg></div>
+<p class="now row" aria-live="polite">Tuning: <b id="nT"></b> - Built on <b id="nR"></b> - Mode: <b id="nM"></b> - Second voice: <b id="nV"></b></p>
+<div class="keys"><button id="run">Play 12 frets up</button><button id="cmp">Same, in ordinary tuning</button></div>
+<div class="scroll"><div class="neck" id="neck"></div></div>
+<p id="msg" style="margin-top:8px">Turn the knobs, then press the neck. The numbers say how far the pedal moves each fret, in cents. 100 cents is one fret.</p>
+<p>A guitar pedal that moves each note you play into another tuning. 24 are built in, and you can add your own.</p>
+<p>The guitar in the demo is made by the page. Everything after it is the pedal’s own code.</p>
+<h2>Where your frets go</h2>
+<p id="mapT"></p>
+<svg id="map" role="img" aria-label="Lines from twelve frets to the notes of the chosen tuning"></svg>
+<h2>Three ways to play</h2>
+<dl><dt>Retune</dt><dd>Each fret moves to its nearest note in the tuning. Bends and vibrato pass through. The light is blue.</dd><dt>Step</dt><dd>One fret is one step of the tuning, so in 24 equal every fret is a quarter tone. The light is orange.</dd><dt>Snap</dt><dd>Whatever you play locks to the nearest note, and bends turn into stairs. The light is pink.</dd></dl>
+<h2>What it is made of</h2>
+<dl><dt>Board</dt><dd>Daisy Seed3 Pedal Dev Kit, $199.99 with the Seed3. Its shop page said both in stock and sold out on December 30, 2026</dd><dt>Size</dt><dd>205 × 160 mm face. The board alone is 197 × 100 mm</dd><dt>Tunings</dt><dd>24 built in, and up to 8 of your own as Scala files on a memory card</dd><dt>Second voice</dt><dd>a harmony, or a drone, that stays in the tuning</dd><dt>Expression pedal</dt><dd>sweeps between ordinary tuning and the full tuning</dd><dt>Power</dt><dd>9 volts, center negative</dd></dl>
+<h2>Build it</h2>
+<ul><li><a href="files/Comma-pedal-files.zip">Everything in one file: the program, the source and the plans</a></li><li><a href="files/faceplate-print-1to1.pdf">Faceplate and drill template, 1:1</a></li><li><a href="https://github.com/daisyaudio/Seed3-DevKit-Pedal">The kit’s own plans, at Daisy</a></li></ul>
+<h3>Know this first</h3>
+<ul><li>Nobody has built one yet. The program compiles for the Daisy but has not run on a real board.</li><li>It moves one note at a time. In a chord, all the notes move together. To see a whole chord, use the <a href="../comma-tuner/">Comma Tuner</a>.</li><li>Slendro, pelog and the two maqamat are simple versions. Players shade those notes in their own ways.</li><li>Hole positions match the board. Hole sizes are a guess, so measure your parts before you cut.</li></ul>
+<footer><p class="row"><a href="../pedals/">Protein Pedals</a> - <a href="../">All instruments</a> - <a href="../comma-tuner/">Comma Tuner</a> - <a href="../../menu/#pedals">Protein Monochord</a></p></footer>
+<script src="../../plain.js"></script>
+<script>
+// Panel geometry in millimetres. Control positions come from the kit's KiCad board file (board corner at 4,4).
+const W=205,H=160,KN=[[124,50,'Tuning'],[142,50,'Root'],[160,50,'Glide'],[124,74,'Interval'],[142,74,'Voice'],[160,74,'Level']];
+const TG=[[34,94,['Equal','Pure','World']],[52,94,['Harmony','Drone']],[70,94,['Built-in','Card']]],BT=[[88,94,'Mode'],[106,94,'Learn root']],FS=[[28,135,'On / off'],[177,135,'A / B']];
+const NOTE=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const TX=(x,y,s,t,o='')=>`<text x="${x}" y="${y}" font-size="${s}" ${o}>${t}</text>`,MID='text-anchor="middle"';
+function art(names){
+ const P=(cx,cy,r,a)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+ let g='';
+ ['Equal','Pure','World'].forEach((b,i)=>{const x=10+i*35;g+=TX(x,43,3.6,b,'font-weight="800"');names[i].forEach((n,j)=>g+=TX(x,48.2+j*3.75,2.7,`<tspan font-weight="800">${j+1}</tspan> ${n}`))});
+ KN.forEach(([x,y,l],i)=>{g+=TX(x,y+12.2,2.6,l,MID+' font-weight="700"');
+  if(i==0)for(let k=0;k<8;k++){const[p,q]=P(x,y,7.6,-135+270*(k+.5)/8);g+=TX(p,q+.8,2.1,k+1,MID)}
+  else if(i==1)NOTE.forEach((n,k)=>{const[p,q]=P(x,y,7.7,-135+270*(k+.5)/12);g+=TX(p,q+.6,1.75,n,MID)});
+  else for(const a of[-135,0,135]){const[p,q]=P(x,y,6.6,a),[r,s]=P(x,y,7.6,a);g+=`<path d="M${p} ${q}L${r} ${s}" stroke="currentColor" stroke-width=".4"/>`}});
+ TG.forEach(([x,y,l])=>{if(l.length==3)g+=TX(x,y-6.2,2.2,l[1],MID)+TX(x-3.6,y+7.4,2.2,l[0],MID)+TX(x+4.6,y+7.4,2.2,l[2],MID);else g+=TX(x,y-6.2,2.2,l[1]+' ▸',MID)+TX(x,y+7.4,2.2,'◂ '+l[0],MID)});
+ BT.forEach(([x,y,l])=>g+=TX(x,y+7.4,2.2,l,MID));
+ FS.forEach(([x,y,l])=>g+=TX(x,y+14.5,3,l,MID+' font-weight="700"'));
+ g+=TX(37.6,81.8,2.2,'mode')+TX(160,101.4,2.2,'B active',MID);
+ [[16,'Out R'],[41,'Out L'],[66,'In R'],[91,'In L'],[120.5,'9V'],[159,'Expression']].forEach(([x,l])=>g+=TX(x,8,2.2,l,MID));
+ g+=TX(102.5,119,16,'Comma',MID+' font-family="Bagel Fat One,Georgia,serif"');
+ return g}
+{
+const $=i=>document.getElementById(i),MODES=['Retune','Step','Snap'],COL=['#2456ff','#ff8a00','#ff0a86'];
+const st={k:[.44,.375,.12,.79,0,.5],bank:1,voice:0,card:0,mode:0,on:1,b:0,B:{bank:-1,s:0,root:4,mode:0}};
+let x=null,names=[[],[],[]],ctx=null,cur=null,last=null;
+const str=q=>{const u=new Uint8Array(x.memory.buffer,q);let s='';for(let i=0;u[i];i++)s+=String.fromCharCode(u[i]);return s};
+const pos=(v,n)=>Math.min(n-1,Math.floor(v*n));
+const panel=()=>({bank:st.card?-1:st.bank,s:pos(st.k[0],8),root:pos(st.k[1],12),mode:st.mode});
+const act=()=>st.b?st.B:panel();
+const nm=a=>a.bank<0?'12 equal':names[a.bank][a.s];
+const anchor=r=>46+((r-46)%12+12)%12;
+const cents=(a,m)=>{const k=m-anchor(a.root);return Math.max(-2400,Math.min(2400,x.fret(a.bank,a.s,a.mode,k)-100*k))};
+const sgn=v=>{v=Math.round(v);return v?(v>0?'+':'−')+Math.abs(v):'0'};
+function push(a,on=st.on){const g=st.k[2],v=st.k[4];x.set(Math.max(a.bank,-1),a.s,a.root,a.mode,st.voice,1,400*g*g,(st.k[3]-.5)*2400,v<.03?0:v,st.k[5]*2,on)}
+
+function drawPedal(){
+ let h=`<rect x="1.5" y="3" width="202" height="157" rx="6" fill="#0003"/><rect x="0" y="0" width="202" height="157" rx="6" fill="#4fbf8d"/><rect x="1.5" y="1.5" width="199" height="153" rx="5" fill="#8ee6b8"/><g transform="translate(-1.5 -1)">`;
+ [['#5b2a86',34],['#e8357c',30],['#ff8c28',26],['#ffd23c',22]].forEach(([c,r])=>h+=`<path d="M${102.5-r*1.62} 157V${157-r*.45}Q${102.5-r*1.62} ${157-r} ${102.5-r} ${157-r}H${102.5+r}Q${102.5+r*1.62} ${157-r} ${102.5+r*1.62} ${157-r*.45}V157" fill="${c}"/>`);h+='<path d="M69 157V150Q69 139 80 139H125Q136 139 136 150V157" fill="#8ee6b8"/>';
+ h+=art(names);
+ for(const[a,b]of[[9,9],[196,9],[9,99],[196,99]])h+=`<circle cx="${a}" cy="${b}" r="2.3" fill="#c8cbd6"/><path d="M${a-1.3} ${b}h2.6M${a} ${b-1.3}v2.6" stroke="#666c80" stroke-width=".5"/>`;
+ KN.forEach(([a,b,l],i)=>h+=`<g class="k" tabindex="0" role="slider" data-k="${i}" aria-label="${l}" aria-valuemin="0" aria-valuemax="100"><circle cx="${a}" cy="${b}" r="8.8" fill="transparent"/><circle cx="${a+.5}" cy="${b+.9}" r="5.7" fill="#0004"/><circle class="f" cx="${a}" cy="${b}" r="5.6" fill="#1b1b1f"/><circle cx="${a}" cy="${b}" r="4.3" fill="#e9e9ee"/><path d="M${a} ${b-1.6}V${b-5.4}" stroke="#1b1b1f" stroke-width="1.1" stroke-linecap="round" id="p${i}"/></g>`);
+ TG.forEach(([a,b,l],i)=>h+=`<g tabindex="0" role="button" data-t="${i}" aria-label="${l.join(' / ')} switch"><rect x="${a-8}" y="${b-5}" width="16" height="10" fill="transparent"/><circle class="f" cx="${a}" cy="${b}" r="3.5" fill="#c8cbd6"/><circle cx="${a}" cy="${b}" r="2.1" fill="#4b5166"/><g id="t${i}"><rect x="${a-1.1}" y="${b-1.1}" width="6" height="2.2" rx="1.1" fill="#f3f4f8"/></g></g>`);
+ BT.forEach(([a,b,l],i)=>h+=`<g tabindex="0" role="button" data-b="${i}" aria-label="${l}"><circle cx="${a}" cy="${b}" r="7" fill="transparent"/><circle class="f" cx="${a}" cy="${b}" r="2.6" fill="#111"/></g>`);
+ h+=`<circle cx="34" cy="81" r="2.5" id="rgb"/><circle cx="160" cy="95" r="2.5" id="red"/>`;
+ FS.forEach(([a,b,l],i)=>h+=`<g tabindex="0" role="button" data-f="${i}" aria-label="${l} footswitch"><circle cx="${a+.7}" cy="${b+1.3}" r="10" fill="#0004"/><circle class="f" cx="${a}" cy="${b}" r="10" fill="#aab0c2"/><circle cx="${a}" cy="${b}" r="7" fill="#e3e6ef"/><circle cx="${a-1.5}" cy="${b-1.8}" r="3.6" fill="#fff"/></g>`);
+ $('pedal').innerHTML=h+'</g>'}
+
+function show(){
+ const a=act();
+ KN.forEach(([p,q],i)=>{const n=i==0?8:i==1?12:0,v=n?(pos(st.k[i],n)+.5)/n:st.k[i];$('p'+i).setAttribute('transform',`rotate(${-135+270*v} ${p} ${q})`);const g=$('p'+i).parentNode;g.setAttribute('aria-valuenow',Math.round(st.k[i]*100));g.setAttribute('aria-valuetext',i==0?nm(panel()):i==1?NOTE[panel().root]:Math.round(st.k[i]*100)+'%')});
+ const T=[[180,-90,0][st.bank],st.voice?0:180,st.card?0:180];TG.forEach(([p,q],i)=>$('t'+i).setAttribute('transform',`rotate(${T[i]} ${p} ${q})`));
+ $('rgb').setAttribute('fill',st.on?COL[a.mode]:'#3a5a4c');$('red').setAttribute('fill',st.b?'#ff3b30':'#3a5a4c');
+ $('nT').textContent=(st.b?'B: ':'')+(st.on?nm(a):'Bypassed')+(st.card&&!st.b?' (no card in this demo)':'');$('nR').textContent=NOTE[a.root];$('nM').textContent=MODES[a.mode];
+ const v=st.k[4];let t='Off';
+ if(v>=.03){if(st.voice)t='Drone '+Math.round(v*100)+'%';else{const n=x.num(a.bank,a.s),per=x.deg(a.bank,a.s,n),d=Math.round((st.k[3]-.5)*2400*n/per);t=sgn(d)+' step'+(Math.abs(d)==1?'':'s')+', '+Math.round(v*100)+'%'}}
+ $('nV').textContent=t;
+ document.querySelectorAll('#neck button').forEach(b=>{b.firstChild.textContent=st.on?sgn(cents(a,+b.dataset.m)):'0'});
+ drawMap()}
+
+function drawMap(){
+ const s=$('map'),w=s.clientWidth,a=act();if(!w)return;
+ const F=[...Array(13)].map((_,k)=>x.fret(a.bank,a.s,a.mode,k)),max=Math.max(1200,F[12]),X=c=>16+(w-32)*c/max,nn=w<560;
+ let h='';const n=x.num(a.bank,a.s);
+ for(let i=0;i<400;i++){const c=x.deg(a.bank,a.s,i);if(c>max+1)break;const hit=F.some(f=>Math.abs(f-c)<.5);h+=`<path d="M${X(c)} 150V${hit?172:162}" stroke="${hit?'var(--link)':'var(--ink)'}" stroke-width="${hit?4:1.5}"/>`}
+ F.forEach((c,k)=>{h+=`<path d="M${X(k*100)} 44C${X(k*100)} 100 ${X(c)} 95 ${X(c)} 150" fill="none" stroke="var(--link)" stroke-width="2"/><circle cx="${X(k*100)}" cy="42" r="5" fill="var(--ink)"/><text x="${X(k*100)}" y="28" font-size="14" font-weight="700" text-anchor="middle" fill="var(--ink)">${k}</text>`});
+ let lastX=-99;F.forEach(c=>{const p=X(c);if(p-lastX<(nn?34:38))return;lastX=p;h+=`<text x="${p}" y="192" font-size="13" text-anchor="middle" fill="var(--ink)">${Math.round(c)}</text>`});
+ s.innerHTML=h;
+ const mv=F.filter((c,k)=>Math.abs(c-k*100)>.5).length;
+ $('mapT').textContent=`Top: frets 0 to 12 above ${NOTE[a.root]}. Bottom: every note of ${nm(a)}, in cents. In ${MODES[a.mode]}, `+(mv?`${mv} of these 13 frets move.`:'no fret moves. Press the Mode button to try Step.')}
+
+function pluck(out,at,m,sec){const f=440*2**((m-69)/12),N=Math.min(out.length-at,sec*48000|0);
+ for(let h=1;h<=14&&h*f<9000;h++){const w=2*Math.PI*h*f*Math.sqrt(1+5e-5*h*h)/48000,A=.3*Math.sin(Math.PI*h*.17)/h,d=Math.exp(-(.8+.35*h)/48000);let e=A;
+  for(let i=0;i<N;i++){out[at+i]+=e*Math.sin(w*i)*Math.min(1,i/96,(N-i)/480);e*=d}}}
+function play(notes,gap,a){
+ if(!x)return;ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();
+ const n=Math.ceil((notes.length-1)*gap*48000/48+1.7*1000)*48,dry=new Float32Array(n);
+ notes.forEach((m,i)=>pluck(dry,i*gap*48000|0,m,i<notes.length-1?gap:1.6));
+ push(a);const p=x.buf();new Float32Array(x.memory.buffer,p,n).set(dry);x.run(n);
+ const b=ctx.createBuffer(1,n,48000);b.getChannelData(0).set(new Float32Array(x.memory.buffer,p,n));
+ if(cur){const o=cur;o.g.gain.setTargetAtTime(0,ctx.currentTime,.01);o.s.stop(ctx.currentTime+.08)}
+ const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=.9;s.connect(g).connect(ctx.destination);s.start();cur={s,g}}
+
+function hit(e){const g=e.target.closest('[data-t],[data-b],[data-f]');if(!g)return;const d=g.dataset;
+ if(d.t==0)st.bank=(st.bank+1)%3;if(d.t==1)st.voice^=1;if(d.t==2)st.card^=1;
+ if(d.b==0)st.mode=(st.mode+1)%3;if(d.b==1&&last!=null)st.k[1]=(last%12+.5)/12;
+ if(d.f==0)st.on^=1;if(d.f==1&&!g.held)st.b^=1;show()}
+function start(){
+ x.init();names=[0,1,2].map(b=>[...Array(8)].map((_,s)=>str(x.name(b,s))));
+ drawPedal();
+ const S=[64,59,55,50,45,40],L=['E','B','G','D','A','E'];
+ $('neck').innerHTML=S.map((o,i)=>`<span>${L[i]}</span>`+[...Array(13)].map((_,f)=>`<button data-m="${o+f}" aria-label="${NOTE[(o+f)%12]}, string ${i+1}, fret ${f}"><i></i></button>`).join('')).join('')+'<span class="n"></span>'+[...Array(13)].map((_,f)=>`<span class="n">${f||'open'}</span>`).join('');
+ $('neck').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelector('#neck .on')?.classList.remove('on');b.classList.add('on');last=+b.dataset.m;play([last],0,act())});
+ const P=$('pedal');let drag=null;
+ P.addEventListener('pointerdown',e=>{const k=e.target.closest('.k'),f=e.target.closest('[data-f="1"]');
+  if(k){drag={i:+k.dataset.k,y:e.clientY,x:e.clientX,v:st.k[k.dataset.k]};P.setPointerCapture(e.pointerId);k.focus({preventScroll:true})}
+  if(f){f.held=false;f.tm=setTimeout(()=>{f.held=true;st.B=panel();st.b=1;show()},700)}});
+ P.addEventListener('pointermove',e=>{if(!drag)return;st.k[drag.i]=Math.max(0,Math.min(1,drag.v+(drag.y-e.clientY+e.clientX-drag.x)/170));show()});
+ for(const t of['pointerup','pointercancel','pointerleave'])P.addEventListener(t,()=>{drag=null;clearTimeout(P.querySelector('[data-f="1"]').tm)});
+ P.addEventListener('click',hit);
+ P.addEventListener('keydown',e=>{const k=e.target.closest('.k');
+  if(k){const i=+k.dataset.k,n=[8,12][i]||20,d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();st.k[i]=Math.max(0,Math.min(1,n<20?(Math.max(0,Math.min(n-1,pos(st.k[i],n)+d))+.5)/n:st.k[i]+d/n));show()}
+  else if(e.key=='Enter'||e.key==' '){e.preventDefault();hit(e)}});
+ const run=a=>play([...Array(13)].map((_,k)=>anchor(a.root)+k),.36,a);
+ $('run').onclick=()=>run(act());$('cmp').onclick=()=>run({bank:-1,s:0,root:act().root,mode:0});
+ const ro=new ResizeObserver(drawMap);ro.observe($('map'));show();
+}
+fetch('comma.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b,{})).then(r=>{x=r.instance.exports;x._initialize();start()}).catch(e=>{$('msg').textContent='The demo did not load. Please reload the page.';console.error(e)});
+}
+</script>
+</body>
+</html>
