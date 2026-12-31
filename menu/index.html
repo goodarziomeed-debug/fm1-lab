@@ -143,6 +143,14 @@ details,footer{border-color:var(--ink)}
     </div>
     </section>
 
+    <section class="sec one" id="partch" data-n="P" data-y="547" data-t="Harry Partch kits">
+      <div class="txt">
+      <header><h2>Harry Partch kits</h2><p>Fifteen of his instruments and their relatives, to build in cardboard and wood. They are still being worked out.</p></header>
+      <a class="saba" href="../partch/"><img src="../partch/img/menu.webp" width="1500" height="975" alt="Three kits: the 18-string Kithara, the Diamond Marimba and the Diamond Concertina" loading="lazy"></a>
+      <ul class="rows"><li><a class="main" href="../partch/">See all the kits<small>Kitharas, strings, reeds, bars and glass</small></a><button class="side" data-v="../partch/psa.mp4" data-t="Harry Partch kits" aria-label="Watch the film about the Harry Partch kits">Watch</button></li></ul>
+    </div>
+    </section>
+
     <section class="sec" id="scores" data-n="d" data-y="622" data-t="Graphic scores">
       <header><h2>Graphic scores</h2><p>Seven games made from pictures instead of notes.</p></header>
       <div class="fl" data-plate="moons"></div>
@@ -239,7 +247,7 @@ if (framed) document.querySelectorAll('[data-top]').forEach(a => { a.target = '_
 const vid = (f, t) => `<button data-v="${f}" data-t="${t}">${t}</button>`;
 fetch(FIELD + 'v/list.json').then(r => r.json()).then(L => {
   const G = [['Short films', L.filter(x => x.k === 'film')], ['Great teachers', L.filter(x => /^l/.test(x.f))], ['Pandit Pran Nath', L.filter(x => /^p/.test(x.f))], ['Hazrat Inayat Khan', L.filter(x => /^i/.test(x.f))]].map(([n, a]) => [n, a.map(x => [FIELD + 'v/' + x.f, x.t.replace(/^(Pandit Pran Nath|Hazrat Inayat Khan): /, '')])]);
-  G.push(['Public service announcements', [['../zodiacs/psa.mp4', 'The tonal zodiacs'], ['../lute/psa.mp4', 'The lute book'], ['../instruments/synesthesia-study-guide/psa.mp4', 'The Synesthesia Study Guide'], ...['wild|Wild instruments', 'spin|Spin, and drift', 'real|Record real life'].map(s => [FIELD + 'psa/' + s.split('|')[0] + '.mp4', s.split('|')[1]]), ...[...SC, ...AD].map(([i, t]) => [FIELD + `psa/${i}.mp4`, t])]]);
+  G.push(['Public service announcements', [['../zodiacs/psa.mp4', 'The tonal zodiacs'], ['../lute/psa.mp4', 'The lute book'], ['../instruments/synesthesia-study-guide/psa.mp4', 'The Synesthesia Study Guide'], ['../partch/psa.mp4', 'Harry Partch kits'], ...['wild|Wild instruments', 'spin|Spin, and drift', 'real|Record real life'].map(s => [FIELD + 'psa/' + s.split('|')[0] + '.mp4', s.split('|')[1]]), ...[...SC, ...AD].map(([i, t]) => [FIELD + `psa/${i}.mp4`, t])]]);
   $('film').innerHTML = G.map(([n, a], i) => `<details${i ? '' : ' open'}><summary>${n} <small>${a.length}</small></summary><div class="grid">${a.map(x => vid(x[0], x[1].replace(/"/g, '&quot;'))).join('')}</div></details>`).join('');
 }).catch(() => { $('film').innerHTML = '<p>The films did not load. Please reload the page.</p>'; });
 const dlg = $('dlg'), dv = $('dv');
@@ -248,7 +256,7 @@ dv.addEventListener('error', () => { if (dv.hasAttribute('src')) $('de').hidden 
 $('dx').onclick = () => dlg.close(); dlg.addEventListener('close', () => { dv.pause(); dv.removeAttribute('src'); dv.load(); });
 
 // ---------- the string: Pythagorean, from gamma at 98 Hz, at the heights where Fludd wrote the letters ----------
-const NOTE = [['Γ', 1378, 1], ['A', 1225, 9 / 8], ['B', 1085, 81 / 64], ['C', 995, 4 / 3], ['D', 945, 3 / 2], ['E', 893, 27 / 16], ['F', 843, 16 / 9], ['G', 805, 2], ['a', 772, 9 / 4], ['b', 722, 81 / 32], ['c', 672, 8 / 3], ['d', 622, 3], ['e', 472, 27 / 8], ['f', 325, 32 / 9], ['g', 240, 4]];
+const NOTE = [['Γ', 1378, 1], ['A', 1225, 9 / 8], ['B', 1085, 81 / 64], ['C', 995, 4 / 3], ['D', 945, 3 / 2], ['E', 893, 27 / 16], ['F', 843, 16 / 9], ['G', 805, 2], ['a', 772, 9 / 4], ['b', 722, 81 / 32], ['c', 672, 8 / 3], ['d', 622, 3], ['P', 547, 16 / 5], ['e', 472, 27 / 8], ['f', 325, 32 / 9], ['g', 240, 4]];
 let swing = 0;
 const sx = y => 487 + (1378 - y) * (28 / 1138), cord = $('cord'), PL = window.PLATES;
 function pluck(n) {
@@ -257,7 +265,7 @@ function pluck(n) {
   (function wob(t) { if (me !== swing) return; const k = (t - t0) / 900; if (k >= 1) { cord.style.opacity = 0; return; } const a = 26 * Math.exp(-4 * k) * Math.cos(k * 60), c = (y + 236) / 2; cord.setAttribute('d', `M${sx(236)} 236Q${sx(c) + a} ${c} ${sx(y)} ${y}`); cord.style.opacity = .9 * (1 - k); requestAnimationFrame(wob); })(t0);
 }
 // one jack on the neck and one cord for each section. On a wide screen the monochord lies on its side; on a phone it stands up
-const JACK = ['#a01c1c', '#f4511e', '#2e7d4f', '#2f78c2', '#a01c1c', '#f4511e', '#2e7d4f', '#2f78c2', '#f4511e', '#a01c1c', '#7f898f'], DROP = [90, 72, 81, 72, 81, 90, 72, 81, 90, 72, 81];
+const JACK = ['#a01c1c', '#f4511e', '#2e7d4f', '#8c3a8e', '#2f78c2', '#a01c1c', '#f4511e', '#2e7d4f', '#2f78c2', '#f4511e', '#a01c1c', '#7f898f'], DROP = [90, 72, 81, 90, 72, 81, 90, 72, 81, 90, 72, 81];
 const secs = [...document.querySelectorAll('.sec')], wide = matchMedia('(min-width:860px)'); let cables = '';
 secs.forEach((s, i) => {
   const y = +s.dataset.y, V = 55.4, X = 100 - y / 15, L = DROP[i], a = document.createElement('a'), k = document.createElement('i'), c = JACK[i];
