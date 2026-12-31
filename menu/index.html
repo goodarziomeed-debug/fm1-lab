@@ -37,6 +37,7 @@ button{font:inherit;color:#000;padding:6px 12px;min-height:40px;cursor:pointer;t
 .tag{position:absolute;white-space:nowrap;padding:5px 7px;background:var(--bg);font-size:18px;line-height:1.2}
 .jack{left:calc(var(--v)*118cqw/100 - 20cqw);top:var(--y)}.tag{left:calc(57%*1.18 - 20% + 26px);top:var(--y);transform:translateY(-50%)}
 .tag::before{content:"";position:absolute;right:100%;top:calc(50% - 2px);width:30px;height:5px;background:var(--c)}
+@media(max-width:859px){.tag[href="#synesthesia"]{white-space:normal;width:6.6em;line-height:1.05;padding-block:0;transform:translateY(-78%)}}
 @media(min-width:860px){
  .lay{--W:min(100cqw,max(844px,150vh));position:relative;width:var(--W);aspect-ratio:1721/1115;margin:0 auto}
  .mono{position:absolute;left:0;top:0;margin:0;width:calc(var(--W)*.64788);height:var(--W);transform-origin:0 0;transform:translateX(var(--W)) rotate(90deg)}
@@ -110,6 +111,14 @@ details,footer{border-color:var(--ink)}
   </header>
 </div>
 <main class="rest" id="rest">
+    <section class="sec one" id="synesthesia" data-n="g" data-y="240" data-t="Synesthesia Study Guide">
+      <header><h2>The Synesthesia Study Guide</h2><p>Three music books written in color. Every color is a note on the ribbon.</p></header>
+      <a class="saba" href="../instruments/synesthesia-study-guide/"><img src="../instruments/img/synesthesia-study-guide.webp" width="1500" height="975" alt="An open book of solid colors on a plywood base, with a colored ribbon along the front" loading="lazy"></a>
+      <div class="txt">
+      <ul class="rows"><li><a class="main" href="../instruments/synesthesia-study-guide/">Open the books<small>The spectrum, nursery rhymes and Jacob van Eyck</small></a><button class="side" data-v="../instruments/synesthesia-study-guide/psa.mp4" data-t="The Synesthesia Study Guide" aria-label="Watch the film about the Synesthesia Study Guide">Watch</button></li></ul>
+    </div>
+    </section>
+
     <section class="sec" id="lute" data-n="f" data-y="325" data-t="The lute book">
       <header><h2>The lute book</h2></header>
       <div class="fl" data-plate="rule"></div>
@@ -230,7 +239,7 @@ if (framed) document.querySelectorAll('[data-top]').forEach(a => { a.target = '_
 const vid = (f, t) => `<button data-v="${f}" data-t="${t}">${t}</button>`;
 fetch(FIELD + 'v/list.json').then(r => r.json()).then(L => {
   const G = [['Short films', L.filter(x => x.k === 'film')], ['Great teachers', L.filter(x => /^l/.test(x.f))], ['Pandit Pran Nath', L.filter(x => /^p/.test(x.f))], ['Hazrat Inayat Khan', L.filter(x => /^i/.test(x.f))]].map(([n, a]) => [n, a.map(x => [FIELD + 'v/' + x.f, x.t.replace(/^(Pandit Pran Nath|Hazrat Inayat Khan): /, '')])]);
-  G.push(['Public service announcements', [['../zodiacs/psa.mp4', 'The tonal zodiacs'], ['../lute/psa.mp4', 'The lute book'], ...['wild|Wild instruments', 'spin|Spin, and drift', 'real|Record real life'].map(s => [FIELD + 'psa/' + s.split('|')[0] + '.mp4', s.split('|')[1]]), ...[...SC, ...AD].map(([i, t]) => [FIELD + `psa/${i}.mp4`, t])]]);
+  G.push(['Public service announcements', [['../zodiacs/psa.mp4', 'The tonal zodiacs'], ['../lute/psa.mp4', 'The lute book'], ['../instruments/synesthesia-study-guide/psa.mp4', 'The Synesthesia Study Guide'], ...['wild|Wild instruments', 'spin|Spin, and drift', 'real|Record real life'].map(s => [FIELD + 'psa/' + s.split('|')[0] + '.mp4', s.split('|')[1]]), ...[...SC, ...AD].map(([i, t]) => [FIELD + `psa/${i}.mp4`, t])]]);
   $('film').innerHTML = G.map(([n, a], i) => `<details${i ? '' : ' open'}><summary>${n} <small>${a.length}</small></summary><div class="grid">${a.map(x => vid(x[0], x[1].replace(/"/g, '&quot;'))).join('')}</div></details>`).join('');
 }).catch(() => { $('film').innerHTML = '<p>The films did not load. Please reload the page.</p>'; });
 const dlg = $('dlg'), dv = $('dv');
@@ -248,14 +257,14 @@ function pluck(n) {
   (function wob(t) { if (me !== swing) return; const k = (t - t0) / 900; if (k >= 1) { cord.style.opacity = 0; return; } const a = 26 * Math.exp(-4 * k) * Math.cos(k * 60), c = (y + 236) / 2; cord.setAttribute('d', `M${sx(236)} 236Q${sx(c) + a} ${c} ${sx(y)} ${y}`); cord.style.opacity = .9 * (1 - k); requestAnimationFrame(wob); })(t0);
 }
 // one jack on the neck and one cord for each section. On a wide screen the monochord lies on its side; on a phone it stands up
-const JACK = ['#f4511e', '#2e7d4f', '#2f78c2', '#a01c1c', '#f4511e', '#2e7d4f', '#2f78c2', '#f4511e', '#a01c1c', '#7f898f'], DROP = [72, 81, 72, 81, 90, 72, 81, 90, 72, 81];
+const JACK = ['#a01c1c', '#f4511e', '#2e7d4f', '#2f78c2', '#a01c1c', '#f4511e', '#2e7d4f', '#2f78c2', '#f4511e', '#a01c1c', '#7f898f'], DROP = [90, 72, 81, 72, 81, 90, 72, 81, 90, 72, 81];
 const secs = [...document.querySelectorAll('.sec')], wide = matchMedia('(min-width:860px)'); let cables = '';
 secs.forEach((s, i) => {
   const y = +s.dataset.y, V = 55.4, X = 100 - y / 15, L = DROP[i], a = document.createElement('a'), k = document.createElement('i'), c = JACK[i];
   for (const e of [a, k]) for (const [p, v] of [['--c', c], ['--v', V + '%'], ['--y', y / 15 + '%'], ['--x', X + '%'], ['--ly', L + '%']]) e.style.setProperty(p, v);
   k.style.setProperty('--v', wide.matches ? V + '%' : V); wide.addEventListener('change', () => k.style.setProperty('--v', wide.matches ? V + '%' : V));
   a.className = 'tag'; a.href = '#' + s.id; a.textContent = s.dataset.t; k.className = 'jack'; a.addEventListener('click', () => pluck(s.dataset.n)); $('lay').append(k, a);
-  const x = X * 17.21, y0 = V * 11.15, y1 = L * 11.15, w = i % 2 ? 26 : -26, d = `M${x} ${y0}C${x + w} ${y0 + (y1 - y0) * .35} ${x - w} ${y0 + (y1 - y0) * .7} ${x} ${y1}`;
+  const x = X * 17.21, y0 = V * 11.15, y1 = L * 11.15, w = i % 2 ? -26 : 26, d = `M${x} ${y0}C${x + w} ${y0 + (y1 - y0) * .35} ${x - w} ${y0 + (y1 - y0) * .7} ${x} ${y1}`;
   cables += `<path d="${d}" stroke="#0004" stroke-width="9" transform="translate(5 5)"/><path d="${d}" stroke="${c}" stroke-width="8"/>`;
   
 });
